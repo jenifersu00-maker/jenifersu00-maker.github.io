@@ -58,17 +58,28 @@
   }
 
   /* ---------- tiny SVG charts ---------- */
+  let sparkSeq = 0;
   function sparkline(values, color) {
-    const w = 74, h = 30, min = Math.min(...values), max = Math.max(...values);
+    const w = 76, h = 32, min = Math.min(...values), max = Math.max(...values);
     const span = max - min || 1;
     const pts = values.map((v, i) => {
-      const x = (i / (values.length - 1)) * (w - 4) + 2;
-      const y = h - 3 - ((v - min) / span) * (h - 8);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
+      const x = (i / (values.length - 1)) * (w - 6) + 3;
+      const y = h - 4 - ((v - min) / span) * (h - 10);
+      return [x, y];
     });
+    const line = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const area = `M${pts[0][0].toFixed(1)},${h} L${line.replace(/ /g, ' L')} L${pts[pts.length - 1][0].toFixed(1)},${h} Z`;
+    const c = color || '#0F9A78';
+    const id = `spk${++sparkSeq}`;
+    const last = pts[pts.length - 1];
     return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-      <polyline points="${pts.join(' ')}" fill="none" stroke="${color || '#0E9F6E'}" stroke-width="2"
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${c}" stop-opacity=".22"/>
+        <stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${area}" fill="url(#${id})"/>
+      <polyline points="${line}" fill="none" stroke="${c}" stroke-width="1.9"
         stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4" fill="#fff" stroke="${c}" stroke-width="1.8"/>
     </svg>`;
   }
 
@@ -79,7 +90,7 @@
   function lineChart(host, labels, series, opts) {
     opts = opts || {};
     const W = 720, H = opts.height || 260;
-    const pad = { l: 46, r: 14, t: 16, b: 30 };
+    const pad = { l: 44, r: 16, t: 20, b: 32 };
     const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
     const all = series.flatMap((s) => s.values);
     const maxRaw = Math.max(...all);
@@ -88,32 +99,57 @@
     const x = (i) => pad.l + (labels.length === 1 ? iw / 2 : (i / (labels.length - 1)) * iw);
     const y = (v) => pad.t + ih - (v / max) * ih;
 
+    const smooth = (points) => {
+      if (points.length < 2) return '';
+      let d = `M${points[0][0].toFixed(1)},${points[0][1].toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i - 1] || points[i], p1 = points[i], p2 = points[i + 1], p3 = points[i + 2] || p2;
+        const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+      }
+      return d;
+    };
+
     let g = '';
+    let defs = '';
     for (let v = 0; v <= max; v += step) {
-      g += `<line x1="${pad.l}" y1="${y(v)}" x2="${W - pad.r}" y2="${y(v)}" stroke="#EEF2F7" stroke-width="1"/>
-            <text x="${pad.l - 9}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000) + 'k' : v}</text>`;
+      g += `<line x1="${pad.l}" y1="${y(v).toFixed(1)}" x2="${W - pad.r}" y2="${y(v).toFixed(1)}" stroke="${v === 0 ? '#DCE2EB' : '#EEF2F7'}" stroke-width="1" ${v === 0 ? '' : 'stroke-dasharray="3 5"'}/>
+            <text x="${pad.l - 10}" y="${(y(v) + 3.6).toFixed(1)}" text-anchor="end" font-size="10" font-weight="600" fill="#A6B1C2">${v >= 1000 ? (v / 1000) + 'k' : v}</text>`;
     }
     labels.forEach((lb, i) => {
-      g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${lb}</text>`;
+      g += `<text x="${x(i).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-size="10.4" font-weight="650" fill="#8492A6">${lb}</text>`;
     });
 
     let paths = '';
-    series.forEach((s) => {
-      const pts = s.values.map((v, i) => `${x(i)},${y(v)}`);
-      const area = `M${x(0)},${y(0)} L${pts.join(' L')} L${x(labels.length - 1)},${y(0)} Z`;
-      paths += `<path d="${area}" fill="${s.color}" opacity=".07"/>`;
-      paths += `<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.6"
+    series.forEach((s, si) => {
+      const pts = s.values.map((v, i) => [x(i), y(v)]);
+      const line = smooth(pts);
+      const area = `${line} L${x(labels.length - 1).toFixed(1)},${y(0).toFixed(1)} L${x(0).toFixed(1)},${y(0).toFixed(1)} Z`;
+      const gid = `ln${si}-${Math.random().toString(36).slice(2, 7)}`;
+      defs += `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${s.color}" stop-opacity=".20"/>
+        <stop offset="100%" stop-color="${s.color}" stop-opacity=".01"/></linearGradient>`;
+      paths += `<path d="${area}" fill="url(#${gid})"/>`;
+      paths += `<path d="${line}" fill="none" stroke="${s.color}" stroke-width="2.4"
         stroke-linecap="round" stroke-linejoin="round"/>`;
       s.values.forEach((v, i) => {
-        paths += `<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="#fff" stroke="${s.color}" stroke-width="2.2"><title>${labels[i]} · ${won(v)}</title></circle>`;
-        if (i === s.values.length - 1 && opts.showLastLabel !== false) {
-          paths += `<text x="${x(i)}" y="${y(v) - 11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${s.color}">${won(v)}</text>`;
-        }
+        if (i === s.values.length - 1) return;
+        paths += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="#fff" stroke="${s.color}" stroke-width="1.8" opacity=".9"><title>${labels[i]} · ${won(v)}</title></circle>`;
       });
+      const li = s.values.length - 1;
+      const lx = x(li), ly = y(s.values[li]);
+      paths += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="9" fill="${s.color}" opacity=".10"/>`;
+      paths += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="4" fill="#fff" stroke="${s.color}" stroke-width="2.4"><title>${labels[li]} · ${won(s.values[li])}</title></circle>`;
+      if (opts.showLastLabel !== false) {
+        const tw = String(won(s.values[li])).length * 6.6 + 16;
+        paths += `<rect x="${(lx - tw / 2).toFixed(1)}" y="${(ly - 30).toFixed(1)}" width="${tw.toFixed(1)}" height="19" rx="9.5" fill="#0B1324"/>`;
+        paths += `<text x="${lx.toFixed(1)}" y="${(ly - 16.4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${won(s.values[li])}</text>`;
+      }
     });
 
-    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${opts.label || '추이 차트'}" class="axis">
-      ${g}${paths}</svg>`;
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${opts.label || '추이 차트'}" class="axis" style="overflow:visible">
+      <defs>${defs}</defs>${g}${paths}</svg>`;
   }
 
   /** Horizontal bar list: [{label, value, max, tone}] */
@@ -131,15 +167,20 @@
   }
 
   function ring(percent, size, color, label) {
-    const s = size || 132, r = s / 2 - 11, c = 2 * Math.PI * r;
+    const s = size || 132, r = s / 2 - 12, c = 2 * Math.PI * r;
     const off = c - (Math.min(100, Math.max(0, percent)) / 100) * c;
+    const col = color || '#0F9A78';
+    const id = `rng${++sparkSeq}`;
     return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" role="img" aria-label="${label || ''}">
-      <circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke="#EAF0F6" stroke-width="12"/>
-      <circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke="${color || '#0E9F6E'}" stroke-width="12"
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#34C79A"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>
+      <circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke="#EFF2F7" stroke-width="13"/>
+      <circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="13"
         stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
-        transform="rotate(-90 ${s / 2} ${s / 2})"/>
-      <text x="50%" y="47%" text-anchor="middle" font-size="24" font-weight="800" fill="#0B2545">${label !== undefined ? label : (percent % 1 === 0 ? percent : percent.toFixed(1)) + '%'}</text>
-      <text x="50%" y="63%" text-anchor="middle" font-size="11" fill="#64748B">${label !== undefined ? '' : '완료율'}</text>
+        transform="rotate(-90 ${s / 2} ${s / 2})"
+        style="filter: drop-shadow(0 3px 6px rgba(16,185,129,.28))"/>
+      <text x="50%" y="46%" text-anchor="middle" font-size="27" font-weight="800" fill="#0B1324" letter-spacing="-0.04em">${label !== undefined ? label : (percent % 1 === 0 ? percent : percent.toFixed(1)) + '%'}</text>
+      <text x="50%" y="62%" text-anchor="middle" font-size="10.5" font-weight="650" fill="#8492A6">${label !== undefined ? '' : '완료율'}</text>
     </svg>`;
   }
 

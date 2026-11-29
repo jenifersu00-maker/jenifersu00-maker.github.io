@@ -18,6 +18,14 @@
 
   const won0 = (n) => won(Math.round(n)) + '원';
 
+  /* 1.5px 스트로크 라인 아이콘 */
+  const IC = {
+    users: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7.5" r="3.2"/><path d="M17 4.2a3.2 3.2 0 0 1 0 6.2M22 20v-1.5a4 4 0 0 0-3-3.8"/></svg>',
+    gauge: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18a9 9 0 1 1 17 0"/><path d="M12 14.5l4-4.5"/><circle cx="12" cy="15" r="1.6"/></svg>',
+    alert: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5L2.8 20h18.4L12 4.5z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
+    target: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>'
+  };
+
   /* ---------------- 유틸 ---------------- */
   function ymd(d) {
     const x = d ? new Date(d) : new Date();
@@ -182,12 +190,21 @@
     const q = window.WS.quote(state.product, heads());
     const host = $('#quote-body');
     if (!host) return;
-    const disc = q.discountRate ? `<tr><td>인원 할인 (${Math.round(q.discountRate * 100)}%)</td><td class="num" style="color:#B45309">−${won0(q.discount)}</td></tr>` : '';
+    const disc = q.discountRate
+      ? `<tr><td>인원 할인 (${Math.round(q.discountRate * 100)}%)</td><td class="num" style="color:#A9752A">−${won0(q.discount)}</td></tr>`
+      : '';
     host.innerHTML = `
+      <div class="rcpt-product">
+        <div>
+          <div class="nm">${esc(q.product.short)} · ${esc(q.product.cycle)}</div>
+          <div class="mt">대상 ${q.heads}명 · 1인당 ${won0(q.perHeadEffective)}</div>
+        </div>
+        <span class="badge ${q.discountRate ? 'green' : ''}">${q.discountRate ? Math.round(q.discountRate * 100) + '% 할인' : '기본가'}</span>
+      </div>
       <table class="quote-table">
         <tbody>
-          <tr><td>${esc(q.product.short)} 기본료</td><td class="num">${won0(q.base)}</td></tr>
-          <tr><td>대상 인원 ${q.heads}명 × ${won0(q.perHead)}</td><td class="num">${won0(q.headAmount)}</td></tr>
+          <tr><td>기본료</td><td class="num">${won0(q.base)}</td></tr>
+          <tr><td>인원 과금 · ${q.heads}명 × ${won0(q.perHead)}</td><td class="num">${won0(q.headAmount)}</td></tr>
           ${disc}
           <tr class="sub"><td>공급가액</td><td class="num">${won0(q.supply)}</td></tr>
           <tr><td>부가세 (10%)</td><td class="num">${won0(q.vat)}</td></tr>
@@ -195,8 +212,8 @@
         </tbody>
       </table>
       <div class="quote-foot">
-        <span>1인당 실효 단가 <b>${won0(q.perHeadEffective)}</b></span>
         <span>${q.heads >= 300 ? '300인 이상 10% 할인 적용' : q.heads >= 100 ? '100인 이상 5% 할인 적용' : '100인 이상 5% · 300인 이상 10% 할인'}</span>
+        <span>부가세 포함가 <b>${won0(q.total)}</b></span>
       </div>`;
     const badge = $('#quote-badge');
     if (badge) badge.textContent = q.product.cycle === '월' ? '월 구독 · 최소 3개월' : '부가세 별도';
@@ -297,21 +314,26 @@
     const card = $('#paid-card');
     const url = window.WS.surveyUrl(site, { absolute: true });
     card.innerHTML = `
-      <div class="card-head">
-        <div>
-          <h2>✅ 결제 완료 · 워크스페이스가 개설되었습니다</h2>
-          <div class="hint">${esc(site.name)} · 주문번호 ${esc(site.orderNo)} · ${esc(site.payMethodLabel)}</div>
+      <div class="paid-banner">
+        <div class="paid-check">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>
         </div>
-        <span class="badge green">승인 완료</span>
+        <div style="flex:1;min-width:0">
+          <h2 style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">결제 완료 — 워크스페이스가 개설되었습니다</h2>
+          <div class="hint">${esc(site.name)} · 주문번호 ${esc(site.orderNo)} · ${esc(site.payMethodLabel)} · ${esc(site.payDetail.split('·')[0].trim())}</div>
+        </div>
+        <span class="badge green">결제 승인 완료</span>
       </div>
       <div class="grid grid-3" style="margin-bottom:14px">
         <div class="kpi-box"><div class="l">결제 금액</div><div class="v" style="font-size:22px">${won0(site.total)}</div><div class="s">공급가 ${won0(site.supply)} + 부가세 ${won0(site.vat)}</div></div>
-        <div class="kpi-box"><div class="l">상품</div><div class="v" style="font-size:16px">${esc(site.productName)}</div><div class="s">대상 ${site.headcount}명 · ${esc(site.cycleLabel)}</div></div>
-        <div class="kpi-box"><div class="l">평가 기간</div><div class="v" style="font-size:16px">${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div><div class="s">응답 마감 후 자동 집계</div></div>
+        <div class="kpi-box"><div class="l">상품</div><div class="v" style="font-size:15.5px">${esc(site.productName)}</div><div class="s">대상 ${site.headcount}명 · ${esc(site.cycleLabel)}</div></div>
+        <div class="kpi-box"><div class="l">평가 기간</div><div class="v" style="font-size:15.5px">${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div><div class="s">응답 마감 후 자동 집계</div></div>
       </div>
-      <div class="url-box" style="margin-bottom:12px"><span class="ub-label">전용 설문 URL</span><code>${esc(url)}</code></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-primary" id="paid-next">다음: 링크·QR 배포하기 →</button>
+      <div class="url-box" style="margin-bottom:14px"><span class="ub-label">전용 설문 URL</span><code>${esc(url)}</code></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="paid-next">다음: 링크·QR 배포하기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
         <button class="btn btn-ghost" id="paid-copy">링크 복사</button>
         <button class="btn btn-ghost" id="paid-new">새 사업장 개설</button>
       </div>`;
@@ -343,6 +365,25 @@
   }
 
   /* ---------------- 배포 화면 ---------------- */
+  function qrStand(site, svg) {
+    return `<div class="qr-stand">
+      <div class="qr-stand-top">
+        <div class="qs-brand"><span class="mk">S</span> 세이프케어 노트</div>
+        <div class="qs-tag">무기명 · 3분</div>
+      </div>
+      <div class="qr-stand-body">
+        <div class="qr-stand-kicker">Workplace Stress Check</div>
+        <div class="qr-stand-title">직무스트레스 자가진단</div>
+        <div class="qr-stand-org">${esc(site.name)}</div>
+        <div class="qr-stand-period">${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div>
+        <div class="qr-stand-qr">${svg}</div>
+        <div class="qr-stand-guide"><span class="dotlive"></span>휴대폰 카메라로 QR을 스캔하세요</div>
+        <div class="qr-stand-note">이름·연락처를 받지 않는 무기명 조사입니다. 응답은 통계로만 집계됩니다.</div>
+      </div>
+      <div class="qr-stand-foot"><span>산업안전보건기준에 관한 규칙 제669조</span><b>SafeCare Note</b></div>
+    </div>`;
+  }
+
   function renderDeploy() {
     const site = currentSite();
     if (!site) { $('#deploy-head').innerHTML = `<div class="empty">먼저 1단계에서 사업장을 개설해 주세요.</div>`; return; }
@@ -350,17 +391,24 @@
     const url = window.WS.surveyUrl(site, { absolute: true });
 
     $('#deploy-head').innerHTML = `
-      <div class="card-head">
+      <div class="deploy-hero">
         <div>
+          <div class="eyebrow">Deployment</div>
           <h2>${esc(site.name)} · 직원 배포</h2>
-          <div class="hint">결제 완료 ${ymdDot(site.paidAt)} · ${esc(site.productName)} · 대상 ${site.headcount}명 · 평가기간 ${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div>
+          <div class="deploy-chips">
+            <span class="deploy-chip">결제 완료 <b>${ymdDot(site.paidAt)}</b></span>
+            <span class="deploy-chip">상품 <b>${esc(site.productName)}</b></span>
+            <span class="deploy-chip">대상 <b>${site.headcount}명</b></span>
+            <span class="deploy-chip">평가기간 <b>${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</b></span>
+            <span class="deploy-chip">부서 <b>${(site.departments || []).length}개</b></span>
+          </div>
         </div>
         <span class="badge green">배포 준비 완료</span>
       </div>
       <div class="deploy-flow">
-        <div class="df-step"><span>①</span> 링크·QR을 사내게시판·카톡방에 배포</div>
-        <div class="df-step"><span>②</span> 직원이 3분 안에 26문항 응답(무기명)</div>
-        <div class="df-step"><span>③</span> 응답률 60% 이상이면 보고서 발급 권장</div>
+        <div class="df-step"><span>1</span><div>링크·QR을 사내게시판·카톡방에 배포</div></div>
+        <div class="df-step"><span>2</span><div>직원이 3분 안에 26문항 응답(무기명)</div></div>
+        <div class="df-step"><span>3</span><div>응답률 60% 이상이면 보고서 발급 권장</div></div>
       </div>`;
 
     $('#survey-url').innerHTML = `<span class="ub-label">stress.html?site=${esc(site.id)}</span>
@@ -369,9 +417,10 @@
     open.href = url;
     open.textContent = '직원 화면으로 열기';
 
-    // QR
+    // QR — 인쇄용 스탠드 카드
     const qr = window.SCNQR.matrix(url);
-    $('#qr-host').innerHTML = window.SCNQR.svg(url, { size: 220, label: `${site.name} 직무스트레스 설문 QR` });
+    $('#qr-host').innerHTML = qrStand(site,
+      window.SCNQR.svg(url, { size: 220, dark: '#0B1324', label: `${site.name} 직무스트레스 설문 QR` }));
     const ver = $('#qr-ver');
     if (ver) ver.textContent = `QR v${qr.version} · 오류정정 M`;
 
@@ -385,7 +434,7 @@
     $('#deploy-progress').innerHTML = `
       <div class="deploy-kpi">
         <div class="big">${agg.rate}<small>%</small></div>
-        <div class="sub">응답률 · ${agg.n}명 응답</div>
+        <div class="sub">응답률 · ${agg.n}명 응답<br>대상 ${agg.target}명</div>
       </div>
       ${window.CH.progress(agg.rate)}
       ${agg.n ? window.CH.stacked([{ label: '전체', n: agg.n, counts: agg.counts, highRatio: agg.highRatio }]) : ''}`;
@@ -431,19 +480,52 @@
     $('#btn-print-qr').addEventListener('click', () => {
       const site = currentSite();
       const url = window.WS.surveyUrl(site, { absolute: true });
-      const svg = window.SCNQR.svg(url, { size: 420 });
+      const svg = window.SCNQR.svg(url, { size: 460, dark: '#0B1324' });
       const w = window.open('', '_blank');
       if (!w) { toast('팝업이 차단되었습니다. QR 이미지를 저장해 사용해 주세요.'); return; }
-      w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${site.name} 설문 QR 안내</title>
-        <style>body{font-family:sans-serif;text-align:center;padding:40px;color:#0B2545}
-        h1{font-size:26px;margin-bottom:6px}h2{font-size:17px;color:#475569;font-weight:600;margin:0 0 24px}
-        .box{border:2px solid #0B2545;border-radius:16px;padding:26px;display:inline-block}
-        p{font-size:14px;color:#334155;margin-top:20px}</style></head><body>
-        <h1>${site.name}</h1><h2>직무스트레스 자가진단 (약 3분 · 무기명)</h2>
-        <div class="box">${svg}<p>휴대폰 카메라로 QR을 스캔하세요<br><span style="font-size:11px;color:#64748B">${url}</span></p></div>
-        <p style="font-size:12px;color:#64748B">산업안전보건기준에 관한 규칙 제669조 · 세이프케어 노트</p></body></html>`);
+      w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${site.name} 설문 QR 스탠드 카드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page{size:A5;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#EEF1F6;display:flex;align-items:center;justify-content:center;min-height:100vh;color:#0B1324;-webkit-font-smoothing:antialiased}
+.card{width:148mm;height:210mm;background:#fff;border-radius:4mm;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(11,19,36,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:7mm 8mm;background:linear-gradient(135deg,#0B1324,#16233B 55%,#1B3550);color:#fff}
+.brand{display:flex;align-items:center;gap:2.5mm;font-size:11pt;font-weight:800;letter-spacing:-.02em}
+.mk{width:9mm;height:9mm;border-radius:2.5mm;background:linear-gradient(150deg,#11A99B,#0F766E);display:grid;place-items:center;font-size:9pt;font-weight:900}
+.tag{font-size:7pt;font-weight:800;letter-spacing:.1em;color:#9FE8CE;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.28);border-radius:999px;padding:2mm 3mm}
+.body{flex:1;padding:9mm 8mm 6mm;text-align:center;display:flex;flex-direction:column;align-items:center}
+.kicker{font-size:6.6pt;font-weight:800;letter-spacing:.2em;color:#0F766E;text-transform:uppercase}
+h1{font-size:19pt;font-weight:800;margin:2.5mm 0 0;letter-spacing:-.04em;line-height:1.25}
+h2{font-size:11pt;font-weight:700;color:#3A465B;margin:2.5mm 0 0}
+.period{display:inline-block;font-size:7.4pt;font-weight:700;color:#64748B;background:#F7F9FC;border:1px solid rgba(15,23,42,.07);border-radius:999px;padding:1.5mm 3mm;margin-top:3mm}
+.qr{margin:7mm 0 4mm;padding:3mm;border:1px solid rgba(15,23,42,.1);border-radius:4mm}
+.qr svg{display:block;width:44mm;height:44mm}
+.guide{display:flex;align-items:center;justify-content:center;gap:2mm;font-size:10pt;font-weight:800}
+.dot{width:2mm;height:2mm;border-radius:50%;background:#10B981;box-shadow:0 0 0 1.2mm rgba(16,185,129,.15)}
+.note{font-size:7pt;color:#8492A6;margin-top:3mm;line-height:1.6}
+.foot{display:flex;justify-content:space-between;padding:4mm 8mm;background:#F7F9FC;border-top:1px solid rgba(15,23,42,.07);font-size:6.6pt;color:#8492A6;font-weight:600}
+.foot b{color:#182542}
+.url{font-size:5.8pt;word-break:break-all;color:#A6B1C2;margin-top:2mm}
+@media print{body{background:#fff}.card{box-shadow:none;border-radius:0}}
+</style></head><body>
+<div class="card">
+  <div class="top"><div class="brand"><span class="mk">S</span> 세이프케어 노트</div><div class="tag">무기명 · 3분</div></div>
+  <div class="body">
+    <div class="kicker">Workplace Stress Check</div>
+    <h1>직무스트레스 자가진단</h1>
+    <h2>${site.name}</h2>
+    <div class="period">${site.periodStart} ~ ${site.periodEnd}</div>
+    <div class="qr">${svg}</div>
+    <div class="guide"><span class="dot"></span>휴대폰 카메라로 QR을 스캔하세요</div>
+    <div class="note">이름·연락처를 받지 않는 무기명 조사입니다.<br>응답은 부서·성별·연령대 통계로만 집계됩니다.</div>
+    <div class="url">${url}</div>
+  </div>
+  <div class="foot"><span>산업안전보건기준에 관한 규칙 제669조</span><b>SafeCare Note</b></div>
+</div>
+</body></html>`);
       w.document.close();
-      setTimeout(() => { w.focus(); w.print(); }, 400);
+      setTimeout(() => { w.focus(); w.print(); }, 450);
     });
   }
 
@@ -455,10 +537,16 @@
     const top = agg.topAreas;
 
     $('#dash-head').innerHTML = `
-      <div class="card-head">
+      <div class="deploy-hero" style="margin-bottom:0;padding-bottom:0;border-bottom:0">
         <div>
+          <div class="eyebrow">Results dashboard</div>
           <h2>${esc(site.name)} · 직무스트레스 결과 대시보드</h2>
-          <div class="hint">${esc(site.industry || '-')} · 대상 ${site.headcount}명 · 응답 ${agg.n}명 · 평가 ${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div>
+          <div class="deploy-chips">
+            <span class="deploy-chip">${esc(site.industry || '-')}</span>
+            <span class="deploy-chip">대상 <b>${site.headcount}명</b></span>
+            <span class="deploy-chip">응답 <b>${agg.n}명</b></span>
+            <span class="deploy-chip">평가 <b>${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</b></span>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-ghost btn-sm" id="btn-refresh">새로고침</button>
@@ -489,39 +577,39 @@
 
     $('#dash-kpi').innerHTML = `
       <div class="card kpi">
-        <div class="label">응답률</div>
+        <div class="label">${IC.users}응답률</div>
         <div class="value">${agg.rate}<small>%</small></div>
         <div class="delta">${agg.n} / ${agg.target}명 <span>응답</span></div>
-        <div class="progress" style="margin-top:8px"><span style="width:${agg.rate}%"></span></div>
+        <div class="progress" style="margin-top:10px"><span style="width:${agg.rate}%"></span></div>
       </div>
       <div class="card kpi">
-        <div class="label">전사 평균 총점</div>
+        <div class="label">${IC.gauge}전사 평균 총점</div>
         <div class="value">${f1(agg.avgTotal)}<small>점</small></div>
-        <div class="delta">상위 50% ${K.total.male.h50} · 25% ${K.total.male.h25}</div>
+        <div class="delta">상위 50% ${K.total.male.h50} <span>· 상위 25% ${K.total.male.h25}</span></div>
       </div>
       <div class="card kpi">
-        <div class="label">고위험군 비율</div>
+        <div class="label">${IC.alert}고위험군 비율</div>
         <div class="value">${agg.highRatio}<small>%</small></div>
         <div class="delta ${agg.highRatio >= 20 ? 'down' : ''}">${agg.counts.high}명 / ${agg.n}명 <span>잠재 ${agg.counts.mid}명</span></div>
       </div>
       <div class="card kpi">
-        <div class="label">최우선 개선 영역</div>
-        <div class="value" style="font-size:20px">${esc(top.length ? top[0].label : '-')}</div>
+        <div class="label">${IC.target}최우선 개선 영역</div>
+        <div class="value" style="font-size:21px">${esc(top.length ? top[0].label : '-')}</div>
         <div class="delta">${top.length ? f1(top[0].avg) + '점 · ' + top[0].verdict.label : '-'}</div>
       </div>`;
 
     $('#chart-areas').innerHTML = window.CH.hbar(agg.areas.map((a) => ({
       label: a.label, value: a.avg, tone: a.verdict.key, text: f1(a.avg),
       cuts: [{ value: a.h50, tone: 'h50', label: '상위 50%' }, { value: a.h25, tone: 'h25', label: '상위 25%' }]
-    })), {}) + `<div class="legend" style="margin-top:8px;font-size:12px">
-      <span><i style="background:#0E9F6E"></i>양호</span><span><i style="background:#F59E0B"></i>잠재위험</span>
-      <span><i style="background:#DC2626"></i>고위험</span><span class="hint">기준선은 성별 구분 없는 남성 참고치(보수적 적용)</span></div>`;
+    })), { cutLabels: true }) + `<div class="legend" style="margin-top:12px;font-size:11.8px;padding-top:10px;border-top:1px solid var(--line-2)">
+      <span><i style="background:#0F9A78"></i>양호</span><span><i style="background:#D99A2B"></i>잠재위험</span>
+      <span><i style="background:#C0392B"></i>고위험</span><span class="hint">점선 = 해당 영역의 상위 50%·25% 기준(남성 참고치, 보수적 적용)</span></div>`;
 
     $('#chart-radar').innerHTML = window.CH.radar(AREA_KEYS.map((k) => K.areas[k].short || K.areas[k].label), [
-      { name: '전사', color: '#0E9F6E', values: agg.areas.map((a) => a.avg) },
-      { name: '상위 25%', color: '#B91C1C', values: agg.areas.map((a) => a.h25), fill: 0, dash: true, dots: false }
-    ], { size: 300 }) + `<div class="legend" style="justify-content:center;font-size:12px">
-      <span><i style="background:#0E9F6E"></i>전사 평균</span><span><i style="background:#B91C1C"></i>상위 25% 기준</span></div>`;
+      { name: '전사', color: '#0F9A78', values: agg.areas.map((a) => a.avg) },
+      { name: '상위 25%', color: '#C0392B', values: agg.areas.map((a) => a.h25), fill: 0, dash: true, dots: false }
+    ], { size: 300 }) + `<div class="legend" style="justify-content:center;font-size:11.6px;margin-top:6px">
+      <span><i style="background:#0F9A78"></i>전사 평균</span><span><i style="background:#C0392B"></i>상위 25% 기준</span></div>`;
 
     $('#chart-dept').innerHTML = window.CH.columns(agg.depts.map((d) => ({
       label: d.name, value: d.avg, tone: d.verdict.key, sub: `${d.n}명 · 고위험 ${d.highRatio}%`
@@ -601,10 +689,15 @@
     const agg = window.WS.aggregate(site);
     const ready = agg.n >= 1;
     $('#report-head').innerHTML = `
-      <div class="card-head">
+      <div class="deploy-hero" style="margin-bottom:14px">
         <div>
+          <div class="eyebrow">A4 · 9 pages</div>
           <h2>${esc(site.name)} · 사업장 종합보고서</h2>
-          <div class="hint">문서번호 ${esc(site.docNo || '-')} · A4 9쪽 · 응답 ${agg.n}명 · ${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</div>
+          <div class="deploy-chips">
+            <span class="deploy-chip">문서번호 <b>${esc(site.docNo || '-')}</b></span>
+            <span class="deploy-chip">응답 <b>${agg.n}명</b></span>
+            <span class="deploy-chip">${esc(site.periodStart)} ~ ${esc(site.periodEnd)}</span>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-ghost btn-sm" id="btn-report-print">인쇄 / PDF 저장</button>
@@ -616,7 +709,7 @@
         <span>① 표지</span><span>② 평가 개요</span><span>③ 전사 결과</span><span>④ 영역·부서 비교</span><span>⑤ 성별·연령</span>
         <span>⑥ 우선 개선 Top3</span><span>⑦ 법정 사후관리</span><span>⑧ 연간 개선계획서</span><span>⑨ 부록</span>
       </div>
-      <div class="help" style="margin-top:6px">개인 결과지가 아니라 <b>사업장 전체를 하나로 묶은 보고서 1건</b>입니다. 브라우저 인쇄에서 ‘PDF로 저장’을 선택하면 A4 9쪽으로 저장됩니다.</div>`;
+      <div class="help" style="margin-top:8px">개인 결과지가 아니라 <b>사업장 전체를 하나로 묶은 보고서 1건</b>입니다. 브라우저 인쇄에서 ‘PDF로 저장’을 선택하면 A4 9쪽으로 저장됩니다.</div>`;
 
     $('#report-host').innerHTML = ready ? window.REPORT.build(site, agg) : '';
 

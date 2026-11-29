@@ -55,28 +55,56 @@ window.REPORT = (function () {
 
     /* ---------- 1. 표지 ---------- */
     pages.push(`<div class="sheet rep rep-cover">
-      <div class="cover-brand"><span class="mk">S</span> 세이프케어 노트 <span class="sub">SafeCare Note</span></div>
+      <div class="cover-top">
+        <div class="cover-brand"><span class="mk">S</span> 세이프케어 노트 <span class="sub">SafeCare Note</span></div>
+        <div class="cover-docno">Document No.<b>${esc(docNo)}</b>발행 ${ymd()}</div>
+      </div>
       <div class="cover-body">
         <div class="cover-eyebrow">산업안전보건기준에 관한 규칙 제669조 · 직무스트레스 요인 평가</div>
         <h1 class="cover-title">사업장 직무스트레스<br>평가 종합보고서</h1>
         <div class="cover-site">${esc(site.name)}</div>
         <div class="cover-line"></div>
+        <div class="cover-stats">
+          <div class="cover-stat"><div class="l">응답률</div><div class="v">${agg.rate}<small>%</small></div><div class="s">${n} / ${agg.target}명 응답</div></div>
+          <div class="cover-stat"><div class="l">전사 평균 총점</div><div class="v">${f1(agg.avgTotal)}</div><div class="s">상위 50% ${K.total.male.h50} · 상위 25% ${K.total.male.h25}</div></div>
+          <div class="cover-stat"><div class="l">고위험군 비율</div><div class="v">${agg.highRatio}<small>%</small></div><div class="s">${agg.counts.high}명 / ${n}명</div></div>
+        </div>
         <table class="cover-table">
           <tr><th>평가 도구</th><td>한국인 직무스트레스 측정도구 단축형 (KOSS-SF1, 26문항 · 8개 영역)</td></tr>
           <tr><th>평가 기간</th><td>${esc(site.periodStart || '—')} ~ ${esc(site.periodEnd || '—')}</td></tr>
           <tr><th>평가 주기</th><td>${esc(site.cycleLabel || '연 1회')}</td></tr>
           <tr><th>대상 / 응답</th><td>${agg.target}명 / <b>${n}명</b> (응답률 ${agg.rate}%)</td></tr>
-          <tr><th>문서번호</th><td>${esc(docNo)}</td></tr>
-          <tr><th>발행일</th><td>${ymd()}</td></tr>
+          <tr><th>작성 담당</th><td>${esc(site.contactRole || '보건관리자')}</td></tr>
         </table>
+        <div class="cover-abstract">
+          <div class="l">Executive summary</div>
+          <p>전사 평균 총점 <b>${f1(agg.avgTotal)}점</b>(${agg.avgTotal >= K.total.male.h25 ? '상위 25% 이상 · 고위험 구간' : agg.avgTotal >= K.total.male.h50 ? '상위 50% 이상 · 잠재위험 구간' : '참고치 상위 50% 미만'}),
+            응답자 ${n}명 중 <b>${agg.counts.high}명(${agg.highRatio}%)</b>이 고위험군으로 판정되었다.
+            상위 25% 기준을 넘은 영역은 <b>${agg.areas.filter((a) => a.verdict.key === 'high').length}개</b>이며, 최우선 개선 영역은 <b>${esc(top[0].label)}(${f1(top[0].avg)}점)</b>이다.
+            본 보고서는 산업안전보건기준에 관한 규칙 제669조에 따른 평가 결과와 우선 개선과제·법정 사후관리·연간 개선계획을 수록한다.</p>
+        </div>
+        <div class="cover-contents">
+          <div class="cl">Contents</div>
+          <ol>
+            <li><span>01</span> 평가 개요·판정 기준</li>
+            <li><span>02</span> 전사 결과 요약</li>
+            <li><span>03</span> 영역·부서별 비교</li>
+            <li><span>04</span> 성별·연령대 결과</li>
+            <li><span>05</span> 우선 개선 과제 Top 3</li>
+            <li><span>06</span> 법정 사후관리 권고</li>
+            <li><span>07</span> 연간 개선계획서</li>
+            <li><span>08</span> 이행 점검·확인</li>
+            <li><span>09</span> 부록·산출 근거</li>
+          </ol>
+        </div>
       </div>
       <div class="cover-foot">
         <div class="cover-approve">
-          <div><span>작성</span><i>보건관리자</i></div>
-          <div><span>검토</span><i>안전보건관리책임자</i></div>
-          <div><span>승인</span><i>대표이사</i></div>
+          <div><span>작 성</span><i>보건관리자</i></div>
+          <div><span>검 토</span><i>안전보건관리책임자</i></div>
+          <div><span>승 인</span><i>대표이사</i></div>
         </div>
-        <div class="cover-brandline">© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note)</div>
+        <div class="cover-brandline">© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note) · 본 보고서는 자가 점검·관리 목적이며 의학적 진단을 대체하지 않습니다.</div>
       </div>
     </div>`);
 
@@ -147,9 +175,9 @@ window.REPORT = (function () {
         cuts: [{ value: a.h50, tone: 'h50', label: '상위 50%' }, { value: a.h25, tone: 'h25', label: '상위 25%' }]
       })), {})}
       <div class="legend" style="margin-top:2px;font-size:7.4pt;color:#475569">
-        <span><i style="background:#0E9F6E"></i>양호</span><span><i style="background:#F59E0B"></i>잠재위험</span>
-        <span><i style="background:#DC2626"></i>고위험</span>
-        <span><i style="background:#F59E0B;width:3px"></i>상위 50% 기준</span><span><i style="background:#B91C1C;width:3px"></i>상위 25% 기준(남성 참고치)</span>
+        <span><i style="background:#0F9A78"></i>양호</span><span><i style="background:#D99A2B"></i>잠재위험</span>
+        <span><i style="background:#C0392B"></i>고위험</span>
+        <span><i style="background:#D99A2B;width:3px"></i>상위 50% 기준</span><span><i style="background:#C0392B;width:3px"></i>상위 25% 기준(남성 참고치)</span>
       </div>
 
       <h2><span class="n">2</span> 영역별 상세</h2>
@@ -189,11 +217,11 @@ window.REPORT = (function () {
         <div>
           <h2><span class="n">1</span> 8개 영역 레이더</h2>
           ${window.CH.radar(AREA_KEYS.map((k) => K.areas[k].short || K.areas[k].label), [
-            { name: '전사 평균', color: '#0E9F6E', values: agg.areas.map((a) => a.avg) },
-            { name: '상위 25% 기준', color: '#B91C1C', values: agg.areas.map((a) => a.h25), fill: 0, dash: true, dots: false }
+            { name: '전사 평균', color: '#0F9A78', values: agg.areas.map((a) => a.avg) },
+            { name: '상위 25% 기준', color: '#C0392B', values: agg.areas.map((a) => a.h25), fill: 0, dash: true, dots: false }
           ], { size: 300 })}
           <div class="legend" style="font-size:7.2pt;justify-content:center;color:#475569">
-            <span><i style="background:#0E9F6E"></i>전사 평균</span><span><i style="background:#B91C1C"></i>상위 25% 기준(점선)</span>
+            <span><i style="background:#0F9A78"></i>전사 평균</span><span><i style="background:#C0392B"></i>상위 25% 기준(점선)</span>
           </div>
         </div>
         <div>
@@ -208,7 +236,7 @@ window.REPORT = (function () {
               <td class="c"><b>${f1(d.avg)}</b></td>
               ${top.slice(0, 3).map((t) => {
                 const v = (d.areaAvg.find((x) => x.key === t.key) || {}).avg;
-                return `<td class="c" style="color:${v >= t.h25 ? '#B91C1C' : v >= t.h50 ? '#B45309' : '#047857'}">${v == null ? '—' : f1(v)}</td>`;
+                return `<td class="c" style="color:${v >= t.h25 ? '#A8231A' : v >= t.h50 ? '#8A5A0E' : '#0B6B52'}">${v == null ? '—' : f1(v)}</td>`;
               }).join('')}
               <td class="c">${esc(d.topArea ? d.topArea.label : '-')}</td></tr>`).join('')}</tbody>
           </table>
@@ -250,7 +278,7 @@ window.REPORT = (function () {
       ${window.CH.stacked([
         { label: '남성', n: gM.n, counts: gM.counts, highRatio: gM.highRatio },
         { label: '여성', n: gF.n, counts: gF.counts, highRatio: gF.highRatio }
-      ])}
+      ], { legend: false })}
       <table class="dtable" style="margin-top:4px">
         <thead><tr><th>구분</th><th>인원</th><th>비율</th><th>평균 총점</th><th>고위험군</th><th>판정</th></tr></thead>
         <tbody>
@@ -289,7 +317,6 @@ window.REPORT = (function () {
         고위험군 비율은 성별 ${gM.highRatio}% / ${gF.highRatio}%, 연령대 최고 ${base ? base.highRatio : 0}%이다.
         성별·연령대별 차이는 업무 특성과 근속·직무 배치의 차이에서 비롯될 수 있으므로, <b>차이가 큰 집단을 우선 대상으로 개선대책과 건강상담을 배분</b>한다.
       </div>
-      <div class="help" style="color:#475569">※ 응답자 10명 미만인 집단은 개인 식별 위험이 있어 통계 해석에 주의한다.</div>
     `, site, docNo, 5, total));
 
     /* ---------- 6. 우선 개선 영역 ---------- */
@@ -398,6 +425,21 @@ window.REPORT = (function () {
         </tbody>
       </table>
       <div class="note">고위험군 개인의 진단·치료 정보는 건강정보로서 별도 보관하고, 부서·경영진에는 <b>통계 결과만</b> 보고한다. 개인별 결과는 본인 요청 시 제공한다.</div>
+      <h2><span class="n">4</span> 사후관리 이행 확인</h2>
+      <table class="dtable">
+        <thead><tr><th style="width:22%">확인 항목</th><th style="width:30%">담당</th><th style="width:26%">확인 일자</th><th>서명</th></tr></thead>
+        <tbody>
+          <tr><td class="h">개선대책 수립</td><td class="c">보건관리자</td><td></td><td></td></tr>
+          <tr><td class="h">고위험군 면담·연계</td><td class="c">보건관리자</td><td></td><td></td></tr>
+          <tr><td class="h">작업·휴식 배분</td><td class="c">생산·인사</td><td></td><td></td></tr>
+          <tr><td class="h">재평가 실시</td><td class="c">보건관리자</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="sign-row">
+        <div>안전보건관리책임자 <span class="line"></span></div>
+        <div>보건관리자 <span class="line"></span></div>
+        <div>확인일 <span class="line"></span></div>
+      </div>
     `, site, docNo, 7, total));
 
     /* ---------- 8. 연간 개선계획서 ---------- */
@@ -483,7 +525,17 @@ window.REPORT = (function () {
               <tr style="background:#F8FAFC"><td class="h">합계</td><td class="c">${n}명</td><td class="c">100%</td></tr>
             </tbody>
           </table>
-          <h2><span class="n">4</span> 출처·유의사항</h2>
+          <h2><span class="n">4</span> 응답 척도</h2>
+          <table class="dtable">
+            <thead><tr><th style="width:24%">응답값</th><th>의미</th></tr></thead>
+            <tbody>
+              <tr><td class="c">1</td><td>전혀 그렇지 않다</td></tr>
+              <tr><td class="c">2</td><td>그렇지 않다</td></tr>
+              <tr><td class="c">3</td><td>그렇다</td></tr>
+              <tr><td class="c">4</td><td>매우 그렇다</td></tr>
+            </tbody>
+          </table>
+          <h2><span class="n">5</span> 출처·유의사항</h2>
           <div class="help" style="color:#334155;font-size:7.2pt;line-height:1.45">
             · 문항·환산식·참고치: KOSHA GUIDE E-G-2-2025 「직무스트레스 요인 측정 및 평가」 &lt;표1&gt;·&lt;별표3&gt;·&lt;별표4&gt;<br>
             · 법적 근거: 산업안전보건기준에 관한 규칙 제669조(직무스트레스에 의한 건강장해 예방 조치)<br>

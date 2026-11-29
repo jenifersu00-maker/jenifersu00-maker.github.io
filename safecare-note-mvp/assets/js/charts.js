@@ -7,27 +7,57 @@ window.CH = (function () {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 
-  const toneColor = { high: '#DC2626', mid: '#F59E0B', low: '#0E9F6E' };
+  const toneColor = { high: '#C0392B', mid: '#D99A2B', low: '#0F9A78' };
+  const toneGrad = {
+    high: ['#E06A55', '#C0392B'],
+    mid: ['#EFBB5C', '#D08A17'],
+    low: ['#34C79A', '#0E8A6B']
+  };
+  let uid = 0;
+  const nid = (p) => `scn-${p}-${++uid}`;
+
+  /* 세로 그라데이션 defs */
+  function vgrad(id, tone, color) {
+    const g = toneGrad[tone] || [color, color];
+    const [a, b] = tone ? g : [shade(color, 22), color];
+    return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>
+    </linearGradient>`;
+  }
+  function shade(hex, p) {
+    const n = parseInt(String(hex).replace('#', ''), 16);
+    const r = Math.min(255, ((n >> 16) & 255) + p);
+    const g = Math.min(255, ((n >> 8) & 255) + p);
+    const b = Math.min(255, (n & 255) + p);
+    return `rgb(${r},${g},${b})`;
+  }
 
   /* ---------- 가로 막대 + 참고치 기준선 ---------- */
   function hbar(rows, opts) {
     opts = opts || {};
     const showCuts = opts.cuts !== false;
-    return `<div class="ch-hbar">${rows.map((r) => {
-      const max = opts.max || 100;
+    const showAxis = opts.axis !== false;
+    const max = opts.max || 100;
+    const axis = showAxis
+      ? `<div class="ch-axis">${[0, 25, 50, 75, 100].map((v) => `<span>${v}</span>`).join('')}</div>`
+      : '';
+    const body = rows.map((r) => {
       const w = Math.max(1.5, Math.min(100, (r.value / max) * 100));
-      const color = r.color || toneColor[r.tone] || '#0E9F6E';
+      const color = r.color || toneColor[r.tone] || '#0E9A78';
       const cuts = showCuts && r.cuts ? r.cuts.map((c) =>
-        `<div class="cut ${c.tone || ''}" style="left:${(c.value / max) * 100}%" title="${esc(c.label || '')}"></div>`).join('') : '';
-      return `<div class="ch-row">
+        `<div class="cut ${c.tone || ''}" style="left:${(c.value / max) * 100}%" title="${esc(c.label || '')} ${f1(c.value)}"></div>`).join('') : '';
+      const h25 = r.cuts ? r.cuts.find((c) => c.tone === 'h25') : null;
+      const sub = (opts.cutLabels && h25) ? `<small>상위 25% ${f1(h25.value)}</small>` : '';
+      return `<div class="ch-row${opts.cutLabels ? ' lbl' : ''}">
         <div class="ch-name" title="${esc(r.label)}">${esc(r.label)}</div>
         <div class="ch-track">
-          <div class="ch-fill" style="width:${w}%;background:${color}"></div>${cuts}
+          <div class="ch-fill" style="width:${w}%;background:linear-gradient(90deg,${(toneGrad[r.tone] || [shade(color, 18), color])[0]},${(toneGrad[r.tone] || [shade(color, 18), color])[1]})"></div>${cuts}
           ${r.mark ? `<div class="ch-mark" style="left:${(r.mark / max) * 100}%"></div>` : ''}
         </div>
-        <div class="ch-val" style="color:${color}">${r.text || f1(r.value)}</div>
+        <div class="ch-val" style="color:${r.tone === 'high' ? '#A8231A' : r.tone === 'mid' ? '#8A5A0E' : '#0B6B52'}">${r.text || f1(r.value)}${sub}</div>
       </div>`;
-    }).join('')}</div>`;
+    }).join('');
+    return `${axis}<div class="ch-hbar">${body}</div>`;
   }
 
   /* ---------- 레이더(거미줄) ---------- */
@@ -35,7 +65,7 @@ window.CH = (function () {
     opts = opts || {};
     const size = opts.size || 320;
     const cx = size / 2, cy = size / 2;
-    const R = size * 0.34;
+    const R = size * 0.335;
     const N = labels.length;
     const max = opts.max || 100;
     const pt = (i, v) => {
@@ -43,63 +73,80 @@ window.CH = (function () {
       const rr = (Math.max(0, Math.min(max, v)) / max) * R;
       return [cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr];
     };
+    const gid = nid('rg');
     let grid = '';
     [0.25, 0.5, 0.75, 1].forEach((k) => {
       const pts = Array.from({ length: N }, (_, i) => pt(i, max * k).map((v) => v.toFixed(1)).join(',')).join(' ');
-      grid += `<polygon points="${pts}" fill="none" stroke="#E2E8F0" stroke-width="1"/>`;
+      grid += `<polygon points="${pts}" fill="${k === 1 ? '#FBFCFE' : 'none'}" stroke="#E3E8EF" stroke-width="1"/>`;
     });
     labels.forEach((lb, i) => {
-      const [x, y] = pt(i, max * 1.16);
-      grid += `<line x1="${cx}" y1="${cy}" x2="${pt(i, max)[0].toFixed(1)}" y2="${pt(i, max)[1].toFixed(1)}" stroke="#E2E8F0"/>`;
-      grid += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${esc(lb)}</text>`;
+      const [x, y] = pt(i, max * 1.17);
+      grid += `<line x1="${cx}" y1="${cy}" x2="${pt(i, max)[0].toFixed(1)}" y2="${pt(i, max)[1].toFixed(1)}" stroke="#EAEEF4" stroke-width="1"/>`;
+      grid += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#697689">${esc(lb)}</text>`;
     });
     let paths = '';
-    series.forEach((s) => {
+    series.forEach((s, si) => {
       const pts = s.values.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(',')).join(' ');
-      paths += `<polygon points="${pts}" fill="${s.color}" fill-opacity="${s.fill === undefined ? 0.12 : s.fill}" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
+      if (s.fill === 0) {
+        paths += `<polygon points="${pts}" fill="none" stroke="${s.color}" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4" opacity=".9"/>`;
+      } else {
+        paths += `<polygon points="${pts}" fill="url(#${gid}-${si})" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"/>`;
+      }
       if (s.dots !== false) {
         s.values.forEach((v, i) => {
           const [x, y] = pt(i, v);
-          paths += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${s.color}"/>`;
+          paths += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff" stroke="${s.color}" stroke-width="2"/>`;
         });
       }
     });
-    return `<svg class="ch-radar" viewBox="0 0 ${size} ${size}" width="100%" role="img" aria-label="${esc(opts.label || '영역별 비교 레이더')}">${grid}${paths}</svg>`;
+    const defs = series.map((s, si) => `<radialGradient id="${gid}-${si}" cx="50%" cy="50%" r="60%">
+        <stop offset="0" stop-color="${s.color}" stop-opacity=".24"/>
+        <stop offset="100%" stop-color="${s.color}" stop-opacity=".06"/></radialGradient>`).join('');
+    return `<svg class="ch-radar" viewBox="0 0 ${size} ${size}" width="100%" role="img" aria-label="${esc(opts.label || '영역별 비교 레이더')}">
+      <defs>${defs}</defs>${grid}${paths}</svg>`;
   }
 
   /* ---------- 세로 막대(부서·성별 비교) ---------- */
   function columns(rows, opts) {
     opts = opts || {};
     const W = 640, H = opts.height || 230;
-    const pad = { l: 34, r: 12, t: 18, b: 46 };
+    const pad = { l: 36, r: 14, t: 30, b: 50 };
     const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
     const max = opts.max || 100;
     const n = Math.max(1, rows.length);
     const slot = iw / n;
-    const bw = Math.min(58, slot * 0.56);
+    const bw = Math.min(56, slot * 0.5);
     const y = (v) => pad.t + ih - (v / max) * ih;
+    const defs = [];
     let g = '';
     for (let v = 0; v <= max; v += max / 4) {
-      g += `<line x1="${pad.l}" y1="${y(v).toFixed(1)}" x2="${W - pad.r}" y2="${y(v).toFixed(1)}" stroke="#EEF2F7"/>`;
-      g += `<text x="${pad.l - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#94A3B8">${Math.round(v)}</text>`;
+      g += `<line x1="${pad.l}" y1="${y(v).toFixed(1)}" x2="${W - pad.r}" y2="${y(v).toFixed(1)}" stroke="${v === 0 ? '#D8DFE9' : '#EEF2F7'}" stroke-width="1"/>`;
+      g += `<text x="${pad.l - 7}" y="${(y(v) + 3.4).toFixed(1)}" text-anchor="end" font-size="9" fill="#A6B1C2" font-weight="600">${Math.round(v)}</text>`;
     }
     if (opts.threshold) {
-      g += `<line x1="${pad.l}" y1="${y(opts.threshold).toFixed(1)}" x2="${W - pad.r}" y2="${y(opts.threshold).toFixed(1)}" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="6 4"/>`;
+      g += `<line x1="${pad.l}" y1="${y(opts.threshold).toFixed(1)}" x2="${W - pad.r}" y2="${y(opts.threshold).toFixed(1)}" stroke="#B42318" stroke-width="1.1" stroke-dasharray="6 4" opacity=".65"/>`;
+      g += `<text x="${W - pad.r - 1}" y="${(y(opts.threshold) - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="800" fill="#A8231A">상위 25% ${opts.threshold}</text>`;
     }
     rows.forEach((r, i) => {
       const x = pad.l + slot * i + (slot - bw) / 2;
-      const color = r.color || toneColor[r.tone] || '#0E9F6E';
-      g += `<rect x="${x.toFixed(1)}" y="${y(r.value).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, pad.t + ih - y(r.value)).toFixed(1)}" rx="5" fill="${color}"/>`;
-      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y(r.value) - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2545">${r.text || f1(r.value)}</text>`;
+      const top = y(r.value);
+      const h = Math.max(2, pad.t + ih - top);
+      const color = r.color || toneColor[r.tone] || '#0E9A78';
+      const id = nid('v');
+      defs.push(vgrad(id, r.tone, color));
+      g += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="7" fill="url(#${id})"/>`;
+      g += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="1" fill="rgba(255,255,255,.28)"/>`;
+      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(top - 8).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0B1324">${r.text || f1(r.value)}</text>`;
       const lb = String(r.label);
-      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pad.t + ih + 16).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(lb.length > 8 ? lb.slice(0, 8) + '…' : lb)}</text>`;
+      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pad.t + ih + 17).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#3A465B">${esc(lb.length > 8 ? lb.slice(0, 8) + '…' : lb)}</text>`;
       if (r.sub) {
-        g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pad.t + ih + 30).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#64748B">${esc(r.sub)}</text>`;
+        g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pad.t + ih + 31).toFixed(1)}" text-anchor="middle" font-size="8.8" fill="#A6B1C2" font-weight="600">${esc(r.sub)}</text>`;
       }
     });
     const cap = opts.threshold
       ? `<div class="ch-cap"><i></i>빨간 점선 = 상위 25% 기준 ${opts.threshold}점 (성별 구분 없는 남성 참고치)</div>` : '';
-    return `<svg class="ch-cols" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label || '비교 차트')}">${g}</svg>${cap}`;
+    return `<svg class="ch-cols" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label || '비교 차트')}">
+      <defs>${defs.join('')}</defs>${g}</svg>${cap}`;
   }
 
   /* ---------- 100% 누적 막대(분포) ---------- */
@@ -116,17 +163,17 @@ window.CH = (function () {
       return `<div class="ch-stack-row">
         <div class="ch-stack-label">${esc(r.label)}<span>${r.n}명</span></div>
         <div class="ch-stack-track">
-          ${seg('low', '#0E9F6E', '양호')}${seg('mid', '#F59E0B', '잠재위험')}${seg('high', '#DC2626', '고위험')}
+          ${seg('low', 'linear-gradient(180deg,#34C79A,#0E8A6B)', '양호')}${seg('mid', 'linear-gradient(180deg,#EFBB5C,#D08A17)', '잠재위험')}${seg('high', 'linear-gradient(180deg,#E06A55,#C0392B)', '고위험')}
         </div>
-        <div class="ch-stack-val">고위험 ${r.highRatio}%</div>
+        <div class="ch-stack-val">고위험 <b style="color:${r.highRatio >= 25 ? '#A8231A' : '#3A465B'}">${r.highRatio}%</b></div>
       </div>`;
     }).join('')}</div>
-    <div class="ch-legend">
-      <span><i style="background:#0E9F6E"></i>양호</span>
-      <span><i style="background:#F59E0B"></i>잠재위험군</span>
-      <span><i style="background:#DC2626"></i>고위험군</span>
+    ${opts.legend === false ? '' : `<div class="ch-legend">
+      <span><i style="background:linear-gradient(180deg,#34C79A,#0E8A6B)"></i>양호</span>
+      <span><i style="background:linear-gradient(180deg,#EFBB5C,#D08A17)"></i>잠재위험군</span>
+      <span><i style="background:linear-gradient(180deg,#E06A55,#C0392B)"></i>고위험군</span>
       <span class="hint">숫자는 인원 (명)</span>
-    </div>`;
+    </div>`}`;
   }
 
   /* ---------- 진행률 바 ---------- */
