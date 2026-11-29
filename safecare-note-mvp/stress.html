@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>직무스트레스(KOSS-SF1 26문항) 자가진단 · 기업 리포트 · 세이프케어 노트</title>
 <link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/console.css">
 </head>
 <body data-page="stress">
 
-<header class="topbar no-print">
+<header class="topbar no-print admin-only">
   <div class="topbar-inner">
     <a class="brand" href="index.html">
       <span class="brand-mark">S</span>
@@ -19,6 +20,7 @@
       <a href="index.html" data-nav="dashboard">대시보드</a>
       <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
       <a href="stress.html" data-nav="stress">직무스트레스</a>
+      <a href="admin.html" data-nav="admin">사업장 콘솔</a>
       <a href="index.html#pricing" data-nav="pricing">요금제</a>
     </nav>
     <div class="topbar-right">
@@ -33,7 +35,42 @@
 </header>
 
 <main class="page">
-  <div class="page-head no-print">
+  <!-- ===== 직원용 모드 (stress.html?site=...&name=...) ===== -->
+  <div class="emp-only emp-hero" id="emp-hero">
+    <div class="emp-badge">세이프케어 노트 · 직무스트레스 자가진단</div>
+    <h1 id="emp-site-name">우리 사업장</h1>
+    <p>산업안전보건기준에 관한 규칙 제669조에 따른 <b>직무스트레스 요인 평가</b>입니다.<br>
+     26문항 · 약 3분 · <b>무기명</b>으로 진행되며, 결과는 사업장 전체 통계로만 집계됩니다.</p>
+    <div class="emp-meta"><span id="emp-site-meta">약 3분 · 26문항 · 무기명</span><span>개인 식별정보를 받지 않습니다</span></div>
+  </div>
+
+  <div class="emp-only" id="emp-form">
+    <div class="emp-card">
+      <h2>응답자 정보</h2>
+      <div class="help" style="margin:0 0 12px">부서·성별·연령대는 통계 분류에만 사용됩니다. 이름은 받지 않습니다.</div>
+      <div class="grid grid-3" style="gap:12px">
+        <div class="field" style="margin:0" data-emp-only>
+          <label for="emp-dept">부서 <span class="req">*</span></label>
+          <select class="select" id="emp-dept"></select>
+        </div>
+        <div class="field" style="margin:0">
+          <label>성별 <span class="req">*</span> <span class="help" style="display:inline">(참고치 판정 기준)</span></label>
+          <div class="radio-row" style="padding-top:6px">
+            <label><input type="radio" name="gender" value="male" checked> 남성</label>
+            <label><input type="radio" name="gender" value="female"> 여성</label>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label for="emp-age">연령대</label>
+          <select class="select" id="emp-age">
+            <option>20대</option><option>30대</option><option selected>40대</option><option>50대 이상</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-head no-print admin-only">
     <div>
       <div class="eyebrow">KOSS-SF1 26문항 · 8개 영역 · 반기 1회 권장</div>
       <h1>직무스트레스 자가진단 &amp; 기업 리포트</h1>
@@ -46,13 +83,13 @@
     </div>
   </div>
 
-  <div class="note no-print" style="border-radius:12px;font-size:13px;margin-bottom:16px">
+  <div class="note no-print admin-only" style="border-radius:12px;font-size:13px;margin-bottom:16px">
     <b>법적 근거</b> — 산업안전보건기준에 관한 규칙 제669조(직무스트레스에 의한 건강장해 예방 조치)는 장시간 근로·교대작업·정밀기계 조작 등 스트레스가 높은 작업에 대해
     <b>직무스트레스 요인 평가와 개선대책 수립·시행</b>을 요구합니다. 평가 결과와 사후관리 기록을 남겨 두면 점검·중대재해 조사에서 이행 자료가 됩니다.
   </div>
 
   <!-- respondent -->
-  <section class="card card-pad no-print" style="margin-bottom:16px">
+  <section class="card card-pad no-print admin-only" style="margin-bottom:16px">
     <div class="card-head" style="margin-bottom:12px">
       <h2>응답자 정보</h2>
       <span class="hint">이름은 선택 사항이며, 개인 식별정보 없이도 진단할 수 있습니다.</span>
@@ -86,7 +123,7 @@
   <section id="q-host" class="no-print"></section>
 
   <!-- sticky action -->
-  <div class="no-print" id="calc-bar" style="position:sticky;bottom:16px;z-index:40;margin-top:6px">
+  <div class="no-print admin-only" id="calc-bar" style="position:sticky;bottom:16px;z-index:40;margin-top:6px">
     <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-lg)">
       <div style="flex:1;min-width:120px">
         <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px">
@@ -100,7 +137,7 @@
   </div>
 
   <!-- result -->
-  <section id="result" style="display:none;margin-top:28px">
+  <section id="result" class="admin-only" style="display:none;margin-top:28px">
     <div class="card card-pad" style="margin-bottom:16px">
       <div class="card-head">
         <div>
@@ -214,7 +251,25 @@
   </section>
 
   <!-- print-only report sheet -->
-  <div id="print-report" class="print-only"></div>
+  <div id="print-report" class="print-only admin-only"></div>
+  <div class="emp-only emp-bar" id="emp-bar">
+    <div class="prog">
+      <div class="lbl"><span>응답 진행률</span><span id="emp-progress-text">0 / 26</span></div>
+      <div class="progress"><span id="emp-progress-bar" style="width:0%"></span></div>
+    </div>
+    <button class="btn btn-primary" id="emp-submit" disabled>제출하기</button>
+  </div>
+
+  <div class="emp-only" id="emp-done" style="display:none">
+    <div class="emp-card emp-done">
+      <div class="mark">✅</div>
+      <h2>응답이 제출되었습니다</h2>
+      <p>소중한 참여 감사합니다. 응답은 <b>무기명</b>으로 저장되었으며, 사업장 전체 통계에만 반영됩니다.<br>
+        결과는 보건관리자가 <b>사업장 종합보고서</b>로 정리해 사내에 안내합니다.</p>
+      <div class="idbox"><span>응답번호 <b id="emp-done-id">-</b></span><span>부서 <b id="emp-done-dept">-</b></span></div>
+      <div style="margin-top:18px"><button class="btn btn-ghost btn-sm" id="emp-again">다른 직원이 응답하기</button></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-foot no-print">
@@ -227,5 +282,12 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/koss-data.js"></script>
 <script src="assets/js/koss.js"></script>
+<script src="assets/js/workspace.js"></script>
+<script>
+/* 직원용 설문 모드: stress.html?site=<id>&name=<사업장명> */
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.WS) window.WS.bootEmployeeMode();
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사업장 셀프서브 콘솔 · 세이프케어 노트 (SafeCare Note)</title>
+<meta name="description" content="사업장 보건관리자가 직접 결제하고, 전용 설문 링크·QR을 배포하고, 사업장 종합보고서를 발급하는 셀프서브 콘솔">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/console.css">
+</head>
+<body data-page="admin">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      세이프케어 노트
+      <span class="brand-sub">SafeCare Note</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" data-nav="dashboard">대시보드</a>
+      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="stress.html" data-nav="stress">직무스트레스</a>
+      <a href="admin.html" data-nav="admin">사업장 콘솔</a>
+      <a href="index.html#pricing" data-nav="pricing">요금제</a>
+    </nav>
+    <div class="topbar-right">
+      <select class="site-select" id="site-switch" aria-label="사업장 선택"></select>
+      <div class="avatar" id="avatar">관</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head no-print">
+    <div>
+      <div class="eyebrow">사업장 보건관리자 셀프서브</div>
+      <h1>사업장 직무스트레스 측정 콘솔</h1>
+      <p>보건관리자가 <b>직접 결제</b>하고, 결제 즉시 발급되는 <b>전용 설문 링크·QR</b>을 직원에게 배포하면, 응답이 자동 집계되어 <b>사업장 종합보고서 1건</b>이 완성됩니다. 관리자 개입 없이 진행됩니다.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" id="btn-new-site">+ 새 사업장 개설</button>
+      <button class="btn btn-navy btn-sm" id="btn-goto-report">종합보고서 보기</button>
+    </div>
+  </div>
+
+  <!-- step tabs -->
+  <div class="steps no-print" id="steps">
+    <button class="step on" data-step="1"><span class="n">1</span> 사업장 개설·결제</button>
+    <button class="step" data-step="2"><span class="n">2</span> 전용 링크·QR 배포</button>
+    <button class="step" data-step="3"><span class="n">3</span> 결과 대시보드</button>
+    <button class="step" data-step="4"><span class="n">4</span> 사업장 종합보고서</button>
+  </div>
+
+  <!-- ============ STEP 1 ============ -->
+  <section class="panel" id="panel-1">
+    <div id="site-list-wrap" style="margin-bottom:16px"></div>
+
+    <div class="grid grid-1-2" id="onboard-grid">
+      <!-- left: form -->
+      <div class="card card-pad">
+        <div class="card-head"><h2>사업장 정보</h2><span class="hint">결제자 = 보건관리자</span></div>
+
+        <div class="field">
+          <label for="f-name">사업장명 <span class="req">*</span></label>
+          <input class="input" id="f-name" placeholder="예: (주)한빛정밀 제2공장" autocomplete="organization">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-industry">업종</label>
+            <select class="select" id="f-industry">
+              <option>제조</option><option>건설</option><option>물류·운송</option>
+              <option>사무·서비스</option><option>보건·의료</option><option>기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-heads">대상 인원 <span class="req">*</span></label>
+            <input class="input" id="f-heads" type="number" min="5" max="3000" value="120" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-contact">담당자 성함 <span class="req">*</span></label>
+            <input class="input" id="f-contact" placeholder="예: 김현수" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-role">담당 역할</label>
+            <select class="select" id="f-role">
+              <option>보건관리자</option><option>안전관리자</option><option>인사담당</option><option>대표</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-phone">연락처 <span class="req">*</span></label>
+            <input class="input" id="f-phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-email">이메일 (보고서 수신)</label>
+            <input class="input" id="f-email" placeholder="manager@company.co.kr" inputmode="email" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-depts">부서 목록 <span class="help" style="display:inline">(쉼표로 구분 · 직원 설문의 부서 선택지)</span></label>
+          <input class="input" id="f-depts" value="생산1팀, 생산2팀, 물류팀, 품질관리팀, 사무관리팀">
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-top:16px">
+        <div class="card-head"><h2>결제하면 자동으로 되는 일</h2><span class="badge green">관리자 개입 없음</span></div>
+        <div class="auto-list">
+          <div class="auto-item"><span class="ai">1</span><div><b>전용 설문 링크·QR 즉시 발급</b><div>직원은 링크 클릭(또는 QR 스캔)만 하면 26문항 설문으로 바로 들어갑니다. 관리자 메뉴·결제 화면은 보이지 않습니다.</div></div></div>
+          <div class="auto-item"><span class="ai">2</span><div><b>응답 자동 집계</b><div>부서·성별·연령대별 평균과 고위험군 비율이 실시간으로 계산됩니다.</div></div></div>
+          <div class="auto-item"><span class="ai">3</span><div><b>사업장 종합보고서 1건</b><div>A4 9쪽(표지·개요·전사 결과·부서 비교·성별/연령·개선 Top3·법정 사후관리·연간 개선계획서·부록)을 PDF로 바로 저장합니다.</div></div></div>
+          <div class="auto-item"><span class="ai">4</span><div><b>재평가 일정 관리</b><div>6개월 후 동일 도구 재평가를 위해 응답·보고서가 사업장 단위로 보관됩니다.</div></div></div>
+        </div>
+        <div class="note" style="border-radius:10px;margin-top:12px;font-size:12.5px">
+          <b>데모 안내</b> — 실제 카드 청구는 발생하지 않습니다. 결제·발급·집계·보고서는 이 브라우저 안에서 실제로 동작합니다.
+        </div>
+      </div>
+
+      <!-- right: product + quote + payment -->
+      <div>
+        <div class="card card-pad" style="margin-bottom:16px">
+          <div class="card-head"><h2>상품 선택</h2><span class="hint">인원에 따라 자동 견적</span></div>
+          <div class="prod-list" id="prod-list"></div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:16px">
+          <div class="card-head"><h2>견적서</h2><span class="badge navy" id="quote-badge">부가세 별도</span></div>
+          <div id="quote-body"></div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head"><h2>결제 수단</h2><span class="badge amber">데모 결제 · 실제 청구 없음</span></div>
+          <div class="segmented" id="pay-tabs" role="group" aria-label="결제 수단">
+            <button type="button" class="on" data-pay="card">신용·체크카드</button>
+            <button type="button" data-pay="bank">계좌이체(가상계좌)</button>
+            <button type="button" data-pay="invoice">세금계산서</button>
+          </div>
+
+          <div class="pay-body" id="pay-card" style="margin-top:14px">
+            <div class="field">
+              <label for="c-no">카드번호 <span class="req">*</span></label>
+              <input class="input" id="c-no" placeholder="0000-0000-0000-0000" inputmode="numeric" maxlength="19">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="c-exp">유효기간 <span class="req">*</span></label>
+                <input class="input" id="c-exp" placeholder="MM/YY" inputmode="numeric" maxlength="5">
+              </div>
+              <div class="field">
+                <label for="c-inst">할부</label>
+                <select class="select" id="c-inst"><option>일시불</option><option>3개월</option><option>6개월</option></select>
+              </div>
+            </div>
+            <div class="help">데모이므로 카드 정보는 저장·전송되지 않습니다. 실제 서비스는 PG(토스페이먼츠·포트원) 결제창으로 연결됩니다.</div>
+          </div>
+
+          <div class="pay-body" id="pay-bank" style="margin-top:14px;display:none">
+            <div class="field">
+              <label for="b-bank">입금 은행</label>
+              <select class="select" id="b-bank"><option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협</option></select>
+            </div>
+            <div class="help">결제 완료 시 <b>가상계좌</b>가 발급되고, 입금 확인 시 워크스페이스가 활성화됩니다(데모에서는 즉시 활성화).</div>
+          </div>
+
+          <div class="pay-body" id="pay-invoice" style="margin-top:14px;display:none">
+            <div class="field">
+              <label for="i-biz">사업자등록번호 <span class="req">*</span></label>
+              <input class="input" id="i-biz" placeholder="000-00-00000" inputmode="numeric" maxlength="12">
+            </div>
+            <div class="field">
+              <label for="i-mail">세금계산서 수신 이메일 <span class="req">*</span></label>
+              <input class="input" id="i-mail" placeholder="tax@company.co.kr" inputmode="email">
+            </div>
+            <div class="help">계산서 발행 후 7일 이내 입금 조건 · 데모에서는 발행 요청으로 처리됩니다.</div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-pay" style="margin-top:16px">결제하고 워크스페이스 개설</button>
+          <div class="help" id="pay-hint" style="text-align:center;margin-top:8px">결제 완료 즉시 전용 설문 링크·QR이 발급됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- payment done -->
+    <div class="card card-pad" id="paid-card" style="display:none;margin-top:16px"></div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section class="panel" id="panel-2" style="display:none">
+    <div class="card card-pad" id="deploy-head"></div>
+    <div class="grid grid-2-1" style="margin-top:16px">
+      <div>
+        <div class="card card-pad" style="margin-bottom:16px">
+          <div class="card-head"><h2>직원용 전용 설문 링크</h2><span class="badge green">사업장 전용</span></div>
+          <div class="url-box" id="survey-url"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-primary btn-sm" id="btn-copy-url">링크 복사</button>
+            <a class="btn btn-ghost btn-sm" id="btn-open-url" href="#" target="_blank" rel="noopener">직원 화면으로 열기</a>
+            <button class="btn btn-ghost btn-sm" id="btn-print-qr">QR 인쇄용 열기</button>
+          </div>
+          <div class="help" style="margin-top:8px">직원은 이 링크로 들어오면 <b>관리자 메뉴·결제 화면 없이 설문 26문항만</b> 보게 됩니다. (약 3분)</div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head"><h2>카톡·사내공지 안내문</h2><span class="hint">그대로 복사해 붙여넣기</span></div>
+          <textarea class="textarea" id="notice-text" rows="12" style="font-size:12.5px;line-height:1.6"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-primary btn-sm" id="btn-copy-notice">안내문 복사</button>
+            <button class="btn btn-ghost btn-sm" id="btn-notice-kakao">카카오톡용 짧은 문구</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card card-pad" style="text-align:center">
+          <div class="card-head"><h2>스캔용 QR</h2><span class="badge navy" id="qr-ver">SVG</span></div>
+          <div id="qr-host" class="qr-host"></div>
+          <div class="help" style="margin-top:6px">휴대폰 카메라로 스캔 → 설문 시작</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-ghost btn-sm btn-block" id="btn-download-qr">QR 이미지 저장</button>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:16px">
+          <div class="card-head"><h2>응답 현황</h2><span class="badge" id="resp-badge">0명</span></div>
+          <div id="deploy-progress"></div>
+          <div id="deploy-recent" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 ============ -->
+  <section class="panel" id="panel-3" style="display:none">
+    <div class="card card-pad" id="dash-head" style="margin-bottom:16px"></div>
+
+    <div class="grid grid-4" id="dash-kpi" style="margin-bottom:16px"></div>
+
+    <div class="grid grid-2-1" style="margin-bottom:16px">
+      <div class="card card-pad">
+        <div class="card-head"><h2>8개 영역 전사 평균 vs 한국인 참고치</h2>
+          <div class="legend" style="font-size:12px"><span><i style="background:#F59E0B;width:3px"></i>상위 50%</span><span><i style="background:#B91C1C;width:3px"></i>상위 25%</span></div>
+        </div>
+        <div id="chart-areas"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><h2>영역 프로파일</h2><span class="hint">전사 vs 상위 25%</span></div>
+        <div id="chart-radar"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-bottom:16px">
+      <div class="card card-pad">
+        <div class="card-head"><h2>부서별 직무스트레스 비교</h2><span class="hint">총점(8영역 평균)</span></div>
+        <div id="chart-dept"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><h2>성별·연령대별 위험군 분포</h2><span class="hint">양호 / 잠재 / 고위험</span></div>
+        <div id="chart-dist"></div>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-bottom:16px">
+      <div class="card-head"><h2>부서별 상세</h2><span class="hint">고위험 비율 순</span></div>
+      <div class="table-scroll">
+        <table class="table" id="dept-table">
+          <thead><tr><th>부서</th><th class="num">응답</th><th class="num">총점</th><th class="num">고위험</th><th>최고 점수 영역</th><th>최우선 개선 대책</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-head">
+        <h2>응답 목록</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="btn-sample30">샘플 직원 30명 추가</button>
+          <button class="btn btn-ghost btn-sm" id="btn-sample50">샘플 50명 추가</button>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-resp">응답 전체 삭제</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="table" id="resp-table">
+          <thead><tr><th>응답번호</th><th>부서</th><th>성별</th><th>연령대</th><th class="num">총점</th><th class="num">고위험 영역</th><th>판정</th><th>제출</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="help" style="margin-top:10px">응답은 이 브라우저에만 저장됩니다(데모). 실제 서비스는 서버(DB)에 무기명·암호화로 저장되고 개인 식별정보와 분리 보관합니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 ============ -->
+  <section class="panel" id="panel-4" style="display:none">
+    <div class="card card-pad no-print" id="report-head" style="margin-bottom:16px"></div>
+    <div id="report-host"></div>
+  </section>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="inner">
+    <div>© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note) — <b>데모</b></div>
+    <div>본 화면의 사업장·인원·금액은 시연용이며 실제 결제·청구가 발생하지 않습니다. KOSS-SF1은 한국산업안전보건공단 표준 측정도구입니다.</div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/koss-data.js"></script>
+<script src="assets/js/qr.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/workspace.js"></script>
+<script src="assets/js/report.js"></script>
+<script src="assets/js/console.js"></script>
+</body>
+</html>
