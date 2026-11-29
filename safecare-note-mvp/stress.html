@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>직무스트레스(KOSS-SF1 26문항) 자가진단 · 기업 리포트 · 세이프케어 노트</title>
+<meta name="theme-color" content="#0B1B3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -20,9 +21,9 @@
     </a>
     <nav class="nav">
       <a href="index.html" data-nav="dashboard">대시보드</a>
-      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="tbm.html" data-nav="tbm">TBM·교육일지</a>
       <a href="stress.html" data-nav="stress">직무스트레스</a>
-      <a href="admin.html" data-nav="admin">사업장 콘솔</a>
+      <a href="admin.html" data-nav="admin">사업장 관리</a>
       <a href="index.html#pricing" data-nav="pricing">요금제</a>
     </nav>
     <div class="topbar-right">
@@ -72,18 +73,24 @@
     </div>
   </div>
 
-  <div class="page-head no-print admin-only">
-    <div>
+  <section class="page-head hero-band no-print admin-only">
+    <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
+    <div class="hero-copy">
       <div class="eyebrow">KOSS-SF1 26문항 · 8개 영역 · 반기 1회 권장</div>
       <h1>직무스트레스 자가진단 &amp; 기업 리포트</h1>
-      <p>한국인 직무스트레스 측정도구 단축형(KOSS-SF1, KOSHA GUIDE E-G-2-2025)으로 물리적 환경·직무요구·직무자율·관계갈등·직무불안정·조직체계·보상부적절·직장문화 8개 영역 26문항을 100점 환산하고, 한국인 참고치로 위험군을 판정합니다.</p>
+      <p>한국인 직무스트레스 측정도구 단축형(<b>KOSS-SF1</b>, KOSHA GUIDE E-G-2-2025)으로 물리적 환경·직무요구·직무자율·관계갈등·직무불안정·조직체계·보상부적절·직장문화 8개 영역 26문항을 100점 환산하고, 한국인 참고치로 위험군을 판정합니다.</p>
+      <div class="hero-chips">
+        <span><i class="d-bl"></i>26문항 · 약 3분</span>
+        <span><i class="d-em"></i>상위 50% · 25% 참고치 적용</span>
+        <span><i class="d-co"></i>규칙 제669조 사후관리 포함</span>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" data-sample="low">샘플 · 양호</button>
-      <button class="btn btn-ghost btn-sm" data-sample="mid">샘플 · 잠재위험</button>
-      <button class="btn btn-ghost btn-sm" data-sample="high">샘플 · 고위험</button>
+    <div class="hero-actions">
+      <button class="btn btn-hero-ghost btn-sm" data-sample="low">샘플 · 양호</button>
+      <button class="btn btn-hero-ghost btn-sm" data-sample="mid">샘플 · 잠재위험</button>
+      <button class="btn btn-hero btn-sm" data-sample="high">샘플 · 고위험</button>
     </div>
-  </div>
+  </section>
 
   <div class="note no-print admin-only" style="border-radius:12px;font-size:13px;margin-bottom:16px">
     <b>법적 근거</b> — 산업안전보건기준에 관한 규칙 제669조(직무스트레스에 의한 건강장해 예방 조치)는 장시간 근로·교대작업·정밀기계 조작 등 스트레스가 높은 작업에 대해

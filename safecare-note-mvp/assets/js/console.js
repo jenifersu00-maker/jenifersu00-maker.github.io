@@ -1,4 +1,4 @@
-/* SafeCare Note — 사업장 셀프서브 콘솔
+/* SafeCare Note — 사업장 평가 관리(결제→배포→집계→보고서)
    결제(시뮬레이션) → 전용 설문 링크·QR 발급 → 응답 집계 대시보드 → 사업장 종합보고서 */
 (function () {
   'use strict';
@@ -104,13 +104,13 @@
     if (!host) return;
     if (!list.length) {
       host.innerHTML = `<div class="note" style="border-radius:12px">
-        아직 개설된 사업장이 없습니다. 아래에서 <b>사업장 정보 입력 → 견적 확인 → 결제</b>를 마치면
+        아직 등록된 사업장이 없습니다. 아래에서 <b>사업장 정보 입력 → 견적 확인 → 결제</b>를 마치면
         전용 설문 링크·QR과 결과 대시보드가 바로 열립니다.
       </div>`;
       return;
     }
     host.innerHTML = `<div class="card card-pad">
-      <div class="card-head"><h2>개설된 사업장 ${list.length}곳</h2><span class="hint">이 브라우저에 저장된 워크스페이스</span></div>
+      <div class="card-head"><h2>등록된 사업장 ${list.length}곳</h2><span class="hint">이 브라우저에 저장된 사업장</span></div>
       <div class="site-list">${list.map((s) => {
         const agg = window.WS.aggregate(s);
         return `<div class="site-item ${s.id === state.siteId ? 'on' : ''}" data-site="${s.id}">
@@ -319,7 +319,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>
         </div>
         <div style="flex:1;min-width:0">
-          <h2 style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">결제 완료 — 워크스페이스가 개설되었습니다</h2>
+          <h2 style="font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em">결제 완료 — 사업장 평가를 시작할 수 있습니다</h2>
           <div class="hint">${esc(site.name)} · 주문번호 ${esc(site.orderNo)} · ${esc(site.payMethodLabel)} · ${esc(site.payDetail.split('·')[0].trim())}</div>
         </div>
         <span class="badge green">결제 승인 완료</span>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI TBM·법정 안전보건교육일지 생성 · 세이프케어 노트</title>
+<title>TBM·법정 안전보건교육일지 작성 · 세이프케어 노트</title>
+<meta name="theme-color" content="#0B1B3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -19,9 +20,9 @@
     </a>
     <nav class="nav">
       <a href="index.html" data-nav="dashboard">대시보드</a>
-      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="tbm.html" data-nav="tbm">TBM·교육일지</a>
       <a href="stress.html" data-nav="stress">직무스트레스</a>
-      <a href="admin.html" data-nav="admin">사업장 콘솔</a>
+      <a href="admin.html" data-nav="admin">사업장 관리</a>
       <a href="index.html#pricing" data-nav="pricing">요금제</a>
     </nav>
     <div class="topbar-right">
@@ -37,17 +38,23 @@
 </header>
 
 <main class="page">
-  <div class="page-head no-print">
-    <div>
-      <div class="eyebrow">문서 자동화 · 1분 작성</div>
+  <section class="page-head hero-band no-print">
+    <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">문서 작성 · 1분이면 끝</div>
       <h1>TBM 일지 &amp; 법정 안전보건교육일지</h1>
-      <p>현장 정보와 오늘의 작업만 입력하면, 산안법 개정사항(제39조 폭염·한파 보건조치)이 반영된 A4 일지 2종이 생성됩니다.</p>
+      <p>현장 정보와 오늘의 작업만 입력하면 산안법 개정사항(<b>제39조 폭염·한파 보건조치</b>)이 반영된 A4 일지 2종이 바로 나옵니다.</p>
+      <div class="hero-chips">
+        <span><i class="d-em"></i>서명란 포함 A4 서식</span>
+        <span><i class="d-bl"></i>공종별 위험요인 15종</span>
+        <span><i class="d-am"></i>한파·폭염 의무조치 자동 판정</span>
+      </div>
     </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-ghost btn-sm" id="btn-sample">예시 데이터 채우기</button>
-      <a class="btn btn-ghost btn-sm" href="stress.html">직무스트레스 진단 →</a>
+    <div class="hero-actions">
+      <button class="btn btn-hero-ghost btn-sm" id="btn-sample">예시 데이터 채우기</button>
+      <a class="btn btn-hero btn-sm" href="stress.html">직무스트레스 진단 →</a>
     </div>
-  </div>
+  </section>
 
   <div class="workspace">
     <!-- ============ form ============ -->
@@ -55,7 +62,7 @@
       <div class="card-pad" style="padding-bottom:12px">
         <div class="card-head" style="margin-bottom:12px">
           <h2>작업 정보 입력</h2>
-          <span class="badge green">AI 반영</span>
+          <span class="badge green">최신 법령 반영</span>
         </div>
 
         <div class="form-scroll">
@@ -145,7 +152,7 @@
           <div class="note" id="weather-desc" style="font-size:12px;border-radius:8px"></div>
         </div>
 
-        <button class="btn btn-primary btn-block" id="btn-generate" style="margin-top:14px">✦ AI 일지 생성</button>
+        <button class="btn btn-primary btn-block" id="btn-generate" style="margin-top:14px">✦ 일지 자동 작성</button>
         <div class="help" style="text-align:center;margin-top:8px">생성 후 인쇄 / PDF 저장으로 A4 서식 출력</div>
       </div>
     </section>
@@ -163,7 +170,7 @@
         <button class="btn btn-navy btn-sm" id="btn-print" disabled>인쇄 / PDF 저장</button>
       </div>
 
-      <div class="doc-hint no-print" id="preview-empty">← 왼쪽에서 작업 정보를 입력하고 <b>AI 일지 생성</b>을 누르면 A4 서식 문서가 여기에 표시됩니다.</div>
+      <div class="doc-hint no-print" id="preview-empty">← 왼쪽에서 작업 정보를 입력하고 <b>일지 자동 작성</b>을 누르면 A4 서식 문서가 여기에 표시됩니다.</div>
       <div class="doc-hint mobile-only">📄 A4 미리보기 — 문서를 좌우로 밀어 전체를 확인하세요.</div>
 
       <div class="doc-wrap">
@@ -172,8 +179,8 @@
             <div style="text-align:center;margin-bottom:26px">
               <div class="big">📄</div>
               <b style="color:#0B2545;font-size:15px">아직 생성된 문서가 없습니다</b>
-              <div class="help" style="margin-top:6px">예시 데이터를 채운 뒤 <b>AI 일지 생성</b>을 누르면 TBM 일지와 교육일지가 동시에 만들어집니다.</div>
-              <span class="badge green" style="margin-top:12px">TBM 일지 + 법정 교육일지 2종 동시 생성</span>
+              <div class="help" style="margin-top:6px">예시 데이터를 채운 뒤 <b>일지 자동 작성</b>을 누르면 TBM 일지와 교육일지가 동시에 만들어집니다.</div>
+              <span class="badge green" style="margin-top:12px">TBM 일지 + 법정 교육일지 2종 동시 작성</span>
             </div>
             <div class="grid grid-3" style="gap:12px">
               <div style="background:#F8FAFC;border-radius:12px;padding:14px">

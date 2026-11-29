@@ -635,3 +635,148 @@ footer.site-foot .inner {
 /* result tab panels: only one shown on screen, both printed */
 .tabpanel.off { display: none; }
 @media print { .tabpanel.off { display: block !important; } }
+
+/* ============================================================
+   16. 컬러 리프레시 · 히어로 배너 (2026-11-29)
+   · 무채색 템플릿 느낌을 걷어내고, 실제 B2B 서비스의 색을 입힌다.
+   · 본문은 밝은 바탕 + 큰 고대비 글씨를 유지하고, 색은 강조에만 쓴다.
+   ============================================================ */
+:root {
+  --c-blue: #2563EB;      --c-blue-050: #EFF6FF;   --c-blue-100: #DBEAFE;
+  --c-indigo: #4F46E5;    --c-indigo-050: #EEF2FF; --c-indigo-100: #E0E7FF;
+  --c-emerald: #059669;   --c-emerald-050: #ECFDF5;--c-emerald-100: #D1FAE5;
+  --c-amber: #D97706;     --c-amber-050: #FEF3C7;  --c-amber-100: #FDE8B5;
+  --c-coral: #E11D48;     --c-coral-050: #FFF1F4;  --c-coral-100: #FFE0E7;
+  --c-teal: #0D9488;
+}
+
+/* ---- 상단 컬러 시그니처 라인 ---- */
+.topbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2;
+  background: linear-gradient(90deg, #2563EB 0%, #4F46E5 26%, #0D9488 58%, #059669 80%, #D97706 100%);
+}
+
+/* ---- 히어로 배너 (페이지 헤더) ---- */
+.page-head.hero-band {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  margin-bottom: 24px; padding: 32px 36px 34px; border-radius: 26px;
+  background:
+    radial-gradient(120% 130% at 86% -30%, rgba(37, 99, 235, .60), transparent 62%),
+    radial-gradient(80% 120% at 4% 130%, rgba(13, 148, 136, .55), transparent 64%),
+    linear-gradient(116deg, #0A1B3D 0%, #122E63 38%, #0B4A63 72%, #0F766E 100%);
+  color: #fff;
+  box-shadow: 0 26px 54px -32px rgba(10, 27, 61, .8), inset 0 1px 0 rgba(255, 255, 255, .13);
+}
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(2px); }
+.hero-orb.o1 { width: 260px; height: 260px; right: -60px; top: -120px; background: radial-gradient(circle, rgba(251, 191, 36, .30), transparent 66%); }
+.hero-orb.o2 { width: 220px; height: 220px; right: 120px; bottom: -150px; background: radial-gradient(circle, rgba(225, 29, 72, .26), transparent 68%); }
+.hero-orb.o3 { width: 300px; height: 300px; left: -120px; bottom: -190px; background: radial-gradient(circle, rgba(79, 70, 229, .34), transparent 68%); }
+.hero-copy { position: relative; z-index: 1; min-width: 0; }
+.hero-band .eyebrow { color: #99F6E4; margin-bottom: 10px; }
+.hero-band .eyebrow::before { background: linear-gradient(90deg, #5EEAD4, rgba(94, 234, 212, .1)); }
+.hero-band h1 {
+  font-size: 29px; font-weight: 800; color: #fff; letter-spacing: -0.042em; line-height: 1.24;
+  text-shadow: 0 1px 24px rgba(6, 18, 40, .35);
+}
+.hero-band p { margin: 10px 0 0; color: rgba(255, 255, 255, .82); font-size: 14px; max-width: 74ch; line-height: 1.72; }
+.hero-band p b { color: #fff; font-weight: 750; }
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.hero-chips span {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 11.9px; font-weight: 700;
+  color: rgba(255, 255, 255, .94); background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; padding: 5px 12px;
+  backdrop-filter: blur(6px);
+}
+.hero-chips i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.hero-chips .d-em { background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, .9); }
+.hero-chips .d-bl { background: #60A5FA; box-shadow: 0 0 8px rgba(96, 165, 250, .9); }
+.hero-chips .d-am { background: #FBBF24; box-shadow: 0 0 8px rgba(251, 191, 36, .9); }
+.hero-chips .d-co { background: #FB7185; box-shadow: 0 0 8px rgba(251, 113, 133, .9); }
+.hero-actions { position: relative; z-index: 1; display: flex; gap: 9px; flex-wrap: wrap; flex: none; }
+.btn-hero {
+  background: #fff; color: #10224A; border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow: 0 10px 24px -14px rgba(2, 12, 32, .9), inset 0 1px 0 #fff;
+}
+.btn-hero:hover { background: #F4FAFF; }
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .34);
+  backdrop-filter: blur(6px);
+}
+.btn-hero-ghost:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .5); }
+.hero-band .select, .hero-band .site-select {
+  background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .32);
+  color: #fff; font-weight: 700; backdrop-filter: blur(6px);
+}
+.hero-band .select option { color: #0B1324; background: #fff; }
+
+@media (max-width: 1024px) {
+  .page-head.hero-band { flex-direction: column; align-items: flex-start; padding: 26px 26px 28px; }
+  .hero-band h1 { font-size: 25px; }
+}
+@media (max-width: 860px) {
+  .page-head.hero-band { padding: 22px 20px 24px; border-radius: 20px; gap: 18px; }
+  .hero-band h1 { font-size: 22px; }
+  .hero-band p { font-size: 13.4px; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { flex: 1; }
+}
+
+/* ---- 브랜드 마크 · 포커스 색 ---- */
+.brand-mark {
+  background: linear-gradient(148deg, #3B82F6 0%, #0D9488 55%, #059669 100%);
+  box-shadow: 0 1px 2px rgba(11, 19, 36, .2), 0 8px 16px -8px rgba(13, 148, 136, .75),
+    inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+/* ---- KPI 카드: 항목별 컬러 ---- */
+.grid-4 > .kpi:nth-child(1) { --kc: #2563EB; --kt: #EFF6FF; }
+.grid-4 > .kpi:nth-child(2) { --kc: #059669; --kt: #ECFDF5; }
+.grid-4 > .kpi:nth-child(3) { --kc: #4F46E5; --kt: #EEF2FF; }
+.grid-4 > .kpi:nth-child(4) { --kc: #D97706; --kt: #FEF3C7; }
+.kpi { --kc: #0D9488; --kt: #F0FDFA; }
+.kpi::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--kc), color-mix(in srgb, var(--kc) 18%, #fff));
+}
+.kpi .label .ic { color: var(--kc); background: var(--kt); width: 23px; height: 23px; padding: 4px; border-radius: 8px; opacity: 1; }
+.kpi::after { background: radial-gradient(circle, color-mix(in srgb, var(--kc) 14%, transparent), transparent 68%); }
+.kpi .delta { color: var(--c-emerald); }
+
+/* ---- 요금제 카드: 플랜별 포인트 컬러 ---- */
+.plan[data-plan="starter"] { --pa: #2563EB; --pt: #EFF6FF; }
+.plan[data-plan="pro"] { --pa: #059669; --pt: #ECFDF5; }
+.plan[data-plan="enterprise"] { --pa: #4F46E5; --pt: #EEF2FF; }
+.plan h3::before {
+  content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px;
+  background: var(--pa); margin-right: 9px; vertical-align: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pa) 12%, transparent);
+}
+.plan .price-note { color: var(--sub); }
+.plan.featured {
+  border-color: rgba(5, 150, 105, .42);
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(5, 150, 105, .10), transparent 62%),
+    radial-gradient(90% 60% at 100% 0%, rgba(37, 99, 235, .07), transparent 60%), #fff;
+}
+.plan.featured .plan-flag { background: linear-gradient(180deg, #10B981, #047857); }
+
+/* ---- 배지·진행률 색 확장 ---- */
+.badge.teal { background: #F0FDFA; color: #0F766E; border-color: rgba(13, 148, 136, .16); }
+.badge.indigo { background: var(--c-indigo-050); color: #4338CA; border-color: rgba(79, 70, 229, .16); }
+.badge.coral { background: var(--c-coral-050); color: #BE123C; border-color: rgba(225, 29, 72, .16); }
+.progress.blue > span { background: linear-gradient(90deg, #2563EB 0%, #60A5FA 100%); box-shadow: none; }
+.progress.emerald > span { background: linear-gradient(90deg, #059669 0%, #34D399 100%); box-shadow: none; }
+
+/* ---- 표·경고·안내 색 ---- */
+.table th { color: #7C8AA0; }
+.table tbody tr:hover { background: #FAFCFF; }
+.note { border-left-color: #0D9488; }
+
+/* ---- 인쇄: 히어로는 인쇄하지 않음 ---- */
+@media print {
+  .page-head.hero-band, .topbar::before { display: none !important; }
+}
+
+/* 직원용 제출 바는 직원 모드에서만 보인다(관리 화면에서 앞 바를 가리지 않도록) */
+body:not(.employee) #emp-bar { display: none !important; }

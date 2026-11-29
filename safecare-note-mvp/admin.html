@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사업장 셀프서브 콘솔 · 세이프케어 노트 (SafeCare Note)</title>
-<meta name="description" content="사업장 보건관리자가 직접 결제하고, 전용 설문 링크·QR을 배포하고, 사업장 종합보고서를 발급하는 셀프서브 콘솔">
+<title>사업장 평가 관리 · 세이프케어 노트 (SafeCare Note)</title>
+<meta name="description" content="사업장 보건관리자가 직접 결제하고, 전용 설문 링크·QR을 배포하고, A4 9쪽 사업장 종합보고서를 발급하는 관리 화면">
+<meta name="theme-color" content="#0B1B3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -21,9 +22,9 @@
     </a>
     <nav class="nav">
       <a href="index.html" data-nav="dashboard">대시보드</a>
-      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="tbm.html" data-nav="tbm">TBM·교육일지</a>
       <a href="stress.html" data-nav="stress">직무스트레스</a>
-      <a href="admin.html" data-nav="admin">사업장 콘솔</a>
+      <a href="admin.html" data-nav="admin">사업장 관리</a>
       <a href="index.html#pricing" data-nav="pricing">요금제</a>
     </nav>
     <div class="topbar-right">
@@ -34,17 +35,23 @@
 </header>
 
 <main class="page">
-  <div class="page-head no-print">
-    <div>
-      <div class="eyebrow">사업장 보건관리자 셀프서브</div>
-      <h1>사업장 직무스트레스 측정 콘솔</h1>
-      <p>보건관리자가 <b>직접 결제</b>하고, 결제 즉시 발급되는 <b>전용 설문 링크·QR</b>을 직원에게 배포하면, 응답이 자동 집계되어 <b>사업장 종합보고서 1건</b>이 완성됩니다. 관리자 개입 없이 진행됩니다.</p>
+  <section class="page-head hero-band no-print">
+    <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">사업장 보건관리자 · 직무스트레스 평가</div>
+      <h1>사업장 직무스트레스 평가 관리</h1>
+      <p>보건관리자가 <b>직접 결제</b>하고, 결제 즉시 나오는 <b>전용 설문 링크·QR</b>을 직원에게 보내면 응답이 자동으로 모여 <b>A4 9쪽 사업장 종합보고서</b>까지 한 번에 완성됩니다.</p>
+      <div class="hero-chips">
+        <span><i class="d-em"></i>결제 즉시 링크·QR 발급</span>
+        <span><i class="d-bl"></i>KOSS-SF1 26문항 · 8개 영역</span>
+        <span><i class="d-am"></i>규칙 제669조 사후관리 포함</span>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" id="btn-new-site">+ 새 사업장 개설</button>
-      <button class="btn btn-navy btn-sm" id="btn-goto-report">종합보고서 보기</button>
+    <div class="hero-actions">
+      <button class="btn btn-hero-ghost btn-sm" id="btn-new-site">+ 새 사업장 등록</button>
+      <button class="btn btn-hero btn-sm" id="btn-goto-report">종합보고서 보기</button>
     </div>
-  </div>
+  </section>
 
   <!-- step tabs -->
   <div class="steps no-print" id="steps">
@@ -123,7 +130,7 @@
             <span class="co-num">2</span>
             <div class="co-block-title">
               <h2>상품 선택</h2>
-              <p>대상 인원과 평가 주기에 따라 견적이 자동 계산됩니다. 100인 이상 5%, 300인 이상 10% 할인.</p>
+              <p>대상 인원과 평가 주기에 따라 견적이 자동으로 계산됩니다. 100인 이상 5%, 300인 이상 10% 할인.</p>
             </div>
             <span class="badge navy">인원 자동 견적</span>
           </div>
@@ -171,7 +178,7 @@
                 <label for="b-bank">입금 은행</label>
                 <select class="select" id="b-bank"><option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협</option></select>
               </div>
-              <div class="help">결제 완료 시 <b>가상계좌</b>가 발급되고, 입금 확인 시 워크스페이스가 활성화됩니다(데모에서는 즉시 활성화).</div>
+              <div class="help">결제 완료 시 <b>가상계좌</b>가 발급되고, 입금이 확인되면 사업장 평가가 시작됩니다(데모에서는 즉시 시작).</div>
             </div>
 
             <div class="pay-body" id="pay-invoice" style="margin-top:16px;display:none">
@@ -201,6 +208,35 @@
             <b>데모 안내</b> — 실제 카드 청구는 발생하지 않습니다. 결제·발급·집계·보고서는 이 브라우저 안에서 실제로 동작합니다.
           </div>
         </div>
+
+        <!-- ===== 종합보고서 미리보기 (결제 전) ===== -->
+        <section class="rp-band" id="report-preview" aria-labelledby="rp-title">
+          <div class="rp-band-head">
+            <div class="rp-kicker"><span class="rp-k-dot"></span>결제하면 받는 결과물 · A4 9쪽</div>
+            <h2 id="rp-title">결제하면, 이런 <em>사업장 종합보고서</em>가 나옵니다</h2>
+            <p>응답이 모이면 표지부터 부록까지 <b>9쪽</b>짜리 보고서 한 건이 자동으로 만들어집니다. 아래 4가지가 보고서의 핵심이고, 버튼을 누르면 <b>샘플 30명 데이터로 만든 9쪽 전체</b>를 결제 전에 그대로 넘겨 볼 수 있습니다.</p>
+            <div class="rp-specs">
+              <span>표지·결재란</span><span>8개 영역 참고치 비교</span><span>부서별 히트맵</span><span>법정 사후관리</span><span>연간 개선계획서</span>
+            </div>
+          </div>
+
+          <div class="rp-cta-row">
+            <button type="button" class="rp-cta" id="btn-preview-report">
+              <span class="rp-cta-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.8h7.2L19 8.6v11.6H7z"/><path d="M14 3.8v5h5"/><path d="M9.4 12.6h7M9.4 15.8h5.2"/></svg>
+              </span>
+              <span class="rp-cta-tx"><b>샘플 종합보고서 전체(9쪽) 바로 보기</b><i>결제 전에 스크롤·인쇄 화면 그대로 확인</i></span>
+              <svg class="rp-cta-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="rp-cta-note">샘플 응답 30명 · 실제 보고서는 우리 사업장 응답으로 채워집니다</div>
+          </div>
+
+          <div class="rp-cards" id="rp-cards"></div>
+
+          <div class="rp-band-foot">
+            <b>보고서에 들어가는 것</b> — 평가 개요·판정 기준 / 전사 결과 요약 / 영역·부서별 비교 / 성별·연령대 / 우선 개선 Top 3 / 규칙 제669조 사후관리 / 연간 개선계획서·분기 점검 / 부록(26문항·산출식)
+          </div>
+        </section>
       </div>
 
       <!-- right: sticky receipt -->
@@ -208,13 +244,13 @@
         <div class="receipt">
           <div class="receipt-top">
             <div>
-              <div class="receipt-eyebrow">Payment summary</div>
+              <div class="receipt-eyebrow">결제 예정 금액</div>
               <h2>견적서</h2>
             </div>
             <span class="badge navy" id="quote-badge">부가세 별도</span>
           </div>
           <div id="quote-body"></div>
-          <button class="btn btn-primary btn-pay" id="btn-pay">결제하고 워크스페이스 개설
+          <button class="btn btn-primary btn-pay" id="btn-pay">결제하고 사업장 평가 시작
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </button>
           <div class="help" id="pay-hint" style="text-align:center;margin-top:10px">결제 완료 즉시 전용 설문 링크·QR이 발급됩니다.</div>
@@ -355,6 +391,7 @@
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/workspace.js"></script>
 <script src="assets/js/report.js"></script>
+<script src="assets/js/preview.js"></script>
 <script src="assets/js/console.js"></script>
 </body>
 </html>

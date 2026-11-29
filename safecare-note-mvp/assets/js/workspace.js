@@ -1,5 +1,5 @@
-/* SafeCare Note — 사업장 셀프서브 워크스페이스
-   · 사업장(워크스페이스) 저장/조회, 견적 계산, 응답 저장, 집계, 샘플 데이터, 직원용 설문 모드
+/* SafeCare Note — 사업장 데이터 관리
+   · 사업장 저장/조회, 견적 계산, 응답 저장, 집계, 샘플 데이터, 직원용 설문 모드
    · 데모이므로 모든 데이터는 이 브라우저의 localStorage에만 저장된다(서버 전송 없음). */
 window.WS = (function () {
   'use strict';
@@ -133,8 +133,11 @@ window.WS = (function () {
   }
 
   /* ---------------- 집계 ---------------- */
-  function aggregate(site) {
-    const list = responses(site.id);
+  function aggregate(site) { return aggregateList(site, responses(site.id)); }
+
+  /* 응답 배열을 직접 받아 집계한다(미리보기·샘플 보고서용 — 저장소를 건드리지 않음) */
+  function aggregateList(site, list) {
+    list = list || [];
     const target = Math.max(1, site.headcount || 1);
     const n = list.length;
     const base = {
@@ -467,7 +470,7 @@ window.WS = (function () {
     PRODUCTS, quote, discountRate, payLabel,
     sites, get, upsert, remove, saveSites,
     responses, addResponse, clearResponses, saveResponses,
-    serial, score, summarize, aggregate,
+    serial, score, summarize, aggregate, aggregateList,
     sampleResponses, makeId, surveyUrl, noticeText, bootEmployeeMode
   };
 })();

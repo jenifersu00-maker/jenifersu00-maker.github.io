@@ -1,4 +1,4 @@
-/* SafeCare Note — 콘솔·보고서용 경량 차트 (외부 라이브러리 없음)
+/* SafeCare Note — 관리 화면·보고서용 경량 차트 (외부 라이브러리 없음)
    모든 함수는 HTML 문자열을 반환한다(SVG 또는 CSS 막대). 인쇄(A4)에서도 그대로 출력된다. */
 window.CH = (function () {
   'use strict';
@@ -7,11 +7,12 @@ window.CH = (function () {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 
-  const toneColor = { high: '#C0392B', mid: '#D99A2B', low: '#0F9A78' };
+  /* 색: 고위험 코랄레드 · 잠재위험 앰버 · 양호 에메랄드 (인쇄에서도 구분되는 조합) */
+  const toneColor = { high: '#D92D4B', mid: '#D97706', low: '#059669' };
   const toneGrad = {
-    high: ['#E06A55', '#C0392B'],
-    mid: ['#EFBB5C', '#D08A17'],
-    low: ['#34C79A', '#0E8A6B']
+    high: ['#F2547A', '#C01A3C'],
+    mid: ['#F7B250', '#D97706'],
+    low: ['#34D399', '#047857']
   };
   let uid = 0;
   const nid = (p) => `scn-${p}-${++uid}`;
@@ -163,15 +164,15 @@ window.CH = (function () {
       return `<div class="ch-stack-row">
         <div class="ch-stack-label">${esc(r.label)}<span>${r.n}명</span></div>
         <div class="ch-stack-track">
-          ${seg('low', 'linear-gradient(180deg,#34C79A,#0E8A6B)', '양호')}${seg('mid', 'linear-gradient(180deg,#EFBB5C,#D08A17)', '잠재위험')}${seg('high', 'linear-gradient(180deg,#E06A55,#C0392B)', '고위험')}
+          ${seg('low', 'linear-gradient(180deg,#34D399,#047857)', '양호')}${seg('mid', 'linear-gradient(180deg,#F7B250,#D97706)', '잠재위험')}${seg('high', 'linear-gradient(180deg,#F2547A,#C01A3C)', '고위험')}
         </div>
         <div class="ch-stack-val">고위험 <b style="color:${r.highRatio >= 25 ? '#A8231A' : '#3A465B'}">${r.highRatio}%</b></div>
       </div>`;
     }).join('')}</div>
     ${opts.legend === false ? '' : `<div class="ch-legend">
-      <span><i style="background:linear-gradient(180deg,#34C79A,#0E8A6B)"></i>양호</span>
-      <span><i style="background:linear-gradient(180deg,#EFBB5C,#D08A17)"></i>잠재위험군</span>
-      <span><i style="background:linear-gradient(180deg,#E06A55,#C0392B)"></i>고위험군</span>
+      <span><i style="background:linear-gradient(180deg,#34D399,#047857)"></i>양호</span>
+      <span><i style="background:linear-gradient(180deg,#F7B250,#D97706)"></i>잠재위험군</span>
+      <span><i style="background:linear-gradient(180deg,#F2547A,#C01A3C)"></i>고위험군</span>
       <span class="hint">숫자는 인원 (명)</span>
     </div>`}`;
   }

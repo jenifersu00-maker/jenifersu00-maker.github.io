@@ -1,4 +1,4 @@
-/* SafeCare Note — AI TBM 일지 · 법정 안전보건교육일지 생성기
+/* SafeCare Note — TBM 일지 · 법정 안전보건교육일지 작성기
    입력값 → 문서 생성 → A4 인쇄/PDF. 외부 라이브러리 없이 동작합니다. */
 (function () {
   'use strict';
@@ -137,7 +137,7 @@
     const d = new Date(f.date + 'T00:00:00');
     const no = `SCN-TBM-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(Math.floor(Math.random() * 89) + 10)}`;
 
-    // AI 요약 문장
+    // 핵심 요약 문장
     const weatherWord = w.short === '일반' ? '기상 특이사항이 없는 가운데' :
       w.short === '폭염' ? `체감온도 ${f.temp}℃의 폭염 조건에서` :
       (w.short === '한파' || w.short === '폭설') ? `체감온도 ${f.temp}℃의 한파 조건에서` : `${w.label} 상황에서`;
@@ -220,7 +220,7 @@
 
       <h2><span class="n">1</span> 오늘의 작업 내용</h2>
       <div class="note" style="margin-top:0">
-        <b>AI 요약</b> — ${esc(d.summary)}
+        <b>핵심 요약</b> — ${esc(d.summary)}
       </div>
       <table class="dtable">
         <colgroup><col style="width:14%"><col style="width:86%"></colgroup>
@@ -421,7 +421,7 @@
     }
     const btn = $('#btn-generate');
     btn.disabled = true;
-    btn.textContent = 'AI가 문서를 작성하고 있습니다…';
+    btn.textContent = '문서를 작성하고 있습니다…';
     setTimeout(() => {
       const d = buildDoc();
       d.doneHours = accumulate((f.minutes) / 60);
@@ -430,7 +430,7 @@
       $('#btn-print').disabled = false;
       $('#btn-copy').disabled = false;
       btn.disabled = false;
-      btn.innerHTML = '✦ AI 일지 다시 생성';
+      btn.innerHTML = '✦ 일지 다시 작성';
       $('#preview-empty').style.display = 'none';
       // 결과 탭으로 이동
       switchTab('tbm');
@@ -508,7 +508,7 @@
       setTrade('construction', false);
       state.hazards = ['추락', '낙하물', '중량물', '끼임·말림'];
       renderHazardChips(true);
-      toast('시연용 예시 데이터를 채웠습니다. AI 일지 생성을 눌러 주세요.');
+      toast('예시 데이터를 채웠습니다. 일지 자동 작성을 눌러 주세요.');
     });
     $$('#result-tabs button').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   });
