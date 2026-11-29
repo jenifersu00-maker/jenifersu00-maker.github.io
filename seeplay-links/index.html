@@ -92,6 +92,14 @@
     white-space:nowrap;
   }
   nav.chips a:active{background:#dbe9ff;}
+  nav.chips a.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+  nav.chips a .w{display:inline;}
+  nav.chips a .n{display:none;}
+  @media (max-width:520px){
+    nav.chips a{padding:10px 14px;font-size:15px;}
+    nav.chips a .w{display:none;}
+    nav.chips a .n{display:inline;}
+  }
 
   /* ===== 섹션 ===== */
   section.ep{
@@ -214,10 +222,10 @@
 
   <!-- ===== 편 바로가기 ===== -->
   <nav class="chips" aria-label="편 바로가기">
-    <a href="#19">19편 · 발왕산</a>
-    <a href="#15">15편 · 겨울 동굴</a>
-    <a href="#14">14편 · 서울 봉우리</a>
-    <a href="#category">카테고리</a>
+    <a href="#19" class="on"><span class="w">19편 · 발왕산</span><span class="n">19편</span></a>
+    <a href="#15"><span class="w">15편 · 겨울 동굴</span><span class="n">15편</span></a>
+    <a href="#14"><span class="w">14편 · 서울 봉우리</span><span class="n">14편</span></a>
+    <a href="#category"><span class="w">카테고리</span><span class="n">카테고리</span></a>
   </nav>
 
   <!-- ==== 새 회차 추가 구역 시작 : 아래 첫 <section class="ep">을 통째로 복사해 편 번호·제목·상품만 바꾸면 됩니다 ==== -->
