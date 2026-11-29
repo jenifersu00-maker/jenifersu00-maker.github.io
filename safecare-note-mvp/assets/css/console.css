@@ -216,6 +216,7 @@
 [data-emp-only] { display: none; }
 body.employee [data-emp-only] { display: block; }
 body.employee .emp-only { display: block; }
+body.employee .emp-only.emp-bar { display: flex; }
 body.employee .admin-only { display: none !important; }
 body.employee .topbar { display: none; }
 body.employee .page { max-width: 760px; padding: 18px 16px 120px; }
@@ -242,8 +243,9 @@ body.employee .qgroup { padding: 2px 14px 8px; }
   position: sticky; bottom: 12px; z-index: 40; background: #fff; border: 1px solid var(--line);
   border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow-lg); display: flex; gap: 10px; align-items: center;
 }
-.emp-bar .btn { padding: 10px 16px; }
+.emp-bar .btn { padding: 10px 16px; white-space: nowrap; }
 .emp-bar .prog .lbl { margin-bottom: 4px; }
+body.employee .q { scroll-margin-bottom: 96px; }
 .emp-bar .prog { flex: 1; }
 .emp-bar .prog .lbl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 5px; }
 .emp-done { text-align: center; padding: 26px 18px; }
@@ -253,6 +255,11 @@ body.employee .qgroup { padding: 2px 14px 8px; }
 .emp-done .idbox { display: inline-flex; gap: 14px; margin-top: 14px; background: #F8FAFC; border-radius: 12px; padding: 10px 16px; font-size: 12.5px; color: #334155; }
 
 @media (max-width: 860px) {
+  .emp-bar { padding: 8px 10px; gap: 8px; }
+  .emp-bar .btn { padding: 9px 14px; font-size: 13.5px; }
+  .emp-bar .progress { height: 7px; }
+  .emp-bar .prog .lbl { font-size: 11.5px; margin-bottom: 3px; }
+  .qr-host svg { max-width: 260px; }
   .steps .step { font-size: 12.5px; padding: 8px 12px 8px 8px; }
   .site-item { grid-template-columns: minmax(0, 1fr); }
   .si-kpi { justify-content: flex-start; }
