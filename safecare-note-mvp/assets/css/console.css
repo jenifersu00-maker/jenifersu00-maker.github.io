@@ -277,11 +277,11 @@
   padding: 3px 10px; margin-top: 8px; font-variant-numeric: tabular-nums;
 }
 .qr-stand-qr {
-  margin: 15px auto 11px; width: 100%; max-width: 210px; padding: 10px;
+  margin: 15px auto 11px; width: 100%; max-width: 258px; padding: 10px;
   border-radius: 14px; background: #fff; border: 1px solid var(--line);
   box-shadow: inset 0 0 0 1px #fff;
 }
-.qr-stand-qr svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.qr-stand-qr svg { display: block; width: 100%; height: auto; max-width: 100%; image-rendering: pixelated; }
 .qr-stand-guide {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   font-size: 11.6px; font-weight: 700; color: var(--navy);

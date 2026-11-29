@@ -420,7 +420,7 @@
     // QR — 인쇄용 스탠드 카드
     const qr = window.SCNQR.matrix(url);
     $('#qr-host').innerHTML = qrStand(site,
-      window.SCNQR.svg(url, { size: 220, dark: '#0B1324', label: `${site.name} 직무스트레스 설문 QR` }));
+      window.SCNQR.svg(url, { size: 240, margin: 5, dark: '#0B1324', label: `${site.name} 직무스트레스 설문 QR` }));
     const ver = $('#qr-ver');
     if (ver) ver.textContent = `QR v${qr.version} · 오류정정 M`;
 
