@@ -138,8 +138,9 @@
   .item:active{transform:translateY(2px);box-shadow:0 1px 0 #eef2f8;border-color:#b9d3fb;background:#fbfdff;}
   .item .ico{
     flex:0 0 auto;width:52px;height:52px;border-radius:15px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:27px;background:var(--sky);border:1px solid #d8e6fb;
+    display:block;object-fit:contain;
+    background:#fff;border:1px solid #d8e6fb;
+    padding:2px;
   }
   .item .txt{flex:1 1 auto;min-width:0;}
   .item .name{
@@ -195,7 +196,7 @@
   @media (max-width:430px){
     .wrap{padding-left:15px;padding-right:15px;}
     .item{padding:14px 13px;gap:11px;min-height:84px;border-radius:18px;}
-    .item .ico{width:46px;height:46px;font-size:24px;border-radius:13px;}
+    .item .ico{width:46px;height:46px;border-radius:13px;padding:2px;}
     .item .name{font-size:17.5px;letter-spacing:-.7px;}
     .item .price{font-size:20px;}
     .item .meta{gap:6px;}
@@ -243,7 +244,7 @@
     </p>
 
     <a class="item" href="https://link.coupang.com/a/iV9I9zkdAi" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🧊</span>
+      <img class="ico" src="./img/item-izen.jpg" alt="논슬립 체인 아이젠" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">논슬립 체인 아이젠</span>
         <span class="meta"><span class="price">14,990원</span><span class="off">57%↓</span><span class="tag">빙판길 필수</span></span>
@@ -252,7 +253,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iV9KG7v6NE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🧤</span>
+      <img class="ico" src="./img/item-gloves.png" alt="K2 히트플렉스 니트 장갑" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">K2 히트플렉스 니트 장갑</span>
         <span class="meta"><span class="price">11,900원</span><span class="off">43%↓</span><span class="tag">정상 한파</span></span>
@@ -261,7 +262,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpfdsErzE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🔥</span>
+      <img class="ico" src="./img/item-handwarmer.jpg" alt="2in1 자석 분리형 손난로" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">2in1 자석 분리형 손난로</span>
         <span class="meta"><span class="price">24,900원</span><span class="off">16%↓</span><span class="tag">충전식</span></span>
@@ -270,7 +271,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpd1ps3zw" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">☕</span>
+      <img class="ico" src="./img/item-kettle.jpg" alt="보아르 접이식 전기포트 M1" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">보아르 접이식 전기포트 M1</span>
         <span class="meta"><span class="price">41,410원</span><span class="off">17%↓</span><span class="tag">프리볼트</span></span>
@@ -279,7 +280,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpcjBc9w4" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🪑</span>
+      <img class="ico" src="./img/item-stool.jpg" alt="코멧 접이식 캠핑스툴 3개" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">코멧 접이식 캠핑스툴 3개</span>
         <span class="meta"><span class="price">17,070원</span><span class="off">68%↓</span><span class="tag">높이조절</span></span>
@@ -288,7 +289,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpgLFzuUe" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🎒</span>
+      <img class="ico" src="./img/item-pouch.png" alt="부피제로 압축 파우치 5종" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">부피제로 압축 파우치 5종</span>
         <span class="meta"><span class="price">12,000원</span><span class="off">59%↓</span><span class="tag">캐리어 절반</span></span>
@@ -310,7 +311,7 @@
     </p>
 
     <a class="item" href="https://link.coupang.com/a/iRpfdsErzE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🔥</span>
+      <img class="ico" src="./img/item-handwarmer.jpg" alt="2in1 자석 분리형 손난로" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">2in1 자석 분리형 손난로</span>
         <span class="meta"><span class="price">24,900원</span><span class="off">16%↓</span></span>
@@ -319,7 +320,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iV9KG7v6NE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🧤</span>
+      <img class="ico" src="./img/item-gloves.png" alt="K2 히트플렉스 니트 장갑" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">K2 히트플렉스 니트 장갑</span>
         <span class="meta"><span class="price">11,900원</span><span class="off">43%↓</span></span>
@@ -328,7 +329,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpgLFzuUe" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🎒</span>
+      <img class="ico" src="./img/item-pouch.png" alt="부피제로 압축 파우치 5종" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">부피제로 압축 파우치 5종</span>
         <span class="meta"><span class="price">12,000원</span><span class="off">59%↓</span></span>
@@ -350,7 +351,7 @@
     </p>
 
     <a class="item" href="https://link.coupang.com/a/iV9I9zkdAi" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🧊</span>
+      <img class="ico" src="./img/item-izen.jpg" alt="논슬립 체인 아이젠" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">논슬립 체인 아이젠</span>
         <span class="meta"><span class="price">14,990원</span><span class="off">57%↓</span></span>
@@ -359,7 +360,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iV9KG7v6NE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🧤</span>
+      <img class="ico" src="./img/item-gloves.png" alt="K2 히트플렉스 니트 장갑" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">K2 히트플렉스 니트 장갑</span>
         <span class="meta"><span class="price">11,900원</span><span class="off">43%↓</span></span>
@@ -368,7 +369,7 @@
     </a>
 
     <a class="item" href="https://link.coupang.com/a/iRpfdsErzE" target="_blank" rel="noopener noreferrer">
-      <span class="ico" aria-hidden="true">🔥</span>
+      <img class="ico" src="./img/item-handwarmer.jpg" alt="2in1 자석 분리형 손난로" width="52" height="52" loading="lazy" decoding="async">
       <span class="txt">
         <span class="name">2in1 자석 분리형 손난로</span>
         <span class="meta"><span class="price">24,900원</span><span class="off">16%↓</span></span>
