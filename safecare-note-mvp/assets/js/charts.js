@@ -85,7 +85,6 @@ window.CH = (function () {
     }
     if (opts.threshold) {
       g += `<line x1="${pad.l}" y1="${y(opts.threshold).toFixed(1)}" x2="${W - pad.r}" y2="${y(opts.threshold).toFixed(1)}" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="6 4"/>`;
-      g += `<text x="${pad.l + 2}" y="${(y(opts.threshold) - 5).toFixed(1)}" text-anchor="start" font-size="9.5" font-weight="700" fill="#B91C1C">상위 25% 기준 ${opts.threshold}</text>`;
     }
     rows.forEach((r, i) => {
       const x = pad.l + slot * i + (slot - bw) / 2;
@@ -98,7 +97,9 @@ window.CH = (function () {
         g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pad.t + ih + 30).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#64748B">${esc(r.sub)}</text>`;
       }
     });
-    return `<svg class="ch-cols" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label || '비교 차트')}">${g}</svg>`;
+    const cap = opts.threshold
+      ? `<div class="ch-cap"><i></i>빨간 점선 = 상위 25% 기준 ${opts.threshold}점 (성별 구분 없는 남성 참고치)</div>` : '';
+    return `<svg class="ch-cols" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opts.label || '비교 차트')}">${g}</svg>${cap}`;
   }
 
   /* ---------- 100% 누적 막대(분포) ---------- */

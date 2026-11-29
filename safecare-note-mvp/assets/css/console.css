@@ -289,3 +289,7 @@ body.employee .q { scroll-margin-bottom: 96px; }
 .legend-chip.hl { background: #E7F8F0; color: #047857; }
 .legend-chip.hm { background: #FEF3D7; color: #B45309; }
 .legend-chip.hh { background: #FDE2E1; color: #B91C1C; }
+
+.ch-cap { font-size: 12px; color: var(--sub); font-weight: 600; margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+.ch-cap i { width: 18px; border-top: 2px dashed #B91C1C; display: inline-block; }
+@media print { .ch-cap { font-size: 7pt; } }
