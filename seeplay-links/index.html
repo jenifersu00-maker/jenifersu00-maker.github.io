@@ -138,7 +138,7 @@
     display:block;font-size:18.5px;line-height:1.35;font-weight:800;letter-spacing:-.5px;
     color:var(--ink);
   }
-  .item .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .item .meta{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:6px;}
   .item .price{font-size:21px;font-weight:900;color:var(--red);letter-spacing:-.5px;}
   .item .off{
     font-size:13.5px;font-weight:900;color:#fff;background:var(--green);
@@ -152,6 +152,7 @@
     flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
     color:var(--blue);font-size:13px;font-weight:800;letter-spacing:-.3px;
   }
+  .item .golabel{display:block;line-height:1.2;}
   .item .go .arrow{
     width:38px;height:38px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
@@ -182,6 +183,19 @@
   .fine{margin:20px 0 0;color:#5a6a7f;font-size:13.5px;line-height:1.65;}
   .fine strong{color:#31435c;}
   .fine .cd{display:block;margin-top:10px;padding:12px 14px;background:#fff8d6;border:1px solid #f0dc8a;border-radius:12px;color:#4a3c00;font-weight:700;}
+  /* ===== 좁은 휴대폰 화면(≤430px) 최적화 ===== */
+  @media (max-width:430px){
+    .wrap{padding-left:15px;padding-right:15px;}
+    .item{padding:14px 13px;gap:11px;min-height:84px;border-radius:18px;}
+    .item .ico{width:46px;height:46px;font-size:24px;border-radius:13px;}
+    .item .name{font-size:17.5px;letter-spacing:-.7px;}
+    .item .price{font-size:20px;}
+    .item .meta{gap:6px;}
+    .item .tag{display:none;}
+    .item .go{font-size:11px;}
+    .item .go .arrow{width:34px;height:34px;font-size:18px;}
+    nav.chips{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px;}
+  }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} .item{transition:none;}}
 </style>
 </head>
