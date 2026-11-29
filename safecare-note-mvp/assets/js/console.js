@@ -316,6 +316,8 @@
         <button class="btn btn-ghost" id="paid-new">새 사업장 개설</button>
       </div>`;
     card.style.display = 'block';
+    const form = $('#onboard-grid');
+    if (form) form.style.display = 'none';   // 결제 후에는 완료 카드에 집중
     $('#paid-next').addEventListener('click', () => goStep(2));
     $('#paid-copy').addEventListener('click', async () => {
       toast((await copyText(url)) ? '설문 링크를 복사했습니다.' : '복사에 실패했습니다. 링크를 길게 눌러 복사해 주세요.');
@@ -335,6 +337,8 @@
     renderProducts(); renderQuote(); setPay('card');
     renderSiteList(); renderStepsAvailability();
     $('#paid-card').style.display = 'none';
+    const form = $('#onboard-grid');
+    if (form) form.style.display = '';
     goStep(1);
   }
 
