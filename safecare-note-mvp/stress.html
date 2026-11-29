@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직무스트레스(KOSS-SF1 26문항) 자가진단 · 기업 리포트 · 세이프케어 노트</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="stress">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      세이프케어 노트
+      <span class="brand-sub">SafeCare Note</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" data-nav="dashboard">대시보드</a>
+      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="stress.html" data-nav="stress">직무스트레스</a>
+      <a href="index.html#pricing" data-nav="pricing">요금제</a>
+    </nav>
+    <div class="topbar-right">
+      <select class="site-select" aria-label="사업장 선택">
+        <option>(주)한빛정밀 · 제2공장</option>
+        <option>(주)한빛정밀 · 본사</option>
+        <option>대성산업 · 물류센터</option>
+      </select>
+      <div class="avatar">한</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head no-print">
+    <div>
+      <div class="eyebrow">KOSS-SF1 26문항 · 8개 영역 · 반기 1회 권장</div>
+      <h1>직무스트레스 자가진단 &amp; 기업 리포트</h1>
+      <p>한국인 직무스트레스 측정도구 단축형(KOSS-SF1, KOSHA GUIDE E-G-2-2025)으로 물리적 환경·직무요구·직무자율·관계갈등·직무불안정·조직체계·보상부적절·직장문화 8개 영역 26문항을 100점 환산하고, 한국인 참고치로 위험군을 판정합니다.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" data-sample="low">샘플 · 양호</button>
+      <button class="btn btn-ghost btn-sm" data-sample="mid">샘플 · 잠재위험</button>
+      <button class="btn btn-ghost btn-sm" data-sample="high">샘플 · 고위험</button>
+    </div>
+  </div>
+
+  <div class="note no-print" style="border-radius:12px;font-size:13px;margin-bottom:16px">
+    <b>법적 근거</b> — 산업안전보건기준에 관한 규칙 제669조(직무스트레스에 의한 건강장해 예방 조치)는 장시간 근로·교대작업·정밀기계 조작 등 스트레스가 높은 작업에 대해
+    <b>직무스트레스 요인 평가와 개선대책 수립·시행</b>을 요구합니다. 평가 결과와 사후관리 기록을 남겨 두면 점검·중대재해 조사에서 이행 자료가 됩니다.
+  </div>
+
+  <!-- respondent -->
+  <section class="card card-pad no-print" style="margin-bottom:16px">
+    <div class="card-head" style="margin-bottom:12px">
+      <h2>응답자 정보</h2>
+      <span class="hint">이름은 선택 사항이며, 개인 식별정보 없이도 진단할 수 있습니다.</span>
+    </div>
+    <div class="grid grid-4" style="gap:12px">
+      <div class="field" style="margin:0">
+        <label for="r-name">이름 (선택)</label>
+        <input class="input" id="r-name" placeholder="예: 홍길동" autocomplete="off">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="r-dept">부서</label>
+        <input class="input" id="r-dept" value="생산1팀" autocomplete="off">
+      </div>
+      <div class="field" style="margin:0">
+        <label>성별 <span class="req">*</span> <span class="help" style="display:inline">(참고치 판정 기준)</span></label>
+        <div class="radio-row" style="padding-top:8px">
+          <label><input type="radio" name="gender" value="male" checked> 남성</label>
+          <label><input type="radio" name="gender" value="female"> 여성</label>
+        </div>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="r-age">연령대</label>
+        <select class="select" id="r-age">
+          <option>20대</option><option>30대</option><option selected>40대</option><option>50대 이상</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- questions -->
+  <section id="q-host" class="no-print"></section>
+
+  <!-- sticky action -->
+  <div class="no-print" id="calc-bar" style="position:sticky;bottom:16px;z-index:40;margin-top:6px">
+    <div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-lg)">
+      <div style="flex:1;min-width:120px">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px">
+          <span>응답 진행률</span><span id="progress-text">0 / 26</span>
+        </div>
+        <div class="progress"><span id="progress-bar" style="width:0%"></span></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-reset">초기화</button>
+      <button class="btn btn-primary" id="btn-calc">진단 결과 계산</button>
+    </div>
+  </div>
+
+  <!-- result -->
+  <section id="result" style="display:none;margin-top:28px">
+    <div class="card card-pad" style="margin-bottom:16px">
+      <div class="card-head">
+        <div>
+          <h2 id="result-title">진단 결과</h2>
+          <div class="hint" id="result-sub"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="btn-save">전사 리포트에 추가</button>
+          <button class="btn btn-navy btn-sm" id="btn-print-report">리포트 인쇄 / PDF</button>
+        </div>
+      </div>
+
+      <div class="result-hero">
+        <div class="gauge-wrap" id="gauge"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <span id="verdict-badge" class="badge green" style="font-size:13px;padding:6px 12px">양호</span>
+            <span class="hint" id="verdict-note"></span>
+          </div>
+          <div style="font-size:14.5px;color:#334155;line-height:1.65" id="verdict-text"></div>
+          <div class="grid grid-3" style="gap:10px;margin-top:14px">
+            <div style="background:#F8FAFC;border-radius:10px;padding:10px 12px">
+              <div class="help" style="margin:0">총점(8영역 평균)</div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)" id="k-total">—</div>
+            </div>
+            <div style="background:#F8FAFC;border-radius:10px;padding:10px 12px">
+              <div class="help" style="margin:0">고위험 영역</div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)" id="k-high">—</div>
+            </div>
+            <div style="background:#F8FAFC;border-radius:10px;padding:10px 12px">
+              <div class="help" style="margin:0">최고 위험 영역</div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy)" id="k-top">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2-1">
+      <div class="card card-pad">
+        <div class="card-head">
+          <h2>영역별 점수 (100점 환산)</h2>
+          <div class="legend">
+            <span><i style="background:#0E9F6E"></i>양호</span>
+            <span><i style="background:#F59E0B"></i>잠재위험</span>
+            <span><i style="background:#DC2626"></i>고위험</span>
+            <span><i style="background:#B91C1C;width:3px"></i>상위 25% 기준</span>
+          </div>
+        </div>
+        <div id="area-bars"></div>
+        <div style="overflow-x:auto;margin-top:14px">
+          <table class="table" id="area-table">
+            <thead><tr><th>영역</th><th class="num">문항</th><th class="num">환산점수</th><th class="num">상위 50%</th><th class="num">상위 25%</th><th>판정</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="help" style="margin-top:10px">
+          100점 환산 = (역코딩 반영 합계 − 문항 수) ÷ (3 × 문항 수) × 100. 상위 50% 이상은 잠재위험군, 상위 25% 이상은 고위험군으로 판정합니다.
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="card-head"><h2>우선 개선 과제</h2><span class="badge amber" id="advice-count">—</span></div>
+        <div id="advice-list"></div>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-top:16px">
+      <div class="card-head">
+        <h2>법정 사후관리 권고문 (자동 작성)</h2>
+        <span class="badge navy">규칙 제669조</span>
+      </div>
+      <div id="followup" style="font-size:14px;line-height:1.75;color:#334155"></div>
+      <div class="note" style="border-radius:10px;margin-top:14px;font-size:13px">
+        <b>연계 기관</b> — 근로자건강센터 상담 1577-6497(무료) · 고위험군은 1:1 심리상담 및 직무스트레스 관리 프로그램 의뢰, 개선조치 이행 후 6개월 뒤 재평가를 권장합니다.
+      </div>
+    </div>
+
+    <!-- company report -->
+    <div class="card card-pad" style="margin-top:16px">
+      <div class="card-head">
+        <h2>전사 리포트 (응답자 집계)</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" id="btn-add-sample5">샘플 5명 추가</button>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-roster">목록 비우기</button>
+        </div>
+      </div>
+      <div class="grid grid-3" style="gap:12px;margin-bottom:14px">
+        <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+          <div class="help" style="margin:0">응답 인원</div>
+          <div style="font-size:24px;font-weight:800;color:var(--navy)" id="c-count">0명</div>
+        </div>
+        <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+          <div class="help" style="margin:0">전사 평균 총점</div>
+          <div style="font-size:24px;font-weight:800;color:var(--navy)" id="c-avg">—</div>
+        </div>
+        <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+          <div class="help" style="margin:0">고위험군 비율</div>
+          <div style="font-size:24px;font-weight:800;color:var(--navy)" id="c-high">—</div>
+        </div>
+      </div>
+      <div id="company-bars" style="margin-bottom:14px"></div>
+      <div class="table-scroll">
+        <table class="table" id="roster-table">
+          <thead><tr><th>응답자</th><th>부서</th><th>성별</th><th class="num">총점</th><th class="num">고위험 영역</th><th>판정</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="help" style="margin-top:10px">응답 결과는 이 브라우저에만 저장됩니다(데모). 실제 서비스에서는 서버에 암호화 저장되고 개인 식별정보와 분리 보관됩니다.</div>
+    </div>
+  </section>
+
+  <!-- print-only report sheet -->
+  <div id="print-report" class="print-only"></div>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="inner">
+    <div>© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note) — <b>시연용 데모</b></div>
+    <div>KOSS-SF1은 한국산업안전보건공단 표준 측정도구(KOSHA GUIDE E-G-2-2025 · 26문항)이며, 본 진단은 자가 점검용으로 의학적 진단을 대체하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/koss-data.js"></script>
+<script src="assets/js/koss.js"></script>
+</body>
+</html>

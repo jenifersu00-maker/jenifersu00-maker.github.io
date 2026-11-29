@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI TBM·법정 안전보건교육일지 생성 · 세이프케어 노트</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="tbm">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      세이프케어 노트
+      <span class="brand-sub">SafeCare Note</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" data-nav="dashboard">대시보드</a>
+      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="stress.html" data-nav="stress">직무스트레스</a>
+      <a href="index.html#pricing" data-nav="pricing">요금제</a>
+    </nav>
+    <div class="topbar-right">
+      <select class="site-select" aria-label="사업장 선택">
+        <option>(주)한빛정밀 · 제2공장</option>
+        <option>(주)한빛정밀 · 본사</option>
+        <option>대성산업 · 물류센터</option>
+        <option>세명건설 · A현장</option>
+      </select>
+      <div class="avatar">한</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head no-print">
+    <div>
+      <div class="eyebrow">문서 자동화 · 1분 작성</div>
+      <h1>TBM 일지 &amp; 법정 안전보건교육일지</h1>
+      <p>현장 정보와 오늘의 작업만 입력하면, 산안법 개정사항(제39조 폭염·한파 보건조치)이 반영된 A4 일지 2종이 생성됩니다.</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" id="btn-sample">예시 데이터 채우기</button>
+      <a class="btn btn-ghost btn-sm" href="stress.html">직무스트레스 진단 →</a>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- ============ form ============ -->
+    <section class="card panel-form no-print">
+      <div class="card-pad" style="padding-bottom:12px">
+        <div class="card-head" style="margin-bottom:12px">
+          <h2>작업 정보 입력</h2>
+          <span class="badge green">AI 반영</span>
+        </div>
+
+        <div class="form-scroll">
+          <div class="field">
+            <label for="f-company">사업장명</label>
+            <input class="input" id="f-company" value="(주)한빛정밀" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label>공종 <span class="req">*</span></label>
+            <div class="segmented" id="trade-tabs" style="width:100%">
+              <button type="button" class="on" data-trade="construction" style="flex:1">건설</button>
+              <button type="button" data-trade="manufacturing" style="flex:1">제조</button>
+              <button type="button" data-trade="logistics" style="flex:1">물류</button>
+              <button type="button" data-trade="office" style="flex:1">사무</button>
+            </div>
+            <div class="help" id="trade-hint">골조·마감·설비 등 건설현장</div>
+          </div>
+
+          <div class="field">
+            <label for="f-site">현장·작업장명</label>
+            <input class="input" id="f-site" value="A동 신축공사 현장" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="f-place">회의 장소</label>
+            <input class="input" id="f-place" value="현장 1층 안전교육장" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">작업일</label>
+              <input class="input" id="f-date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-time">시작 시각</label>
+              <input class="input" id="f-time" type="time" value="07:30">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-people">참석 인원</label>
+              <input class="input" id="f-people" type="number" min="1" max="999" value="24">
+            </div>
+            <div class="field">
+              <label for="f-minutes">TBM 시간(분)</label>
+              <input class="input" id="f-minutes" type="number" min="5" max="60" value="14">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-supervisor">진행자(관리감독자)</label>
+            <input class="input" id="f-supervisor" value="김현수 안전관리자" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="f-weather">날씨 <span class="req">*</span></label>
+            <select class="select" id="f-weather">
+              <option value="normal">일반 (맑음·흐림)</option>
+              <option value="cold" selected>한파·강추위</option>
+              <option value="heat">폭염</option>
+              <option value="wind">강풍·호우</option>
+              <option value="snow">폭설·결빙</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-temp">체감온도 (℃)</label>
+            <input class="input" id="f-temp" type="number" step="1" value="-9">
+            <div class="help">폭염작업 31℃, 휴식 의무 33℃, 한파특보 영하 12℃/영하 15℃ 기준으로 자동 판정합니다.</div>
+          </div>
+
+          <div class="field">
+            <label for="f-work">오늘의 핵심 작업 <span class="req">*</span></label>
+            <textarea class="textarea" id="f-work" placeholder="예: 외부 비계 설치 및 해체, 3층 슬래브 단부 마감">외부 비계 설치 및 해체, 3층 슬래브 단부 마감</textarea>
+            <div class="help">예시를 눌러 추가할 수 있습니다.</div>
+            <div class="chip-row" id="work-chips" style="margin-top:8px"></div>
+          </div>
+
+          <div class="field">
+            <label>오늘의 위험요인 <span class="req">*</span> <span class="badge" id="hazard-count" style="margin-left:4px">0개 선택</span></label>
+            <div class="chip-row" id="hazard-chips"></div>
+            <div class="help">공종에 맞는 위험요인이 기본 선택됩니다. 선택한 항목별로 예방조치가 문서에 자동 작성됩니다.</div>
+          </div>
+
+          <div class="note" id="weather-desc" style="font-size:12px;border-radius:8px"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-generate" style="margin-top:14px">✦ AI 일지 생성</button>
+        <div class="help" style="text-align:center;margin-top:8px">생성 후 인쇄 / PDF 저장으로 A4 서식 출력</div>
+      </div>
+    </section>
+
+    <!-- ============ preview ============ -->
+    <section>
+      <div class="toolbar no-print">
+        <div class="docno">문서번호 <b id="doc-no">—</b></div>
+        <div class="tabs" id="result-tabs" style="border:0;margin:0">
+          <button class="on" data-tab="tbm">TBM 일지</button>
+          <button data-tab="edu">안전보건교육일지</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost btn-sm" id="btn-copy" disabled>요약 복사</button>
+        <button class="btn btn-navy btn-sm" id="btn-print" disabled>인쇄 / PDF 저장</button>
+      </div>
+
+      <div class="doc-hint no-print" id="preview-empty">← 왼쪽에서 작업 정보를 입력하고 <b>AI 일지 생성</b>을 누르면 A4 서식 문서가 여기에 표시됩니다.</div>
+      <div class="doc-hint mobile-only">📄 A4 미리보기 — 문서를 좌우로 밀어 전체를 확인하세요.</div>
+
+      <div class="doc-wrap">
+        <div id="preview">
+          <div class="empty" style="background:#fff;border:1px dashed var(--line-strong);border-radius:16px;padding:48px 28px;min-height:430px;text-align:left">
+            <div style="text-align:center;margin-bottom:26px">
+              <div class="big">📄</div>
+              <b style="color:#0B2545;font-size:15px">아직 생성된 문서가 없습니다</b>
+              <div class="help" style="margin-top:6px">예시 데이터를 채운 뒤 <b>AI 일지 생성</b>을 누르면 TBM 일지와 교육일지가 동시에 만들어집니다.</div>
+              <span class="badge green" style="margin-top:12px">TBM 일지 + 법정 교육일지 2종 동시 생성</span>
+            </div>
+            <div class="grid grid-3" style="gap:12px">
+              <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+                <div class="badge navy">STEP 1</div>
+                <div style="font-weight:800;font-size:13.5px;margin:8px 0 4px">현장·공종 입력</div>
+                <div class="help" style="margin:0">사업장명, 공종, 현장명, 인원을 입력합니다.</div>
+              </div>
+              <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+                <div class="badge navy">STEP 2</div>
+                <div style="font-weight:800;font-size:13.5px;margin:8px 0 4px">날씨·위험요인 선택</div>
+                <div class="help" style="margin:0">체감온도로 한파·폭염 의무조치가 자동 판정됩니다.</div>
+              </div>
+              <div style="background:#F8FAFC;border-radius:12px;padding:14px">
+                <div class="badge navy">STEP 3</div>
+                <div style="font-weight:800;font-size:13.5px;margin:8px 0 4px">A4 인쇄·PDF</div>
+                <div class="help" style="margin:0">서명란까지 포함된 서식을 바로 출력합니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="inner">
+    <div>© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note) — <b>시연용 데모</b></div>
+    <div>법령 조문은 2026년 11월 기준이며, 세부 기준은 시행규칙·고시 개정에 따라 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/tbm-data.js"></script>
+<script src="assets/js/tbm.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드 · 세이프케어 노트 (SafeCare Note)</title>
+<meta name="description" content="중대재해처벌법·산업안전보건법 대응 서류를 AI로 자동화하는 B2B 구독 플랫폼, 세이프케어 노트 데모 대시보드">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="dashboard">
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      세이프케어 노트
+      <span class="brand-sub">SafeCare Note</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" data-nav="dashboard">대시보드</a>
+      <a href="tbm.html" data-nav="tbm">AI TBM·교육일지</a>
+      <a href="stress.html" data-nav="stress">직무스트레스</a>
+      <a href="index.html#pricing" data-nav="pricing">요금제</a>
+    </nav>
+    <div class="topbar-right">
+      <select class="site-select" aria-label="사업장 선택">
+        <option>(주)한빛정밀 · 제2공장</option>
+        <option>(주)한빛정밀 · 본사</option>
+        <option>대성산업 · 물류센터</option>
+        <option>세명건설 · A현장</option>
+      </select>
+      <div class="avatar" title="안전보건관리자">한</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">2026년 11월 운영 현황</div>
+      <h1>안녕하세요, 한빛정밀 안전보건팀입니다</h1>
+      <p>이번 달 법정 서류 12종 중 11종이 완료되었습니다. 미완료 1건은 아래 ‘오늘 처리할 일’에서 바로 생성할 수 있습니다.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select class="select" style="width:auto" id="period-select" aria-label="조회 기간">
+        <option>2026년 11월</option>
+        <option>2026년 10월</option>
+        <option>2026년 3분기</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" id="btn-month-report">월간 운영 리포트</button>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <section class="grid grid-4" style="margin-bottom:16px">
+    <div class="card kpi">
+      <div class="label">월간 활성 사업장 (MAU)</div>
+      <div class="value" id="kpi-mau">1,284<small>개 사업장</small></div>
+      <div class="delta">▲ 12.4% <span>전월 대비</span></div>
+      <span id="spark1"></span>
+    </div>
+    <div class="card kpi">
+      <div class="label">이번 달 법정 서류 완료율</div>
+      <div class="value" id="kpi-rate">92.6<small>%</small></div>
+      <div class="delta">▲ 3.1%p <span>전월 89.5%</span></div>
+      <span id="spark2"></span>
+    </div>
+    <div class="card kpi">
+      <div class="label">AI 생성 문서 (이번 달)</div>
+      <div class="value" id="kpi-docs">38,412<small>건</small></div>
+      <div class="delta">▲ 19.6% <span>전월 32,100건</span></div>
+      <span id="spark3"></span>
+    </div>
+    <div class="card kpi">
+      <div class="label">월 반복 매출 (MRR)</div>
+      <div class="value" id="kpi-mrr">1.87<small>억 원</small></div>
+      <div class="delta">▲ 14.6% <span>ARR 22.5억 · 목표 100억</span></div>
+      <span id="spark4"></span>
+    </div>
+  </section>
+
+  <!-- charts -->
+  <section class="grid grid-2-1" style="margin-bottom:16px">
+    <div class="card card-pad">
+      <div class="card-head">
+        <h2>월간 활성 사업장 추이</h2>
+        <div class="legend"><span><i style="background:#0E9F6E"></i>활성 사업장 수</span></div>
+      </div>
+      <div id="chart-mau"></div>
+      <div class="help" style="margin-top:8px">최근 6개월 · 유료 구독 사업장 기준 (체험 계정 제외)</div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-head"><h2>이번 달 서류 완료율</h2><span class="badge green">목표 90% 달성</span></div>
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:6px">
+        <div id="ring-rate"></div>
+        <div style="flex:1">
+          <div class="rate-row"><div class="name">TBM 일지</div><div class="progress"><span style="width:96%"></span></div><div class="val">96%</div></div>
+          <div class="rate-row"><div class="name">정기교육일지</div><div class="progress"><span style="width:88%"></span></div><div class="val">88%</div></div>
+          <div class="rate-row"><div class="name">위험성평가</div><div class="progress amber"><span style="width:74%"></span></div><div class="val">74%</div></div>
+          <div class="rate-row"><div class="name">직무스트레스</div><div class="progress amber"><span style="width:62%"></span></div><div class="val">62%</div></div>
+        </div>
+      </div>
+      <div class="note" style="font-size:12.5px;border-radius:8px;margin-top:10px">
+        <b>직무스트레스 평가</b>(KOSS-SF1 26문항·8개 영역)는 반기 1회 실시 후 결과를 기록·보존해야 합니다(안전보건규칙 제669조).
+        이번 달 응답률이 낮은 3개 사업장에 자동 리마인드가 발송되었습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- table + todo -->
+  <section class="grid grid-2-1">
+    <div class="card card-pad">
+      <div class="card-head">
+        <h2>사업장별 법정 서류 현황</h2>
+        <span class="hint">2026.11.01 ~ 11.29</span>
+      </div>
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>사업장</th><th>업종</th><th>근로자</th><th>구독</th>
+              <th class="num">완료율</th><th>미완료 항목</th><th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="site-table"></tbody>
+        </table>
+      </div>
+      <div class="help" style="margin-top:10px">행을 누르면 해당 사업장의 서류 작성 화면으로 이동합니다. (데모 데이터)</div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-head"><h2>오늘 처리할 일</h2><span class="badge amber">4건</span></div>
+      <div id="todo-list"></div>
+      <a class="btn btn-primary btn-block" href="tbm.html" style="margin-top:14px">TBM 일지 바로 생성하기</a>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section id="pricing" style="margin-top:44px;scroll-margin-top:80px">
+    <div style="text-align:center;margin-bottom:6px">
+      <div class="eyebrow">요금제</div>
+      <h2 style="font-size:26px;font-weight:800;color:var(--navy)">사업장 규모에 맞춰 시작하세요</h2>
+      <p style="color:var(--sub);font-size:14px;margin:8px 0 0">모든 요금제 14일 무료 체험 · 카드 등록 없이 시작 · 부가세 별도</p>
+    </div>
+
+    <div class="price-toggle">
+      <div class="segmented" id="billing-toggle" role="group" aria-label="결제 주기">
+        <button type="button" class="on" data-cycle="month">월간 결제</button>
+        <button type="button" data-cycle="year">연간 결제</button>
+      </div>
+      <span class="save" id="save-badge">연 결제 시 2개월 무료 (약 17% 할인)</span>
+    </div>
+
+    <div class="grid grid-3" id="plans">
+      <div class="plan" data-plan="starter">
+        <h3>Starter</h3>
+        <div class="desc">5~50인 사업장 · 안전보건 업무를 처음 체계화하는 대표·관리자</div>
+        <div class="price" data-price>월 99,000원</div>
+        <div class="price-note" data-note>사업장 1개 · 월 30건 생성</div>
+        <ul>
+          <li>TBM 일지 · 법정 안전보건교육일지 무제한</li>
+          <li>직무스트레스(KOSS-SF1 26문항) 개인 자가진단</li>
+          <li>A4 인쇄 · PDF 저장 (워터마크 없음)</li>
+          <li>산안법 개정 알림 (월 1회)</li>
+          <li class="off">위험성평가 자동 작성</li>
+          <li class="off">기업 리포트 · 다중 사용자</li>
+        </ul>
+        <button class="btn btn-ghost btn-block" data-select="starter">무료로 시작하기</button>
+      </div>
+
+      <div class="plan featured" data-plan="pro">
+        <div class="plan-flag">가장 많이 선택</div>
+        <h3>Pro</h3>
+        <div class="desc">50~300인 사업장 · 보건관리자·안전관리자 지정 사업장</div>
+        <div class="price" data-price>월 290,000원</div>
+        <div class="price-note" data-note>사업장 5개 · 생성 무제한</div>
+        <ul>
+          <li>Starter의 모든 기능 포함</li>
+          <li>위험성평가 · 안전보건관리체계 자동 작성</li>
+          <li>직무스트레스 <b>기업 리포트</b> (전사 집계·고위험군 비율)</li>
+          <li>전자 서명 수집 · 참석자 명단 관리</li>
+          <li>담당자 5명까지 공동 사용</li>
+          <li>산안법·중처법 개정 실시간 알림</li>
+        </ul>
+        <button class="btn btn-primary btn-block" data-select="pro">14일 무료 체험</button>
+      </div>
+
+      <div class="plan" data-plan="enterprise">
+        <h3>Enterprise</h3>
+        <div class="desc">300인 이상 · 다수 사업장을 보유한 기업·원청·컨설팅 법인</div>
+        <div class="price" data-price>맞춤 견적</div>
+        <div class="price-note" data-note>사업장 무제한 · 전담 매니저</div>
+        <ul>
+          <li>Pro의 모든 기능 포함</li>
+          <li>그룹 계정 · 사업장 무제한</li>
+          <li>전담 보건관리자 배정 (월 1회 현장 검토)</li>
+          <li>사내 시스템 연동 API · SSO</li>
+          <li>관리자 교육 · 온보딩 2회</li>
+          <li>99.5% SLA · 보안 검토 자료 제공</li>
+        </ul>
+        <button class="btn btn-navy btn-block" data-select="enterprise">도입 상담 신청</button>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card card-pad" style="display:flex;gap:12px;align-items:center">
+        <div class="badge navy">1,284</div>
+        <div><div style="font-weight:800;font-size:14px">도입 사업장</div><div class="help" style="margin:0">건설·제조·물류·병원·사무직</div></div>
+      </div>
+      <div class="card card-pad" style="display:flex;gap:12px;align-items:center">
+        <div class="badge green">92%</div>
+        <div><div style="font-weight:800;font-size:14px">서류 작성시간 절감</div><div class="help" style="margin:0">건당 평균 38분 → 3분</div></div>
+      </div>
+      <div class="card card-pad" style="display:flex;gap:12px;align-items:center">
+        <div class="badge green">96%</div>
+        <div><div style="font-weight:800;font-size:14px">재계약률</div><div class="help" style="margin:0">2026년 상반기 기준</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner">
+    <div>© 2026 미미스튜디오랩 · 세이프케어 노트(SafeCare Note) — <b>투자·제휴 시연용 데모</b></div>
+    <div>본 화면의 사업장·수치는 예시 데이터이며 실제 법률 자문을 대체하지 않습니다.</div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  const { $, $$, toast, modal, sparkline, lineChart, ring, won } = window.SCN;
+
+  /* ---------- KPI sparklines ---------- */
+  $('#spark1').innerHTML = sparkline([742, 861, 968, 1062, 1142, 1284], '#0E9F6E');
+  $('#spark2').innerHTML = sparkline([84.1, 86.9, 88.4, 89.5, 89.5, 92.6], '#0E9F6E');
+  $('#spark3').innerHTML = sparkline([14200, 17800, 21400, 26900, 32100, 38412], '#0E9F6E');
+  $('#spark4').innerHTML = sparkline([1.21, 1.38, 1.52, 1.63, 1.63, 1.87], '#0E9F6E');
+
+  /* ---------- chart ---------- */
+  lineChart($('#chart-mau'),
+    ['6월', '7월', '8월', '9월', '10월', '11월'],
+    [{ name: '활성 사업장', color: '#0E9F6E', values: [742, 861, 968, 1062, 1142, 1284] }],
+    { yStep: 200, height: 250, label: '월간 활성업장 추이' });
+
+  /* ---------- ring ---------- */
+  $('#ring-rate').innerHTML = ring(92.6, 128, '#0E9F6E');
+
+  /* ---------- site table ---------- */
+  const sites = [
+    { name: '(주)한빛정밀', ind: '제조', crew: 86, plan: 'Pro', rate: 100, missing: '없음', state: ['green', '정상'] },
+    { name: '대성산업', ind: '물류', crew: 132, plan: 'Pro', rate: 91, missing: 'TBM 일지 1일', state: ['amber', '보완 필요'] },
+    { name: '세명건설', ind: '건설', crew: 48, plan: 'Starter', rate: 76, missing: '정기교육·위험성평가', state: ['red', '지연'] },
+    { name: '한빛정밀 본사', ind: '사무', crew: 24, plan: 'Pro', rate: 95, missing: '직무스트레스 응답 4명', state: ['amber', '보완 필요'] },
+    { name: '바른요양병원', ind: '보건', crew: 63, plan: 'Starter', rate: 88, missing: 'TBM 일지 2일', state: ['amber', '보완 필요'] }
+  ];
+  $('#site-table').innerHTML = sites.map((s) => `
+    <tr>
+      <td><b>${s.name}</b></td>
+      <td>${s.ind}</td>
+      <td class="num">${s.crew}명</td>
+      <td><span class="badge" style="${s.plan === 'Pro' ? 'background:#ECFDF5;color:#047857' : 'background:#EEF2F7;color:#334155'}">${s.plan}</span></td>
+      <td class="num"><b>${s.rate}%</b></td>
+      <td style="font-size:12.5px;color:#475569">${s.missing}</td>
+      <td><span class="badge ${s.state[0]}">${s.state[1]}</span></td>
+    </tr>`).join('');
+
+  /* ---------- todo ---------- */
+  const todos = [
+    { tone: 'red', t: '세명건설 A현장 · TBM 일지 3일치 미작성', m: '최근 작성 11.26 · 근로자 48명', link: 'tbm.html', cta: '생성' },
+    { tone: 'amber', t: '한빛정밀 본사 · 직무스트레스 응답 4명 미제출', m: '반기 평가 마감 12.15 · 응답률 83%', link: 'stress.html', cta: '리포트' },
+    { tone: 'amber', t: '대성산업 · 위험성평가 개선대책 이행 점검 예정', m: '11.30 점검 · 담당 김현수', link: 'index.html#pricing', cta: '보기' },
+    { tone: '', t: '12월 정기 안전보건교육 일정 등록', m: '사무직 6시간 · 제조직 12시간 (반기 기준)', link: 'tbm.html', cta: '일지' }
+  ];
+  $('#todo-list').innerHTML = todos.map((t) => `
+    <div class="todo">
+      <span class="dot ${t.tone}"></span>
+      <div class="body"><div class="t">${t.t}</div><div class="m">${t.m}</div></div>
+      <a class="btn btn-ghost btn-sm" href="${t.link}">${t.cta}</a>
+    </div>`).join('');
+
+  /* ---------- monthly report ---------- */
+  $('#btn-month-report').addEventListener('click', () => {
+    toast('월간 운영 리포트(11월)를 인쇄용으로 준비했습니다. 브라우저 인쇄 대화상자에서 PDF로 저장하세요.');
+    setTimeout(() => window.print(), 500);
+  });
+
+  /* ---------- pricing ---------- */
+  const PRICES = {
+    starter: { month: 99000, year: 99000 * 10 },
+    pro: { month: 290000, year: 290000 * 10 },
+    enterprise: null
+  };
+  function renderPrices(cycle) {
+    $$('#plans .plan').forEach((card) => {
+      const key = card.dataset.plan;
+      const p = PRICES[key];
+      const priceEl = card.querySelector('[data-price]');
+      const noteEl = card.querySelector('[data-note]');
+      if (!p) { priceEl.innerHTML = '맞춤 견적'; noteEl.textContent = '사업장 무제한 · 전담 매니저'; return; }
+      if (cycle === 'year') {
+        priceEl.innerHTML = `월 ${won(Math.round(p.year / 12))}원 <small>/ 연 ${won(p.year)}원</small>`;
+        noteEl.textContent = key === 'starter' ? '사업장 1개 · 월 30건 · 2개월 무료' : '사업장 5개 · 생성 무제한 · 2개월 무료';
+      } else {
+        priceEl.innerHTML = `월 ${won(p.month)}원`;
+        noteEl.textContent = key === 'starter' ? '사업장 1개 · 월 30건 생성' : '사업장 5개 · 생성 무제한';
+      }
+    });
+    $$('#billing-toggle button').forEach((b) => b.classList.toggle('on', b.dataset.cycle === cycle));
+    $('#save-badge').style.display = cycle === 'year' ? 'inline-block' : 'inline-block';
+    $('#save-badge').textContent = cycle === 'year'
+      ? '연 결제 적용 중 · 2개월 무료 (약 17% 할인)'
+      : '연 결제 시 2개월 무료 (약 17% 할인)';
+  }
+  $$('#billing-toggle button').forEach((b) => b.addEventListener('click', () => {
+    renderPrices(b.dataset.cycle);
+    toast(b.dataset.cycle === 'year' ? '연간 결제로 전환했습니다. 2개월분이 할인됩니다.' : '월간 결제로 전환했습니다.');
+  }));
+
+  $$('[data-select]').forEach((btn) => btn.addEventListener('click', () => {
+    const key = btn.dataset.select;
+    const cycle = $('#billing-toggle .on').dataset.cycle;
+    const label = { starter: 'Starter', pro: 'Pro', enterprise: 'Enterprise' }[key];
+    if (key === 'enterprise') {
+      modal({
+        title: 'Enterprise 도입 상담',
+        body: '사업장 수와 근로자 규모를 알려주시면 1영업일 내에 맞춤 견적과 보안 검토 자료를 보내드립니다. (데모: 신청이 접수된 것으로 표시됩니다)',
+        okText: '상담 신청', primaryTone: 'navy',
+        onOk: () => toast('상담 신청이 접수되었습니다. (데모)')
+      });
+      return;
+    }
+    const price = cycle === 'year' ? PRICES[key].year : PRICES[key].month;
+    modal({
+      title: `${label} 플랜 14일 무료 체험`,
+      body: `${cycle === 'year' ? '연간' : '월간'} 결제 기준 월 ${won(Math.round(price / (cycle === 'year' ? 12 : 1)))}원 · 부가세 별도.<br>체험 기간에는 카드 등록 없이 TBM 일지와 직무스트레스를 모두 사용할 수 있습니다.`,
+      okText: '체험 시작',
+      onOk: () => {
+        $$('.plan').forEach((c) => c.classList.remove('featured'));
+        btn.closest('.plan').style.outline = '3px solid rgba(14,159,110,.35)';
+        toast(`${label} 플랜 체험을 시작했습니다. 다음 단계에서 사업장 정보를 입력하세요.`);
+      }
+    });
+  }));
+
+  renderPrices('month');
+})();
+</script>
+</body>
+</html>
