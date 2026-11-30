@@ -144,7 +144,7 @@ body{
 }
 .sheet.on .sheetCard{transform:translateY(0)}
 .grip{width:38px;height:4px;border-radius:99px;background:rgba(120,96,60,.18);margin:9px auto 0;flex:0 0 auto}
-.sheetHead{display:flex;align-items:center;gap:10px;padding:12px 18px 11px;flex:0 0 auto}
+.sheetHead{display:flex;align-items:center;gap:10px;padding:12px 18px 11px;flex:0 0 auto;border-bottom:1px solid var(--line2)}
 .sheetIcon{
   width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;
   background:linear-gradient(160deg,#FFFDF6,#F7EDDB);font-size:17px;line-height:1;
@@ -158,7 +158,7 @@ body{
 }
 .close:hover{background:rgba(232,222,204,.95)}
 .close:focus-visible{outline:2px solid #C9A96F;outline-offset:2px}
-.sheetBody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 18px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheetBody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 18px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 @media (min-width:620px){
   .sheet{align-items:center}
   .sheetCard{border-radius:26px;max-height:84dvh;margin:0 16px;transform:translateY(14px) scale(.985);opacity:0;transition:transform .26s cubic-bezier(.22,.9,.24,1),opacity .22s ease}
