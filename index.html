@@ -28,8 +28,11 @@
 html,body{margin:0;padding:0}
 body{
   min-height:100dvh;
+  display:flex;flex-direction:column;
   font-family:var(--font);
   color:var(--ink);
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
   background:
     radial-gradient(120% 55% at 50% -8%, #FFFCF2 0%, rgba(255,252,242,0) 62%),
     linear-gradient(180deg,#F9F4E8 0%,#F5EDDF 100%);
@@ -38,7 +41,7 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-.wrap{width:100%;max-width:480px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top))}
+.wrap{width:100%;max-width:480px;margin:auto;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:6px}
 
 /* ── header ───────────────────────────── */
 .head{display:flex;align-items:center;gap:11px;margin:0 2px 16px;flex-wrap:wrap;row-gap:10px}
@@ -165,7 +168,7 @@ body{
 .lead{margin:6px 0 16px;font-size:12.5px;line-height:1.65;letter-spacing:-.02em;color:#8A7E6E}
 .fieldLabel{display:block;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#8A7E6E;margin:0 0 7px}
 textarea{
-  width:100%;min-height:138px;resize:vertical;display:block;
+  width:100%;min-height:138px;resize:none;display:block;
   border:1px solid var(--line);border-radius:16px;background:#FFFDF9;
   padding:13px 14px;font-family:var(--font);font-size:13.5px;font-weight:450;line-height:1.72;
   letter-spacing:-.015em;color:#3B322B;outline:none;
@@ -262,6 +265,11 @@ textarea.tall{min-height:220px}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+@media (max-width:389px){
+  .brandIcon{width:42px;height:42px;border-radius:15px;font-size:21px}
+  .brandText h1{font-size:18px}
+  .clock{font-size:10.5px;padding:6px 10px}
 }
 @media (max-width:359px){
   .brandText h1{font-size:17.5px}
