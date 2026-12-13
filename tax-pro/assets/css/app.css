@@ -45,6 +45,8 @@ body {
   font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -0.035em; font-weight: 800; }
@@ -116,6 +118,7 @@ input, select { font-family: inherit; }
 .hero-price {
   font-size: 25px; font-weight: 800; letter-spacing: -.005em; line-height: 1.28; color: var(--navy);
 }
+.hero h1 { max-width: 560px; }
 .hero-num-big { font-size: 40px; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .hero-note { margin-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
