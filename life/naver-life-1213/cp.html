@@ -22,7 +22,7 @@ function load(){
   fetch('posts.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     POSTS=d; var p=d[k];
     document.getElementById('ti').textContent=p.title;
-    document.getElementById('st').textContent=p.body.length+'자 준비됨';
+    document.getElementById('st').textContent=p.body.length+'자 준비됨 · 표지 업로드 '+(p.coverUpload?'필요':'불필요');
     document.getElementById('cp').disabled=false;
   }).catch(function(e){document.getElementById('st').textContent='오류: '+e;});
 }
