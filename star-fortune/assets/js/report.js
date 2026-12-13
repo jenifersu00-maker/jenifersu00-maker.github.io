@@ -7,6 +7,8 @@
   var S = window.StarContent;
   var A = window.StarAstro;
   var STORE_KEY = 'byeoldam.profile.v1';
+  var MEMBER_KEY = 'byeoldam.membership.v1';
+  var lastState = null;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -28,6 +30,13 @@
   }
   function saveProfile(p) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+
+  function isMember() {
+    try {
+      var m = JSON.parse(localStorage.getItem(MEMBER_KEY) || 'null');
+      return !!(m && m.status === 'active');
+    } catch (e) { return false; }
   }
 
   /* ---------- 렌더 ---------- */
@@ -145,21 +154,27 @@
       (sun.el === 'water' ? '조용히 가라앉는 쪽으로' : sun.el === 'fire' ? '바로 말로 나가는 쪽으로' : sun.el === 'air' ? '말로 정리하는 쪽으로' : '혼자 정리하는 쪽으로') +
       ' 나타납니다. 상대가 알아차리기 어려운 방식이라는 점을 기억해 두면 관계가 한결 수월해져요.</p>';
 
-    html += '<section><div class="sec-title"><span class="n">08</span><h3>구독자에게 보내는 편지</h3>' +
-      '<span class="tag">멤버십 전용</span></div>' +
-      '<div class="locked"><div class="locked-body">' +
-      '<h4 style="font-family:var(--sans);font-size:16px;color:var(--navy);margin:0 0 8px;">올해의 흐름</h4>' + yearText +
+    html += '<section><div class="sec-title"><span class="n">08</span><h3>올해의 흐름과 매일의 편지</h3>' +
+      '<span class="tag">' + (isMember() ? '멤버십 회원' : '멤버십 전용') + '</span></div>';
+
+    var inner = '<h4 style="font-family:var(--sans);font-size:16px;color:var(--navy);margin:0 0 8px;">올해의 흐름</h4>' + yearText +
       '<h4 style="font-family:var(--sans);font-size:16px;color:var(--navy);margin:24px 0 8px;">달이 보내는 신호</h4>' + deepMoon +
       '<h4 style="font-family:var(--sans);font-size:16px;color:var(--navy);margin:24px 0 8px;">매일 아침 도착하는 것</h4>' +
       '<p>오늘의 운세 다섯 가지 점수, 행운의 시간과 피할 시간, 오늘의 작은 미션, 그리고 한 주를 정리하는 편지까지 매일 보내 드립니다.</p>' +
-      '</div>' +
-      '<div class="lock-card">' +
-      '<div class="lk-k">Membership</div>' +
-      '<h4>여기서부터는 멤버십입니다</h4>' +
-      '<p>올해의 흐름과 매일의 운세, 궁합까지 월 4,900원으로 이어서 보실 수 있어요. 첫 달은 무료입니다.</p>' +
-      '<button class="btn gold block" type="button" data-open-checkout>구독하고 이어 보기</button>' +
-      '</div></div>' +
-      '</section>';
+      '<p style="margin-top:14px;"><a class="btn ghost" href="today.html" style="padding:11px 20px;font-size:14.5px;">오늘의 운세 열기</a></p>';
+
+    if (isMember()) {
+      html += '<div>' + inner + '</div></section>';
+    } else {
+      html += '<div class="locked"><div class="locked-body">' + inner + '</div>' +
+        '<div class="lock-card">' +
+        '<div class="lk-k">Membership</div>' +
+        '<h4>여기서부터는 멤버십입니다</h4>' +
+        '<p>올해의 흐름과 매일의 운세, 궁합까지 월 4,900원으로 이어서 보실 수 있어요. 첫 달은 무료입니다.</p>' +
+        '<button class="btn gold block" type="button" data-open-checkout>구독하고 이어 보기</button>' +
+        '</div></div>';
+    }
+    html += '</section>';
 
     return html;
   }
@@ -204,6 +219,7 @@
     $('#report-main').innerHTML = renderMain(r, name);
     reportEl.classList.remove('is-empty');
     bindCheckoutButtons(reportEl);
+    lastState = { r: r, profile: profile };
   }
 
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -306,6 +322,10 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  window.ByeoldamOnSubscribe = function () {
+    if (lastState) paint(lastState.r, lastState.profile);
+  };
 
   window.ByeoldamReport = { toast: toast, dominantElement: dominantElement };
 })();
