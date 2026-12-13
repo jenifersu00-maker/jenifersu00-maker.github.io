@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>생활실무 복사</title>
+<style>
+body{font:15px/1.6 'Malgun Gothic',sans-serif;margin:0;padding:14px 18px}
+button{font-size:16px;padding:10px 18px;border:0;border-radius:8px;background:#12306f;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{background:#8a97ad}
+#st{margin-top:14px;font-size:14px;color:#33455f}
+h1{font-size:16px;margin:0 0 10px;color:#12306f}
+</style></head>
+<body>
+<h1>생활실무 본문 복사</h1>
+<p>글 번호 <b id="no">-</b> / 40 · <span id="ti">-</span></p>
+<p><button id="cp" disabled>본문 복사</button></p>
+<div id="st">불러오는 중…</div>
+<script>
+var POSTS=null, k=0;
+function qp(n){var m=location.search.match(new RegExp('[?&]'+n+'=([^&]*)'));return m?decodeURIComponent(m[1]):null;}
+function esc(s){return s;}
+function load(){
+  k=parseInt(qp('p')||'0',10)||0;
+  document.getElementById('no').textContent=k;
+  fetch('posts.json').then(function(r){return r.json()}).then(function(d){
+    POSTS=d; var p=d[k];
+    document.getElementById('ti').textContent=p.title;
+    document.getElementById('st').textContent=p.body.length+'자 준비됨';
+    document.getElementById('cp').disabled=false;
+  }).catch(function(e){document.getElementById('st').textContent='오류: '+e;});
+}
+function doCopy(){
+  var p=POSTS[k];
+  var html=p.body;
+  var text=p.body.replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n');
+  var ok=false;
+  function h(e){e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text);e.preventDefault();ok=true;}
+  document.addEventListener('copy',h,true);
+  try{document.execCommand('copy');}catch(e){}
+  document.removeEventListener('copy',h,true);
+  document.getElementById('st').textContent=(ok?'복사됨':'복사 실패')+' · p'+k+' · '+html.length+'자';
+  document.title='복사'+(ok?'완료':'실패')+' p'+k;
+}
+document.getElementById('cp').addEventListener('click',doCopy);
+load();
+</script>
+</body></html>
