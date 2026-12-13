@@ -747,5 +747,6 @@
     });
 
     live();
+    if (/[?&]sample=1/.test(location.search)) { fillSample(); }
   });
 })();
