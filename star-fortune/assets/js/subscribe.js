@@ -139,6 +139,8 @@
       });
     });
 
+    updateHeadCta();
+
     var agree = $('#agree-all');
     var submit = $('[data-pay-submit]', modal);
     if (agree && submit) {

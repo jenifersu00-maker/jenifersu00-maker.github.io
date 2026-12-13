@@ -225,7 +225,7 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 .mini-bars { margin-top: 18px; display: grid; gap: 9px; }
 .mb { display: grid; grid-template-columns: 42px 1fr 26px; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
 .mb .track { height: 7px; border-radius: 5px; background: var(--sand); overflow: hidden; }
-.mb .fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.mb .fill { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
 .mb .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .report-main > section { margin-bottom: 38px; }

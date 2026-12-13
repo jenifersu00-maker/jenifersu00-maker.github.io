@@ -176,14 +176,15 @@
     var map = { fire: '불', earth: '흙', air: '바람', water: '물' };
     var missing = Object.keys(map).filter(function (k) { return el[k] === 0; });
     if (missing.length === 0 || missing.length >= 3) return null;
-    var names = missing.map(function (k) { return map[k]; }).join('·');
-    var tip = {
-      fire: '시작하는 힘. 하고 싶은 일을 오늘 하나만 시작해 보세요.',
-      earth: '현실로 옮기는 힘. 계획을 종이에 적고 날짜를 넣어 보세요.',
-      air: '말하고 나누는 힘. 생각을 누군가에게 설명해 보세요.',
-      water: '느끼고 돌보는 힘. 하루에 한 번, 내 기분을 말로 적어 보세요.'
+    var fill = {
+      fire: '하고 싶은 일을 오늘 하나 시작해 볼 때',
+      earth: '할 일을 종이에 적고 날짜를 넣을 때',
+      air: '생각을 누군가에게 말로 설명할 때',
+      water: '하루에 한 번 내 기분을 글로 적을 때'
     };
-    return '조금 아쉬운 원소는 ' + names + '입니다. ' + missing.map(function (k) { return tip[k]; }).join(' ');
+    var names = missing.map(function (k) { return map[k]; }).join('·');
+    var body = missing.map(function (k) { return map[k] + '은 ' + fill[k] + ' 채워집니다.'; }).join(' ');
+    return '조금 아쉬운 원소는 ' + names + '이에요. ' + body;
   }
 
   /* ---------- 화면 ---------- */
