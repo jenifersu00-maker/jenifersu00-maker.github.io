@@ -446,7 +446,8 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .result { padding: 0; }
   .result-top { color: #0e1c32; background: #fff; box-shadow: none; border: 1px solid #ddd; border-radius: 0; padding: 18px 0 14px; }
   .rt-amount { font-size: 30pt; }
-  .rt-amount.refund, .rt-amount.due { color: #0b6f5c; }
+  .rt-amount.refund { color: #0b6f5c; }
+  .rt-amount.due { color: #b3452f; }
   .rt-meta div span { color: #666; }
   .result-top .rt-label { color: #a9822f; }
   .kpis, .result-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
