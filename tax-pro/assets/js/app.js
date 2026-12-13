@@ -564,16 +564,18 @@
     $('#pr-calc').textContent = won(res.calcTax);
     $('#pr-det').textContent = won(res.determined);
 
+    function tableOf(rowsHtml) {
+      return '<table class="table">' + rowsHtml + '</table>';
+    }
     var html = '';
-    html += '<h3 style="font-size:13pt;margin:0 0 8px;">1. 공제 내역</h3>' + $('#res-deductions').innerHTML;
+    html += '<h3 class="pr-h">1. 공제 내역</h3>' + $('#res-deductions').innerHTML;
+    html += '<h3 class="pr-h">2. 절세 액션 플랜</h3>' + ($('#res-plan').innerHTML || '');
+    html += '<h3 class="pr-h">3. 절세 여력 시뮬레이션</h3>' + tableOf($('#wf-table').innerHTML);
     html += '<div class="page-break"></div>';
-    html += '<h3 style="font-size:13pt;margin:0 0 8px;">2. 절세 액션 플랜</h3>' + ($('#res-plan').innerHTML || '');
-    html += '<h3 style="font-size:13pt;margin:18px 0 8px;">3. 절세 여력 시뮬레이션</h3>' + $('#wf-table').innerHTML;
-    html += '<div class="page-break"></div>';
-    html += '<h3 style="font-size:13pt;margin:0 0 8px;">4. 부부 배분 비교</h3>' + $('#res-couple').innerHTML;
-    html += '<h3 style="font-size:13pt;margin:18px 0 8px;">5. 건강보험 리스크</h3>' + $('#res-health').innerHTML;
+    html += '<h3 class="pr-h">4. 부부 배분 비교</h3>' + $('#res-couple').innerHTML;
+    html += '<h3 class="pr-h">5. 건강보험 리스크</h3>' + tableOf($('#res-health').innerHTML);
     if (diag && diag.missed.length) {
-      html += '<h3 style="font-size:13pt;margin:18px 0 8px;">6. 놓친 공제 점검</h3><ul style="font-size:10pt;line-height:1.7;">';
+      html += '<h3 class="pr-h">6. 놓친 공제 점검</h3><ul style="font-size:10pt;line-height:1.7;">';
       diag.missed.forEach(function (m) { html += '<li><b>' + m.title + '</b> — ' + m.detail + '</li>'; });
       html += '</ul>';
     }

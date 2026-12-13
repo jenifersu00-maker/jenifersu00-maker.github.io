@@ -434,8 +434,15 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
   body { background: #fff; font-size: 10.5pt; }
-  .topbar, .hero, .trust, #features, #pricing, #faq, .footer, .cta-band, .diag-shell, .no-print, .toast, .modal-back, #result { display: none !important; }
+  .topbar, .hero, .trust, #features, #pricing, #faq, .footer, .cta-band,
+  #diagnose, #result, .no-print, .toast, .modal-back { display: none !important; }
   .print-only { display: block !important; }
+  .rt-sub { color: #4a5563 !important; }
+  .pr-h { font-size: 12.5pt; margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1.5px solid #0e1c32; break-after: avoid; }
+  #pr-body table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  #pr-body td, #pr-body th { padding: 6px 6px; border-bottom: 1px solid #e3ded4; }
+  #pr-body tr { break-inside: avoid; }
+  #pr-body .plan-item { break-inside: avoid; }
   .result { padding: 0; }
   .result-top { color: #0e1c32; background: #fff; box-shadow: none; border: 1px solid #ddd; border-radius: 0; padding: 18px 0 14px; }
   .rt-amount { font-size: 30pt; }
