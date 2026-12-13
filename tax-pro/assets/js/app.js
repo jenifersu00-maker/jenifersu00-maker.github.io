@@ -224,7 +224,8 @@
   }
 
   /* ------------------------------------------------------------ 단계 이동 */
-  function goStep(n) {
+  function goStep(n, opts) {
+    opts = opts || {};
     if (n > 1 && !(state.grossSalary > 0)) {
       showStepError('총급여를 먼저 입력해 주세요.');
       return;
@@ -241,7 +242,7 @@
     $('#btn-prev').disabled = step === 1;
     $('#btn-next').textContent = step === 4 ? '결과 보기' : '다음 단계';
     $('#step-error').classList.remove('show');
-    if (window.innerWidth < 760) {
+    if (opts.scroll !== false && window.innerWidth < 760) {
       var shell = $('.diag-shell');
       if (shell) window.scrollTo({ top: shell.offsetTop - 80, behavior: 'smooth' });
     }
@@ -648,7 +649,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     bindInputs();
     renderChildren();
-    goStep(1);
+    goStep(1, { scroll: false });
     live();
 
     try { unlocked = localStorage.getItem('tp26_unlocked') === '1'; } catch (e) {}

@@ -480,9 +480,9 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .section-head { margin-bottom: 30px; }
   .diag-main { padding: 26px 20px 30px; }
   .diag-steps { padding: 14px 18px; }
-  .diag-step span.lbl { display: none; }
-  .diag-step.on span.lbl { display: inline; }
-  .diag-step-sep { width: 14px; margin: 0 8px; }
+  .diag-step { font-size: 12px; gap: 6px; }
+  .diag-step .n { width: 22px; height: 22px; font-size: 11px; }
+  .diag-step-sep { width: 10px; margin: 0 6px; }
   .form-grid { grid-template-columns: 1fr; gap: 16px; }
   .result-top { padding: 30px 22px 26px; border-radius: 20px; }
   .rt-meta { gap: 18px; }
