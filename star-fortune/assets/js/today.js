@@ -184,7 +184,7 @@
 
     var head = '<section class="sub-head"><div class="wrap">' +
       '<div class="date">' + dateLabel + ' · ' + sun.glyph + ' ' + sun.ko + '</div>' +
-      '<h1>' + greeting() + ', ' + (profile.name ? profile.name + ' 님' : '오늘의 나') + '</h1>' +
+      '<h1>' + (profile.name ? greeting() + ', ' + esc(profile.name) + ' 님' : '오늘의 문장') + '</h1>' +
       '</div></section>';
 
     var todayPanel =

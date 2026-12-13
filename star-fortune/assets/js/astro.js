@@ -118,18 +118,21 @@ window.StarAstro = (function () {
     return c;
   }
 
-  /* 생년월일 숫자 합 — 1~9, 11, 22 */
+  /* 생년월일 숫자 합 — 1~9, 예외적으로 11·22(마스터 넘버) */
   function lifePath(y, m, d) {
+    function digitSum(n) {
+      var s = 0;
+      String(n).split('').forEach(function (c) { s += Number(c); });
+      return s;
+    }
     function reduce(n) {
-      while (n > 22) {
-        var s = 0;
-        String(n).split('').forEach(function (c) { s += Number(c); });
-        n = s;
+      while (n > 9) {
+        if (n === 11 || n === 22) return n;
+        n = digitSum(n);
       }
       return n;
     }
-    var total = reduce(y) + reduce(m) + reduce(d);
-    return reduce(total);
+    return reduce(reduce(y) + reduce(m) + reduce(d));
   }
 
   var ANIMALS = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];

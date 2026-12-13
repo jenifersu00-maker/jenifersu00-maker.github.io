@@ -72,7 +72,7 @@
     var sunC = S.SUN[r.sun];
     var elKey = dominantElement(r.elements);
     var elC = S.ELEMENT[elKey];
-    var lp = S.LIFEPATH[r.lifePath];
+    var lp = S.LIFEPATH[r.lifePath] || S.LIFEPATH[1];
     var scarcity = scarceElement(r.elements);
 
     var strengths = sunC.strengths.map(function (s) { return '<span class="tag">' + s + '</span>'; }).join('');
