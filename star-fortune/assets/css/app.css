@@ -177,9 +177,9 @@ button { font-family: inherit; }
 
 .hero-art {
   border-radius: 24px; padding: 30px 28px;
-  background: linear-gradient(155deg, rgba(23, 33, 62, .78), rgba(8, 12, 28, .82));
-  border: 1px solid rgba(233, 206, 150, .4);
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .08);
+  background: linear-gradient(155deg, rgba(23, 33, 62, .66), rgba(8, 12, 28, .74));
+  border: 1px solid rgba(233, 206, 150, .45);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .85), 0 0 60px -18px rgba(201, 164, 104, .35), inset 0 1px 0 rgba(255, 255, 255, .1);
   position: relative; overflow: hidden;
   backdrop-filter: blur(6px);
 }
