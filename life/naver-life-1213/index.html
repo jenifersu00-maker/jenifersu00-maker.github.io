@@ -3806,7 +3806,7 @@ body{margin:0;padding:0}
   var m = (location.hash||'').match(/p(\d+)/);
   var k = m ? m[1] : '0';
   var el = document.getElementById('p'+k);
-  document.getElementById('bar').textContent = '#'+k+' · ' + (el? el.querySelector('p')? '준비됨':'준비됨':'없음'));
+  document.getElementById('bar').textContent = '#'+k+' / 40 · ' + (el ? '선택됨' : '없음');
   if(!el) return;
   document.querySelectorAll('section.art').forEach(function(s){ if(s!==el) s.style.display='none'; });
   window.scrollTo(0,0);
