@@ -68,7 +68,7 @@ input, select { font-family: inherit; }
   border-bottom: 1px solid var(--navy-line);
 }
 .topbar-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.03em; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
 .brand-mark {
   width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
   background: linear-gradient(155deg, #14304f, #0b6f5c);
@@ -78,6 +78,7 @@ input, select { font-family: inherit; }
 .brand-text small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; }
 .brand-text b { font-size: 16px; }
 .nav { display: flex; gap: 26px; margin-left: 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.nav a { white-space: nowrap; }
 .nav a:hover { color: var(--navy); }
 .topbar-cta { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .topbar-cta .link-muted { font-size: 14px; color: var(--muted); }
@@ -459,6 +460,10 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 }
 
 /* --------------------------------------------------------------- 반응형 */
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .topbar-cta .link-muted { display: none; }
+}
 @media (max-width: 1080px) {
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .diag-body { grid-template-columns: 1fr; }
