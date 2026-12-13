@@ -336,8 +336,11 @@
     res.specialCreditLines.forEach(function (l) {
       rows.push('<tr><td class="muted">' + l.label + ' 세액공제</td><td class="r muted">− ' + won(l.amount) + '</td></tr>');
     });
-    rows.push('<tr><td class="muted">' + (d.useStandard ? '표준세액공제' : '특별세액공제 합계') +
-      '</td><td class="r muted">− ' + won(d.taxCreditBase) + '</td></tr>');
+    if (d.useStandard) {
+      rows.push('<tr><td class="muted">표준세액공제 <span class="muted">(특별세액공제보다 큼)</span></td><td class="r muted">− ' + won(d.taxCreditBase) + '</td></tr>');
+    } else {
+      rows.push('<tr><td class="muted">특별세액공제 합계</td><td class="r muted">− ' + won(d.taxCreditBase) + '</td></tr>');
+    }
     if (d.childCredit) rows.push('<tr><td class="muted">자녀세액공제</td><td class="r muted">− ' + won(d.childCredit) + '</td></tr>');
     if (d.birthCredit) rows.push('<tr><td class="muted">출산·입양세액공제</td><td class="r muted">− ' + won(d.birthCredit) + '</td></tr>');
     if (d.marriageCredit) rows.push('<tr><td class="muted">혼인세액공제</td><td class="r muted">− ' + won(d.marriageCredit) + '</td></tr>');

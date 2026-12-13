@@ -640,12 +640,12 @@
     var d = r.detail;
     var items = [];
 
-    // 카드 문턱
-    if (d.card.remainingToThreshold > 0) {
+    // 카드 문턱 (지출이 있는 사람에게만 의미가 있다)
+    if (d.card.remainingToThreshold > 0 && d.card.totalSpend > 0) {
       items.push({ key: 'cardThreshold', weight: 90,
         title: '카드 공제 문턱 ' + won(d.card.remainingToThreshold).toLocaleString('ko-KR') + '원 남음',
-        detail: '12월 31일까지 이 금액만 더 쓰면 총급여 25% 문턱을 넘어 공제가 시작됩니다.',
-        value: r0(d.card.remainingToThreshold * 0.3) });
+        detail: '12월 31일까지 이 금액을 더 쓰면 총급여 25% 문턱을 넘어 공제가 시작됩니다. 쓰는 돈을 옮기는 것이지 더 쓰라는 뜻은 아닙니다.',
+        value: 0 });
     }
     // 연금계좌 여력
     if (d.pensionAcc.remaining > 0) {
@@ -721,16 +721,16 @@
         note: '세액공제율 ' + (rate * 100).toFixed(0) + '% (지방세 포함 ' + (rate * 110).toFixed(1) + '%)'
       });
     }
-    if (d.card.remainingToThreshold > 0) {
+    if (d.card.remainingToThreshold > 0 && d.card.totalSpend > 0) {
       plan.push({
         priority: 2,
         title: '카드 공제 문턱까지 ' + d.card.remainingToThreshold.toLocaleString('ko-KR') + '원',
-        effect: r0(d.card.remainingToThreshold * 0.3),
-        action: '연말 결제를 체크카드·현금영수증으로 집중',
+        effect: 0,
+        action: '이미 쓸 결제를 체크카드·현금영수증으로 모으기',
         deadline: '12월 31일',
-        note: '문턱을 넘긴 금액은 체크 30%·신용 15%로 공제됩니다.'
+        note: '문턱을 넘긴 금액은 체크 30%·신용 15%로 공제됩니다. 새 지출을 만들 필요는 없습니다.'
       });
-    } else if (d.card.deduction < d.card.baseLimit) {
+    } else if (d.card.totalSpend > 0 && d.card.deduction < d.card.baseLimit) {
       plan.push({
         priority: 3,
         title: '카드 추가 사용 여력 ' + (d.card.baseLimit - d.card.deduction).toLocaleString('ko-KR') + '원',
