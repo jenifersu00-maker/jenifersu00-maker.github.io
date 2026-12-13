@@ -349,7 +349,10 @@
     rows.push('<tr><td class="muted">기납부세액</td><td class="r muted">' + won(res.prepaid) + '</td></tr>');
     rows.push('<tr class="total"><td>' + (res.settle <= 0 ? '환급 예상' : '추가납부 예상') + '</td><td class="r">' +
       won(Math.abs(res.settle)) + '</td></tr>');
-    $('#res-deductions').innerHTML = '<table class="table">' + rows.join('') + '</table>';
+    var note = state.prepaidTax == null
+      ? '<p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--muted-light);">기납부세액을 비워 두어 산출세액의 90%를 이미 낸 것으로 가정했습니다. 원천징수영수증의 기납부세액을 넣으면 정산 금액이 정확해집니다.</p>'
+      : '';
+    $('#res-deductions').innerHTML = '<table class="table">' + rows.join('') + '</table>' + note;
   }
 
   function renderBars(res) {
