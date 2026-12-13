@@ -266,7 +266,8 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 
 
 /* 잠금(유료) 블록 */
 .locked { position: relative; border-radius: var(--radius); overflow: hidden; margin-top: 8px; }
-.locked .locked-body { filter: blur(5px); opacity: .62; pointer-events: none; user-select: none; }
+.locked .locked-body { filter: blur(5px); opacity: .62; pointer-events: none; user-select: none; max-height: 430px; overflow: hidden; }
+@media (max-width: 640px) { .locked .locked-body { max-height: 360px; } }
 .locked::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(250, 246, 238, .18) 0%, rgba(250, 246, 238, .92) 55%, var(--ivory) 100%);
