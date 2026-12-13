@@ -204,6 +204,14 @@
                 <div class="input-shell"><input data-field="medical.reimbursed" data-money inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
               </div>
               <div class="field">
+                <label>그중 난임시술비 <span class="field-hint">(30% 공제)</span></label>
+                <div class="input-shell"><input data-field="medical.infertility" data-money inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label>시력교정용 안경·렌즈 <span class="field-hint">(1인 50만 한도)</span></label>
+                <div class="input-shell"><input data-field="medical.glasses" data-money inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
                 <label>월세 <span class="field-hint">(월 금액)</span></label>
                 <div class="input-shell"><input data-field="rentMonthly" data-money inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
               </div>
@@ -276,6 +284,7 @@
               <div class="field">
                 <label>교육비 <span class="field-hint">(자녀 1인 300만 한도)</span></label>
                 <div class="input-shell"><input data-field="educationChild" data-money inputmode="numeric" placeholder="0"><span class="unit">원</span></div>
+                <span class="field-hint">2026년 지출분부터 만 9세 미만·초2 이하 자녀의 예체능 학원비·체육시설 수강료도 포함됩니다.</span>
               </div>
             </div>
           </div>
@@ -416,6 +425,11 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="panel no-print" style="margin-top:20px;">
+      <div class="panel-head"><h3>2026 개정 세법 적용 내역</h3><span class="hint">내 출생연도·소득 기준 자동 판정</span></div>
+      <div id="res-2026" class="check-grid"></div>
     </div>
 
     <div class="panel no-print" style="margin-top:20px;">

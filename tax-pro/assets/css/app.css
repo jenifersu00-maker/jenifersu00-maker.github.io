@@ -157,6 +157,7 @@ input, select { font-family: inherit; }
 .trust-ico { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--emerald-wash); color: var(--emerald); font-size: 15px; }
 
 /* ------------------------------------------------------------------ 섹션 */
+section[id] { scroll-margin-top: 86px; }
 .section { padding: 88px 0; }
 .section-tight { padding: 64px 0; }
 .section-head { max-width: 720px; margin-bottom: 44px; }
@@ -318,6 +319,15 @@ input, select { font-family: inherit; }
 .plan-item .eff { text-align: right; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .plan-item .eff small { display: block; font-size: 11.5px; color: var(--muted-light); font-weight: 600; }
 
+/* 2026 체크 */
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; display: flex; gap: 12px; align-items: flex-start; }
+.check-item .dot2 { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--emerald-wash); color: var(--emerald); }
+.check-item.off .dot2 { background: #eef0f3; color: var(--muted-light); }
+.check-item .k { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+.check-item .v { font-size: 14.5px; font-weight: 700; color: var(--navy); margin-top: 2px; line-height: 1.45; }
+.check-item.off .v { color: var(--muted); font-weight: 600; }
+
 /* What-if */
 .whatif-row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .whatif-row label { font-size: 14px; font-weight: 700; }
@@ -475,5 +485,6 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
   .cta-band { flex-direction: column; align-items: flex-start; padding: 34px 24px; }
   .bar-row { grid-template-columns: 88px 1fr 80px; font-size: 13px; }
   .whatif-row { grid-template-columns: 1fr; gap: 8px; }
+  .check-grid { grid-template-columns: 1fr; }
   .modal { padding: 26px 20px 22px; }
 }

@@ -9,7 +9,7 @@
   var state = {
     grossSalary: 0, dependents: 0, children: [], marriedYear: 0, prepaidTax: null,
     card: { credit: 0, check: 0, cash: 0, market: 0, transit: 0, culture: 0 },
-    medical: { total: 0, noLimit: 0, reimbursed: 0 },
+    medical: { total: 0, noLimit: 0, reimbursed: 0, infertility: 0, glasses: 0 },
     rentMonthly: 0, rentMonths: 12, noHouse: true,
     pensionSaving: 0, irp: 0, insurancePremium: 0,
     designatedDonation: 0, hometownDonation: 0, politicalDonation: 0, legalDonation: 0,
@@ -314,6 +314,7 @@
     renderHealth();
     renderCouple();
     renderWhatIf();
+    render2026();
 
     /* 잠금 상태 */
     applyLock();
@@ -335,9 +336,11 @@
     res.specialCreditLines.forEach(function (l) {
       rows.push('<tr><td class="muted">' + l.label + ' 세액공제</td><td class="r muted">− ' + won(l.amount) + '</td></tr>');
     });
-    res.credits.forEach(function (l) {
-      rows.push('<tr><td class="muted">' + l.label + '</td><td class="r muted">− ' + won(l.amount) + '</td></tr>');
-    });
+    rows.push('<tr><td class="muted">' + (d.useStandard ? '표준세액공제' : '특별세액공제 합계') +
+      '</td><td class="r muted">− ' + won(d.taxCreditBase) + '</td></tr>');
+    if (d.childCredit) rows.push('<tr><td class="muted">자녀세액공제</td><td class="r muted">− ' + won(d.childCredit) + '</td></tr>');
+    if (d.birthCredit) rows.push('<tr><td class="muted">출산·입양세액공제</td><td class="r muted">− ' + won(d.birthCredit) + '</td></tr>');
+    if (d.marriageCredit) rows.push('<tr><td class="muted">혼인세액공제</td><td class="r muted">− ' + won(d.marriageCredit) + '</td></tr>');
     rows.push('<tr class="total"><td>결정세액</td><td class="r">' + won(res.determined) + '</td></tr>');
     rows.push('<tr><td class="muted">기납부세액</td><td class="r muted">' + won(res.prepaid) + '</td></tr>');
     rows.push('<tr class="total"><td>' + (res.settle <= 0 ? '환급 예상' : '추가납부 예상') + '</td><td class="r">' +
@@ -369,7 +372,7 @@
       var teaser = plan.length ? plan : [{ title: '연금계좌 한도 점검', effect: 1, action: '한도 확인', deadline: '12월 31일', note: '' }];
       box.innerHTML = teaser.map(function (p, i) {
         return '<div class="plan-item"><span class="plan-no">' + (i + 1) + '</span>' +
-          '<div><h5>' + p.title + '</h5><p>무엇을 얼마나 더 넣으면 세금이 얼마 줄어드는지, 마감일과 함께 정리됩니다.</p></div>' +
+          '<div><h5>' + p.title + '</h5><p>마감 ' + p.deadline + ' · 세금 감소액은 리포트에서 확인</p></div>' +
           '<span class="eff">●●●,●●●원<small>세금 감소</small></span></div>';
       }).join('');
       return;
@@ -466,6 +469,52 @@
       '<p style="margin-top:14px;font-size:15px;font-weight:700;color:var(--emerald);">최적 배분으로 ' + won(opt.saving) + ' 절감</p>';
   }
 
+  function render2026() {
+    var rows = [];
+    var kids = state.children.filter(function (y) { return y > 1900; });
+    var eligible = TE.eligibleChildCount(kids.map(function (y) { return { birthYear: y }; }), 2026);
+    var youngArts = kids.some(function (y) { return TE.isArtsEducationEligible(y, null, 2026); });
+
+    if (kids.length) {
+      rows.push({ on: eligible > 0, k: '자녀세액공제 (만 9세 기준)',
+        v: eligible > 0 ? eligible + '명 대상 · ' + won(TE.childTaxCredit(eligible)) + ' 공제'
+          : '대상 아님 · 2017년생 이후는 아동수당으로 전환' });
+    } else {
+      rows.push({ on: false, k: '자녀세액공제 (만 9세 기준)', v: '자녀 없음' });
+    }
+
+    if (state.noHouse && state.rentMonthly > 0) {
+      var rc = TE.rentCredit({ gross: state.grossSalary, totalIncome: TE.earnedIncome(state.grossSalary),
+        amount: state.rentMonthly * (state.rentMonths || 12) });
+      rows.push({ on: rc.credit > 0, k: '월세 공제 (총급여 8,000만 상향)',
+        v: rc.credit > 0 ? (rc.rate * 100) + '% 적용 · ' + won(rc.credit) + ' 공제'
+          : '총급여 8,000만 원 초과로 대상 아님' });
+    } else {
+      rows.push({ on: false, k: '월세 공제 (총급여 8,000만 상향)', v: '월세 없음 · 대상 아님' });
+    }
+
+    var ht = state.hometownDonation;
+    rows.push({ on: ht > 0, k: '고향사랑기부 40% 구간',
+      v: ht === 0 ? '10만 원까지 세액공제로 전액 회수'
+        : ht <= 100000 ? '10만 원 이하 · 전액 회수 (' + won(TE.hometownCredit(ht)) + ')'
+          : ht <= 200000 ? '10~20만 원 · 40% 구간 적용 (' + won(TE.hometownCredit(ht)) + ')'
+            : '20만 원 초과 · 15% 구간 적용 (' + won(TE.hometownCredit(ht)) + ')' });
+
+    var pc = TE.pensionCredit({ gross: state.grossSalary, totalIncome: TE.earnedIncome(state.grossSalary),
+      pension: state.pensionSaving, irp: state.irp });
+    rows.push({ on: pc.remaining > 0, k: '연금계좌 900만 원 한도',
+      v: pc.remaining > 0 ? '여력 ' + won(pc.remaining) + ' · ' + (pc.rate * 100) + '% 구간'
+        : '한도 소진 · 추가 공제 없음' });
+
+    rows.push({ on: youngArts, k: '예체능 학원비 (초2 이하)',
+      v: youngArts ? '만 9세 미만 자녀 있음 · 예체능 학원비 공제 대상' : '해당 자녀 없음' });
+
+    $('#res-2026').innerHTML = rows.map(function (r) {
+      return '<div class="check-item' + (r.on ? '' : ' off') + '"><span class="dot2">' + (r.on ? '✓' : '–') + '</span>' +
+        '<div><div class="k">' + r.k + '</div><div class="v">' + r.v + '</div></div></div>';
+    }).join('');
+  }
+
   function renderWhatIf() {
     var pension = Number($('#wf-pension').value);
     var hometown = Number($('#wf-hometown').value);
@@ -551,7 +600,7 @@
     state.grossSalary = 62000000; state.dependents = 2; state.children = [2014, 2018];
     state.marriedYear = 0; state.prepaidTax = 1020000;
     state.card = { credit: 12000000, check: 6000000, cash: 1500000, market: 1200000, transit: 900000, culture: 600000 };
-    state.medical = { total: 5900000, noLimit: 0, reimbursed: 420000 };
+    state.medical = { total: 5900000, noLimit: 0, reimbursed: 420000, infertility: 0, glasses: 0 };
     state.rentMonthly = 550000; state.rentMonths = 12; state.noHouse = true;
     state.pensionSaving = 3000000; state.irp = 0; state.insurancePremium = 800000;
     state.designatedDonation = 0; state.hometownDonation = 0;
