@@ -302,8 +302,8 @@ section[id] { scroll-margin-top: 86px; }
 .locked { position: relative; }
 .locked .lock-inner { filter: blur(5px); opacity: .5; user-select: none; pointer-events: none; }
 .lock-overlay {
-  position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 56px 24px 24px;
-  background: linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.97) 38%, #fff 100%);
+  position: absolute; inset: 62px 0 0 0; display: grid; place-items: center; text-align: center; padding: 20px 24px 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.98) 30%, #fff 100%);
   border-radius: var(--radius);
 }
 .lock-overlay .badge { display: inline-flex; align-items: center; gap: 7px; background: var(--navy); color: #f4e7c9; font-size: 12px; font-weight: 800; padding: 6px 13px; border-radius: 999px; letter-spacing: .04em; }
