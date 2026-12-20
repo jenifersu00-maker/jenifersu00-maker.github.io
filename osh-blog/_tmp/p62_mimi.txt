@@ -18,8 +18,9 @@
 .wl-table{margin:28px 0 0}
 .wl-table table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65}
 .wl-table th{font-size:13.5px;font-weight:800;color:#18181b;text-align:left;padding:0 10px 10px 0;border-bottom:1px solid #18181b;vertical-align:bottom}
+.wl-table th:first-child{white-space:nowrap;width:52px}
 .wl-table td{padding:13px 10px 13px 0;border-bottom:1px solid #e4e4e7;color:#3f3f46;text-align:left;vertical-align:top}
-.wl-table td:first-child{color:#18181b;font-weight:700}
+.wl-table td:first-child{color:#18181b;font-weight:700;white-space:nowrap;width:52px}
 .wl-table tr:last-child td{border-bottom:1px solid #d4d4d8}
 .wl-note{font-size:12.5px;line-height:1.7;color:#71717a;margin:12px 0 0;text-align:left}
 .wl-box{border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;padding:24px 0;margin:36px 0 0;font-size:17px;font-weight:700;line-height:1.85;color:#18181b;text-align:left}

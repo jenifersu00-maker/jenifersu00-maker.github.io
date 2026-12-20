@@ -10,8 +10,9 @@
 .post-body figcaption{font-size:12.5px;line-height:1.7;color:#71717a;margin-top:12px;text-align:left}
 .post-body table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65;margin:28px 0 0}
 .post-body table th{font-size:13.5px;font-weight:800;color:#18181b;text-align:left;padding:0 10px 10px 0;border-bottom:1px solid #18181b;vertical-align:bottom}
+.post-body table th:first-child{white-space:nowrap;width:52px}
 .post-body table td{padding:13px 10px 13px 0;border-bottom:1px solid #e4e4e7;color:#3f3f46;text-align:left;vertical-align:top}
-.post-body table td:first-child{color:#18181b;font-weight:700}
+.post-body table td:first-child{color:#18181b;font-weight:700;white-space:nowrap;width:52px}
 .post-body .g-note{font-size:12.5px;line-height:1.7;color:#71717a;margin:12px 0 0}
 .post-body .g-box{border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;padding:24px 0;margin:36px 0 0;font-size:17px;font-weight:700;line-height:1.85;color:#18181b}
 .post-body .g-src{border-top:1px solid #e4e4e7;padding-top:20px;margin:40px 0 0;font-size:12.5px;line-height:1.8;color:#71717a}
