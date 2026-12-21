@@ -9,8 +9,8 @@
 .post-body figure img,.post-body p img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto}
 .post-body figcaption{font-size:12.5px;line-height:1.7;color:#71717a;margin-top:12px;text-align:left}
 .post-body table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6;margin:28px 0 0;border:1px solid #c7c7d0}
-.post-body table th{font-size:13px;font-weight:800;color:#18181b;text-align:left;padding:11px 9px;background:#e9ebef;border:1px solid #c7c7d0;vertical-align:middle;line-height:1.45}
-.post-body table td{padding:11px 9px;border:1px solid #d9dae1;color:#3f3f46;text-align:left;vertical-align:top;line-height:1.55}
+.post-body table th{font-size:13px;font-weight:800;color:#18181b;text-align:left;padding:10px 8px;background:#e9ebef;border:1px solid #c7c7d0;vertical-align:middle;line-height:1.45;word-break:break-all}
+.post-body table td{padding:10px 8px;border:1px solid #d9dae1;color:#3f3f46;text-align:left;vertical-align:top;line-height:1.55;word-break:break-all}
 .post-body table td:first-child{color:#18181b;font-weight:700}
 .post-body table th:first-child,.post-body table td:first-child{width:25%}
 .post-body .g-note{font-size:12.5px;line-height:1.7;color:#71717a;margin:12px 0 0}
