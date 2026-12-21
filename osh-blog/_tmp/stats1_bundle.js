@@ -1,0 +1,33 @@
+window.__ST={
+ "P": "font-size:16.5px;line-height:1.95;color:#1f2937;margin:0 0 17px;letter-spacing:-0.2px;text-align:justify;word-break:normal;overflow-wrap:break-word;text-wrap:pretty",
+ "H2": "background:#eef2f8;border-left:6px solid #1e3a5f;border-radius:0 10px 10px 0;color:#102a43;font-size:20px;font-weight:800;letter-spacing:-0.4px;line-height:1.45;margin:44px 0 18px;padding:13px 15px;word-break:keep-all",
+ "TH": "background:#13294b;color:#ffffff;font-size:13.5px;font-weight:700;padding:10px 4px;text-align:center;border:1px solid #13294b;word-break:keep-all",
+ "TD": "border:1px solid #d7deea;padding:9px 4px;text-align:center;font-size:13.5px;color:#243447;word-break:keep-all",
+ "TDK": "border:1px solid #d7deea;padding:9px 4px;text-align:center;font-size:13.5px;color:#102a43;font-weight:700;background:#f3f6fb;word-break:keep-all",
+ "FORMULA": "background:#f5f7fb;border-top:1px solid #13294b;border-bottom:1px solid #13294b;padding:15px 10px;margin:22px 0 28px;text-align:center;font-size:17px;font-weight:700;color:#102a43;letter-spacing:-0.1px",
+ "QUOTE": "background:#f7f9fc;border-left:5px solid #1e3a5f;margin:22px 0 26px;padding:17px 18px;font-size:16.5px;line-height:1.9;color:#102a43;letter-spacing:-0.2px;text-align:justify;word-break:normal;overflow-wrap:break-word;text-wrap:pretty",
+ "NOTE": "font-size:13px;line-height:1.8;color:#66758c;margin:8px 0 26px;letter-spacing:-0.1px;word-break:keep-all;text-align:left"
+};
+window.__R=(function(){
+ var S=window.__ST;
+ function list(items){var o=[];for(var i=0;i<items.length;i++){o.push('<div style="display:flex;align-items:flex-start;margin:0 0 11px"><span style="flex:0 0 0.8em;color:#1e3a5f;font-weight:800;font-size:16px;line-height:1.9">·</span><span style="flex:1 1 auto;min-width:0;font-size:16px;line-height:1.9;color:#1f2937;letter-spacing:-0.2px;text-align:justify;word-break:normal;overflow-wrap:break-word;text-wrap:pretty">'+items[i]+'</span></div>');}return o.join('');}
+ function tb(head,rows){var o=['<table style="border-collapse:collapse;width:100%;margin:20px 0 12px;table-layout:fixed"><thead><tr>'];for(var i=0;i<head.length;i++){o.push('<th style="'+S.TH+'">'+head[i]+'</th>');}o.push('</tr></thead><tbody>');for(var r=0;r<rows.length;r++){o.push('<tr>');for(var c=0;c<rows[r].length;c++){o.push('<td style="'+(c===0?S.TDK:S.TD)+'">'+rows[r][c]+'</td>');}o.push('</tr>');}o.push('</tbody></table>');return o.join('');}
+ return {render:function(blocks){
+  var out=[];
+  for(var i=0;i<blocks.length;i++){
+   var b=blocks[i],k=b[0];
+   if(k==='p'){out.push('<p style="'+S.P+'">'+b[1]+'</p>');}
+   else if(k==='h2'){out.push('<h2 style="'+S.H2+'">'+b[1]+'</h2>');}
+   else if(k==='formula'){out.push('<div style="'+S.FORMULA+'">'+b[1]+'</div>');}
+   else if(k==='quote'){out.push('<div style="'+S.QUOTE+'">'+b[1]+'</div>');}
+   else if(k==='note'){out.push('<p style="'+S.NOTE+'">'+b[1]+'</p>');}
+   else if(k==='ul'){out.push(list(b[1]));}
+   else if(k==='tb'){out.push(tb(b[1],b[2]));}
+   else if(k==='fig'){out.push('<p>[[F:'+b[1]+']]</p>');}
+  }
+  return out.join('\n');
+ }};
+})();
+
+window.__DJ=(window.__DJ||"")+"[[\"p\", \"논문 심사와 SPSS 결과표에서 자주 마주치는 숫자가 유의확률(p-value, p값)이다. 그러나 이 값이 무엇을 뜻하는지 한 문장으로 설명할 수 있는 연구자는 많지 않다. p값은 귀무가설이 참일 확률도 아니고, 결과가 우연히 나왔을 확률도 아니다. 이 글에서는 p-value의 정의, 0.05 기준의 관례성, SPSS 결과표에서의 읽는 법, 흔한 오해를 차례로 정리해 둔다.\"], [\"h2\", \"p-value의 정의: 귀무가설 아래에서의 조건부 확률\"], [\"p\", \"p-value는 귀무가설(H₀)이 참이라고 가정했을 때, 표본에서 관측된 검정통계량과 같거나 더 극단적인 값이 나타날 확률이다. 표본평균 검정의 통계량은 t = (X̄ − μ₀) ÷ (s ÷ √n)이고, 양측검정의 p값은 다음 식으로 계산한다.\"], [\"formula\", \"p = 2 × P(T ≥ |t|)\"], [\"p\", \"T는 자유도 n−1인 t분포를 따르는 확률변수이고, t는 표본의 검정통계량이다. p값은 ‘귀무가설이 참이라는 조건 아래 데이터가 극단적일 확률’, 곧 P(데이터 또는 더 극단 | H₀)이다. 흔히 알고 싶어 하는 P(H₀ | 데이터)과는 방향이 반대이며, 후자를 구하려면 사전확률이 필요하다. ‘더 극단적’의 방향은 자료를 보기 전에 대립가설로 정해야 하며, 결과를 본 뒤 바꾸면 p값의 의미가 없다.\"], [\"fig\", \"dist\"], [\"h2\", \"0.05 기준은 법칙이 아니라 관례이자 약속이다\"], [\"p\", \"유의수준 0.05는 피셔가 1925년 『Statistical Methods for Research Workers』에서 5%를 편의상 기준으로 제안한 데서 널리 퍼졌다. 0.05는 확률적으로 특별한 값이 아니며, 분야에 따라 0.01이나 0.10을 쓰기도 한다. 미국통계학회(ASA)는 2016년 성명서에서 p값이 통계모형과 데이터가 양립하지 않는 정도를 나타내는 지표이며, 연구가설이 참일 확률이나 데이터가 우연만으로 생겼을 확률이 아니라고 밝혔다. 또 p값 ";window.__DJ=(window.__DJ||"")+"하나로 결론을 내리지 말라고 권고했다.\"], [\"h2\", \"SPSS 결과표에서 유의확률 읽기\"], [\"p\", \"SPSS에서 독립표본 t검정을 실행하면 「집단통계량」과 「독립표본 검정」 표가 출력된다. 「독립표본 검정」 표 왼쪽의 ‘Levene의 등분산 검정’은 두 집단의 분산이 같은지 확인하는 부분이고, 검정 결과는 오른쪽 ‘평균의 동일성에 대한 t-검정’에서 읽는다. Levene 유의확률이 .05 이상이면 ‘등분산을 가정함’, 미만이면 ‘등분산을 가정하지 않음’ 행을 본다. 확인할 값은 t, 자유도(df), 유의확률(양측), 평균 차이, 95% 신뢰구간이다.\"], [\"p\", \"아래 표는 해석 연습을 위한 교육용 가상 수치 예시이며 실제 자료가 아니다. A집단과 B집단(각 n=75)의 직무스트레스 점수 평균 차이를 검정한 결과가 t=2.360, df=148, 유의확률(양측)=.020으로 나왔다고 하자. 정확한 문장은 다음과 같다.\"], [\"quote\", \"“두 집단의 모평균이 같다는 귀무가설이 참이라고 가정할 때, 관측된 것과 같거나 더 큰 평균 차이(절댓값 3.42 이상)가 나타날 확률은 2.0%이다. 따라서 유의수준 .05에서 귀무가설을 기각할 수 있다.”\"], [\"p\", \"이 문장을 “귀무가설이 참일 확률이 2.0%이다”로 줄여 쓰면 안 된다. SPSS 표에 유의확률이 .000으로 표시되면 0이 아니라 소수점 넷째 자리에서 반올림한 0.0005 미만이라는 뜻이므로 p < .001로 보고한다. 또 95% 신뢰구간이 0을 포함하지 않는 것은 양측검정 p < .05와 같으며, 신뢰구간은 차이의 크기까지 알려 준다.\"], [\"tb\", [\"구분\", \"t\", \"자유도\", \"유의확률(양측)\", \"평균 차이\", \"95% 신뢰구간\"], [[\"직무스트레스\", \"2.360\", \"148\", \".020\", \"3.42\", \"[1.28, 5.56]\"], [\"회복탄력성\", \"1.842\", \"148\", \".068\", \"2.05\", \"[−0.15, 4.25]\"]]], [\"note\", \"";window.__DJ=(window.__DJ||"")+"표 1. SPSS 독립표본 t검정 결과표 형식(교육용 가상 수치 예시). 직무스트레스는 기각, 회복탄력성은 95% 신뢰구간이 0을 포함해 기각하지 못한다.\"], [\"h2\", \"자주 하는 오해와 정확한 해석\"], [\"p\", \"p값을 둘러싼 오류는 확률의 방향을 바꾸거나, 유의성을 효과의 크기로 착각하거나, 0.05를 절대적 경계로 대하는 데서 나온다.\"], [\"ul\", [\"p < .05이면 귀무가설이 참일 확률이 5% 이하이다: p값은 귀무가설이 참이라는 가정 아래 데이터의 극단성을 나타낼 뿐, 귀무가설의 사후확률이 아니다.\", \"p < .05이면 효과가 크고 중요한 차이다: 유의성은 우연만으로 설명되기 어렵다는 뜻이며, 효과의 크기와 중요성은 효과크기(Cohen의 d, η²)와 신뢰구간으로 따로 판단해야 한다.\", \"p ≥ .05이면 차이가 없다: 증거가 부족하다는 뜻이지 차이가 없다는 증거가 아니다. 표본이 작아 검정력이 낮으면 제2종 오류가 가능하며, ‘채택한다’가 아니라 ‘기각하지 못한다’고 쓴다.\", \"p = .049와 p = .051은 뚜렷이 다르다: 0.05는 관례이며 경계 근처의 차이는 우연 변동으로도 뒤집힌다. p값은 연속적으로 제시하고 신뢰구간을 함께 본다.\", \"표본이 크면 p값도 좋아진다: 표본이 크면 작은 차이도 p < .05를 통과하고, 작으면 큰 차이도 유의하지 않게 나오기도 한다.\"]], [\"fig\", \"myth\"], [\"h2\", \"효과크기와 신뢰구간을 함께 보고한다\"], [\"p\", \"같은 효과크기라도 표본이 30명일 때 p = .25이던 차이가 1,000명이면 p < .001이 될 수 있다. p값은 ‘이 표본에서 우연만으로 설명되기 어려운가’를 말할 뿐, ‘효과가 큰가’를 말하지 않는다. 분석 전 검정력으로 표본 규모를 정하고, 결과표에는 효과크기와 95% 신뢰구간, 정확한 p값을 함께 제시한다.\"], [\"fig\", \"interval\"], [\"h2\", \"정리: p값을 읽는 세 문장\"], [\"ul\", [\"p값은 귀무가설 아래에서 관측";window.__DJ=(window.__DJ||"")+"보다 극단적인 데이터가 나올 확률이다.\", \"p < .05는 그 확률이 5% 미만이라는 뜻일 뿐, 귀무가설이 참일 확률이나 효과의 크기를 말하지 않는다.\", \"결과는 유의수준, 효과크기, 95% 신뢰구간, 표본 크기를 함께 보고해 해석한다.\"]], [\"note\", \"※ 표에 제시한 수치는 교육용 가상 수치 예시이다.\"]]";
+window.__D=JSON.parse(window.__DJ);window.__HTML=window.__R.render(window.__D);window.__N=window.__D.length;
