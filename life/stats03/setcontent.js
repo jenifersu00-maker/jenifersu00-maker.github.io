@@ -4,7 +4,7 @@ window.__RES=(async () => {
   const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   const ds = new DecompressionStream('gzip');
   const p = new Response(ds.readable).text();
-  const w = ds.writable.write ? ds.writable.getWriter() : null;
+  const w = ds.writable.getWriter();
   w.write(bin); w.close();
   let html = await p;
   const cur = tinymce.activeEditor.getContent();
