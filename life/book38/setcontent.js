@@ -7,7 +7,7 @@ window.__RES=(async () => {
   const w = ds.writable.getWriter(); w.write(bin); w.close();
   let html = await p;
   const cur = tinymce.activeEditor.getContent();
-  const toks = cur.match(/\\[##_Image\\|[^\\]]*?_##\\]/g) || [];
+  const toks = cur.match(/\[##_Image\|[^\]]*?_##\]/g) || [];
   // FIG1 = save38_1.jpg (960×1512, originHeight 1512 · 절차 도표), FIG2 = save38_2.jpg (1080×1080 · 책 3D 인물 그림)
   const t1 = toks.find(t => /originHeight[^0-9]{0,3}1512/.test(t)) || toks.find(t => /save38_1/.test(t));
   const t2 = toks.find(t => /originHeight[^0-9]{0,3}1080/.test(t)) || toks.find(t => /save38_2/.test(t));
@@ -15,8 +15,8 @@ window.__RES=(async () => {
   html = html.split('{{FIG1}}').join(t1).split('{{FIG2}}').join(t2);
   tinymce.activeEditor.setContent(html);
   const c2 = tinymce.activeEditor.getContent();
-  return {ok: true, len: c2.length, figs: (c2.match(/\\[##_Image\\|/g) || []).length,
+  return {ok: true, len: c2.length, figs: (c2.match(/\[##_Image\|/g) || []).length,
           hasCore: c2.indexOf('저나트륨 소금') >= 0 && c2.indexOf('나트륨을 줄이고 칼륨 늘리는 법') >= 0 && c2.indexOf('해 보기 전 확인') >= 0,
-          cjk: (c2.match(/[\\u4e00-\\u9fff]/g)||[]).length,
+          cjk: (c2.match(/[\u4e00-\u9fff]/g)||[]).length,
           justify: (c2.match(/text-align:justify/g)||[]).length};
 })()
