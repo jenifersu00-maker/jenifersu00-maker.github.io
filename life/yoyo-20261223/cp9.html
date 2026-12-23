@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>yoyo 11편 복사</title>
+<style>
+body{font:15px/1.6 'Malgun Gothic',sans-serif;margin:0;padding:14px 18px}
+button{font-size:16px;padding:10px 18px;border:0;border-radius:8px;background:#14365c;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{background:#8a97ad}
+#st{margin-top:14px;font-size:14px;color:#33455f}
+h1{font-size:16px;margin:0 0 10px;color:#14365c}
+</style></head>
+<body>
+<h1>yoyo7777 11편 대중교통 소득공제 본문 복사</h1>
+<p>조각 <b id="no">-</b> / 8</p>
+<p><button id="cp" disabled>본문 복사</button></p>
+<div id="st">불러오는 중…</div>
+<script>
+var k=9, BODY="<p><b>정리</b></p>\n<p>대중교통 40% 소득공제는 2026년 12월 31일까지 사용한 금액에 적용된다. 2027년 1월 1일 이후 대중교통비는 신용카드 15%, 체크카드·직불카드·선불카드·현금영수증 30%로 계산한다. 추가공제 한도는 총급여 7,000만 원 이하 300만 원에서 200만 원, 초과 200만 원에서 100만 원으로 줄고 대중교통은 추가공제 대상에서 빠진다. 문화체육 30% 공제는 총급여 7,000만 원 요건이 폐지된다.</p>\n<div style=\"background-color:#faf8f3;border:2px solid #18181b;border-radius:14px;padding:22px 18px;margin:26px 0 30px\"><p style=\"color:#52525b;font-size:12px;font-weight:700;letter-spacing:1px;margin:0 0 8px\">MM 스튜디오 랩 · 전자책</p><p style=\"color:#18181b;font-size:20px;font-weight:800;margin:0 0 8px;line-height:1.4\">매달 빠져나가는 고정비, 20가지로 줄이기</p><p style=\"color:#3f3f46;font-size:15px;margin:0 0 16px;line-height:1.7\">통신비·보험료·구독료·공과금에서 새는 돈을 줄이는 방법을 정리한 『월 30만원 아끼는 생활비·고정비 절약 20가지』(50쪽 PDF·EPUB, 5,000원).</p><a href=\"https://smartstore.naver.com/mimistudiolab/products/13964771365\" style=\"display:inline-block;background-color:#18181b;color:#ffffff;font-size:15px;font-weight:800;padding:12px 20px;border-radius:6px;text-decoration:none\">전자책 보기 →</a></div>\n<p>참고한 곳: 국가법령정보센터 「조세특례제한법」(법률 제22152호, 2026.12.22.공포, 2027.1.1.시행) 제126조의2 및 부칙 제68조, 국세청 「연말정산 종합 안내」 소비자 소득공제(2026.12.23.확인), 국세청 보도참고자료(2026.12.16.), 국회 의안정보시스템 조세특례제한법 일부개정법률안(대안) 제2223419(2026.12.2.본회의 의결), MM 스튜디오 랩 스마트스토어(smartstore.naver.com/mimistudiolab).</p>";
+document.getElementById('no').textContent=k;
+document.getElementById('st').textContent=BODY.length+'자 준비됨';
+document.getElementById('cp').disabled=false;
+function doCopy(){
+  var html=BODY;
+  var text=BODY.replace(/<br\s*\/?>/g,'\n').replace(/<\/p>/g,'\n').replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n');
+  var ok=false;
+  function h(e){e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text);e.preventDefault();ok=true;}
+  document.addEventListener('copy',h,true);
+  try{document.execCommand('copy');}catch(e){}
+  document.removeEventListener('copy',h,true);
+  document.getElementById('st').textContent=(ok?'복사됨':'복사 실패')+' · p9 · '+html.length+'자';
+  document.title='복사'+(ok?'완료':'실패')+' p9';
+}
+document.getElementById('cp').addEventListener('click',doCopy);
+</script>
+</body></html>
