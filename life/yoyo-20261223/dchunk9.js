@@ -1,0 +1,1 @@
+window.__DJ=(window.__DJ||"")+"특례제한법 일부개정법률안(대안) 제2223419(2026.12.2.본회의 의결), MM 스튜디오 랩 스마트스토어(smartstore.naver.com/mimistudiolab).\"]]"; window.__DJ.length
