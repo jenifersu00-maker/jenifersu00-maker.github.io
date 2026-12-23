@@ -7,7 +7,7 @@ window.__RES=(async () => {
   const w = ds.writable.getWriter(); w.write(bin); w.close();
   let html = await p;
   const cur = tinymce.activeEditor.getContent();
-  const toks = cur.match(/\\[##_Image\\|[^\\]]*?_##\\]/g) || [];
+  const toks = cur.match(/\[##_Image\|[^\]]*?_##\]/g) || [];
   // FIG1 = save39_1.jpg (960×1512, originHeight 1512 · 절차 도표), FIG2 = save39_2.jpg (1080×1080 · 아이콘 2×2)
   const t1 = toks.find(t => /originHeight[^0-9]{0,3}1512/.test(t)) || toks.find(t => /save39_1/.test(t));
   const t2 = toks.find(t => /originHeight[^0-9]{0,3}1080/.test(t)) || toks.find(t => /save39_2/.test(t));
@@ -15,8 +15,8 @@ window.__RES=(async () => {
   html = html.split('{{FIG1}}').join(t1).split('{{FIG2}}').join(t2);
   tinymce.activeEditor.setContent(html);
   const c2 = tinymce.activeEditor.getContent();
-  return {ok: true, len: c2.length, figs: (c2.match(/\\[##_Image\\|/g) || []).length,
+  return {ok: true, len: c2.length, figs: (c2.match(/\[##_Image\|/g) || []).length,
           hasCore: c2.indexOf('중고 사진 배경') >= 0 && c2.indexOf('A2 종이와 눈높이 각도') >= 0 && c2.indexOf('팔기 전 확인 여섯 가지') >= 0 && c2.indexOf('전지 붙이기') >= 0,
-          cjk: (c2.match(/[\\u4e00-\\u9fff]/g)||[]).length,
+          cjk: (c2.match(/[\u4e00-\u9fff]/g)||[]).length,
           justify: (c2.match(/text-align:justify/g)||[]).length};
 })()
