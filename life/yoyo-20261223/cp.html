@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>yoyo 11편 복사</title>
+<style>
+body{font:15px/1.6 'Malgun Gothic',sans-serif;margin:0;padding:14px 18px}
+button{font-size:16px;padding:10px 18px;border:0;border-radius:8px;background:#14365c;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{background:#8a97ad}
+#st{margin-top:14px;font-size:14px;color:#33455f}
+h1{font-size:16px;margin:0 0 10px;color:#14365c}
+</style></head>
+<body>
+<h1>yoyo7777 11편 대중교통 소득공제 본문 복사</h1>
+<p>조각 <b id="no">-</b> / 8</p>
+<p><button id="cp" disabled>본문 복사</button></p>
+<div id="st">불러오는 중…</div>
+<script>
+var k=1, BODY='';
+function qp(n){var m=location.search.match(new RegExp('[?&]'+n+'=([^&]*)'));return m?decodeURIComponent(m[1]):null;}
+function load(){
+  k=parseInt(qp('p')||'1',10)||1;
+  document.getElementById('no').textContent=k;
+  fetch('nchunk'+k+'.txt?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    BODY=t;
+    document.getElementById('st').textContent=BODY.length+'자 준비됨';
+    document.getElementById('cp').disabled=false;
+  }).catch(function(e){document.getElementById('st').textContent='오류: '+e;});
+}
+function doCopy(){
+  var html=BODY;
+  var text=BODY.replace(/<br\s*\/?>/g,'\n').replace(/<\/p>/g,'\n').replace(/<[^>]+>/g,'').replace(/\n{3,}/g,'\n\n');
+  var ok=false;
+  function h(e){e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text);e.preventDefault();ok=true;}
+  document.addEventListener('copy',h,true);
+  try{document.execCommand('copy');}catch(e){}
+  document.removeEventListener('copy',h,true);
+  document.getElementById('st').textContent=(ok?'복사됨':'복사 실패')+' · p'+k+' · '+html.length+'자';
+  document.title='복사'+(ok?'완료':'실패')+' p'+k;
+}
+document.getElementById('cp').addEventListener('click',doCopy);
+load();
+</script>
+</body></html>
