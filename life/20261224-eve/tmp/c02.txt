@@ -1,0 +1,21 @@
+<style>.post-body .bul{display:flex;align-items:flex-start;margin:0 0 10px}
+.post-body .bul .d{flex:0 0 0.78em;text-align:left;color:#a1a1aa;font-weight:700}
+.post-body .bul .t{flex:1 1 auto;min-width:0;word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
+.post-body figure.fg{margin:0 0 34px}
+.post-body figure.fg img{width:100%;height:auto;border-radius:2px}
+.post-body figure.fg figcaption{margin-top:18px;font-size:13px;color:#71717a;white-space:pre-line;text-wrap:pretty}
+.post-body .box{margin:30px 0 30px;background:#ffffff;border:0;border-top:2px solid #18181b;border-bottom:1px solid #e4e4e7;border-radius:0;padding:22px 0 20px;text-align:left}
+.post-body .bt{margin:0 0 12px;font-size:17px;font-weight:800;color:#18181b;letter-spacing:-0.2px}
+.post-body .bd{font-size:15.5px;line-height:1.85;color:#27272a}
+.post-body .promo{margin:34px 0 36px;background:#18181b;border:1px solid #18181b;border-radius:6px;padding:28px 24px 26px;text-align:left;color:#ffffff}
+.post-body .promo .pe{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:#c7c3f0;line-height:1.5}
+.post-body .promo .ph{margin:0 0 12px;font-size:22px;font-weight:800;line-height:1.42;color:#ffffff;letter-spacing:-0.4px;text-wrap:pretty}
+.post-body .promo .pd{margin:0 0 20px;font-size:15px;line-height:1.8;color:#d4d4d8;text-wrap:pretty}
+.post-body .promo a.pb{display:inline-block;background:#f5c542;color:#18181b !important;font-size:16px;font-weight:800;line-height:1.4;text-decoration:none !important;padding:14px 24px;border-radius:4px;letter-spacing:-0.2px}
+.post-body .promo.light{background:#faf8f3;border:2px solid #18181b;color:#18181b}
+.post-body .promo.light .pe{color:#52525b}
+.post-body .promo.light .ph{color:#18181b}
+.post-body .promo.light .pd{color:#3f3f46}
+.post-body .promo.light a.pb{background:#18181b;color:#ffffff !important}
+.post-body strong{font-weight:700;color:#18181b}
+.post-body .src{font-size:13.5px;line-height:1.8;color:#52525b;margin:0 0 14px}</style><figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20261224-eve/cover.jpg" alt="청년 생애 첫 연금보험료 지원 표지 — 2027년 1월 1일 시행, 2009년생 41,000원, 신청 18세~27세, 본인·부모 신청"><figcaption>2027년 1월 1일부터 18세가 되는 2009년생에게 국가가 생애 첫 국민연금 보험료 1개월분(2027년 1월 기준 4만 1,000원)을 지원한다. 신청 기간은 18세 생일 3개월 전부터 27세 생일 전까지이고, 본인뿐 아니라 부모도 신청할 수 있다.<br><br>표지: 생활실무노트 · 사진: Pexels (서울)</figcaption></figure>
