@@ -29,7 +29,7 @@
 .post-body .promo.light .pd{color:#3f3f46}
 .post-body .promo.light a.pb{background:#18181b;color:#ffffff !important}
 .post-body strong{font-weight:700;color:#18181b}
-.post-body .src{font-size:13.5px;line-height:1.8;color:#52525b;margin:0 0 14px}</style><style>.item-view .post-body .p,.item-view .post-body .bul .t{word-break:keep-all !important}
+.post-body .src{font-size:13.5px;line-height:1.8;color:#52525b;margin:0 0 14px}</style><style>.item-view .post-body p.p:not(.bt):not(.st):not(.cd):not(.ad):not(.src),.item-view .post-body .bul .t{word-break:keep-all !important}
 .post-body .promo a.pb{margin:0 8px 8px 0}
 .post-body .promo .pl{display:block;margin:0}
 .post-body .promo .pbnote{margin:14px 0 0;font-size:13px;line-height:1.7;color:#a1a1aa}
