@@ -8,6 +8,6 @@
 ⠀
 💡 현장에서 옮길 지점은 세 가지입니다. 첫째, 기록 시간보다 EMR 연동과 수정 비율을 먼저 봅니다. 기록 84%는 1/4 미만만 고쳐도 됐습니다. 둘째, 저장 전에 의료인이 확인하고 진단 책임은 의료인에게 남깁니다. 셋째, 환자 동의와 한국어·영어 혼용 표현의 정확도를 계약 조건에 넣습니다. 국내에는 아직 별도 급여 보상이 없습니다.
 ⠀
-🔗 원문: Menlo Ventures, 《2026: The State of AI in Healthcare》(2026.11.16) · Harvey CJ et al. 《Ambient AI Scribe Implementation in an Ambulatory Setting in a Single Medical Group》 JMIR Med Inform 2026;14(1):e84104 · 이데일리(2026.12.27) https://osh-digitalhealth.blogspot.com/2026/12/68-emr.html
+🔗 원문: Menlo Ventures, 《2026: The State of AI in Healthcare》(2026.11.16) · Harvey CJ et al. 《Ambient AI Scribe Implementation in an Ambulatory Setting in a Single Medical Group》 JMIR Med Inform 2026;14(1):e84104 · 이데일리(2026.12.27) https://osh-digitalhealth.blogspot.com/2026/12/ai-68-emr.html
 ⠀
 #AI진료기록 #앰비언트AI #EMR #의료AI #디지털헬스케어 #에픽 #퍼즐에이아이 #의사랑AI
