@@ -1,0 +1,83 @@
+<style>
+.post-body table{width:100%;border-collapse:collapse;font-size:15px;margin:22px 0;display:table}
+.post-body th,.post-body td{border:1px solid #b9c0ce;padding:10px 10px;text-align:left;vertical-align:middle}
+.post-body th{background:#e7ecf4;font-weight:800;color:#111a33}
+.post-body figcaption{text-align:left}
+.post-body .notice{margin:20px 0;padding:16px 18px;border:1px solid #d9c9a8;border-left:5px solid #ac8954;background:#fbf7ee;border-radius:8px}
+.post-body .notice p{margin:0;font-size:15px;color:#4a3a1c}
+.post-body .video{text-align:center;margin:22px 0}
+.post-body .video iframe{width:315px;max-width:100%;height:560px;border:0;border-radius:12px}
+.post-body .tnote{font-size:14px;color:#555b6a}
+</style>
+<p>2026년 12월 30일 저녁 7시 기준으로 쿠팡 '판매량 베스트 100'을 7일 판매량 기준으로 훑어, 겨울에 바로 쓸 만한 3종을 골랐다. 전체와 가전디지털, 홈인테리어, 계절가전, 손난로·발난로, 키보드·마우스 목록을 함께 보고 고른 결과다. 기준은 세 가지다. 판매량 베스트 순위, 리뷰 수, 그리고 지금도 로켓배송으로 바로 받을 수 있는지다.</p>
+<p>아래 표의 가격과 평점, 리뷰 수는 같은 시각 쿠팡 판매량 베스트 목록에 표시된 값이다. 쿠팡 가격은 수시로 변동하므로 결제 직전에 한 번 더 확인하는 편이 좋다. 글 위쪽에는 18초 쇼츠 영상을, 아래쪽에는 세 상품의 쿠팡 링크와 나머지 베스트 7종을 모아 둔 링크를 함께 두었다.</p>
+
+<div class="notice"><p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+
+<h2>영상으로 먼저 보기: 18초 쇼츠</h2>
+<div class="video"><iframe src="https://www.youtube.com/embed/_Kn8profsAQ" title="10만 명이 숨겨 둔 호텔 로비 냄새? 겨울 쿠팡 베스트 3종" width="315" height="560" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<p class="tnote">영상은 유튜브 쇼츠 <a href="https://youtube.com/shorts/_Kn8profsAQ">10만 명이 숨겨 둔 호텔 로비 냄새? 겨울 쿠팡 베스트 3종</a>에서도 볼 수 있다. 18초 분량이다.</p>
+
+<h2>겨울 쿠팡 실시간 베스트 3종 한눈 비교</h2>
+<p>세 상품 모두 로켓배송 상품이고 평점은 4.5로 같다. 표의 순서는 리뷰 수가 많은 순서대로 붙였다.</p>
+<table>
+<thead><tr><th>순서</th><th>상품</th><th>현재가</th><th>평점</th><th>리뷰 수</th><th>판매량 베스트 근거</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>헤트라스 대용량 디퓨저, 호텔우드, 2개</td><td>15,980원</td><td>4.5</td><td>105,570</td><td>홈인테리어 8위</td></tr>
+<tr><td>2</td><td>HanilMedical 탄소열선 고급 전기요, 북극곰, 100×180cm</td><td>27,900원</td><td>4.5</td><td>82,826</td><td>가전디지털 14위 · 계절가전 3위</td></tr>
+<tr><td>3</td><td>누아트 듀얼 마그네틱 양손 손난로 6000mAh, 블랙</td><td>9,800원</td><td>4.5</td><td>728</td><td>손난로·발난로 1~3위</td></tr>
+</tbody>
+</table>
+<p class="tnote">2026-12-30 19:00~19:15(KST) 쿠팡 판매량 베스트 목록 표시값. 쿠팡 가격은 수시로 변동한다.</p>
+
+<h2>쿠팡 판매량 베스트 읽는 법</h2>
+<p>쿠팡의 판매량 베스트 목록은 최근 7일 동안의 판매량을 기준으로 하루에도 여러 번 순위가 바뀐다. 오후에는 상위였던 상품이 저녁에는 몇 계단 내려가기도 하므로, 목록에 보이는 순위는 그 시각의 순위로 읽어야 한다. 이 글의 수치는 2026년 12월 30일 19:00~19:15 사이에 확인한 값이다.</p>
+<p>평점과 리뷰 수는 누적값이라 단기 판매 흐름과 다르게 움직인다. 리뷰가 10만 개를 넘는 상품은 오래 팔려 온 스테디셀러이고, 리뷰가 적어도 판매량 베스트 상위에 새로 올라온 상품은 최근에 많이 팔린 상품이다. 그래서 표에 리뷰 수와 판매량 베스트 근거를 나란히 두었다. 리뷰가 728개인 누아트 손난로가 손난로·발난로 판매량 베스트 1~3위에 올라 있는 식이다.</p>
+<p>또 하나, 쿠팡 파트너스 링크가 만들어지지 않는 상품이 있다. 판매자 요청이나 법적 사유로 링크 생성이 막힌 상품은 판매량이 아무리 높아도 제휴 링크로 안내할 수 없다. 이 경우에는 링크를 만들 수 있는 상품으로 대신하고, 대신한 이유를 글에 적어 두는 편이 정직하다.</p>
+
+<h2>헤트라스 호텔우드 디퓨저: 리뷰 10.5만의 우디 향</h2>
+<figure><img src="https://jenifersu00-maker.github.io/mm-note/20261230-coupang/diffuser.jpg" alt="헤트라스 대용량 디퓨저 호텔우드 2개 세트" width="360" height="360" /><figcaption>헤트라스 대용량 디퓨저 호텔우드 2개 세트. 홈인테리어 판매량 베스트 8위.</figcaption></figure>
+<p>첫 번째는 헤트라스 대용량 디퓨저 호텔우드 2개 세트다. 15,980원, 평점 4.5, 리뷰 105,570개로 세 상품 가운데 리뷰가 가장 많다. 홈인테리어 판매량 베스트 8위에 올랐다. 5성급 호텔 로비 같은 우디 향이고, 두 개가 한 세트라 현관과 거실처럼 두 곳에 나눠 둘 수 있다.</p>
+<p>리뷰가 10만 개를 넘었다는 것은 향이 많은 사람에게 먹혔다는 뜻이다. 다만 향은 취향의 영역이므로, 처음 사는 사람은 두 개 가운데 한 개를 먼저 열어 향을 확인하는 편이 안전하다. 방 크기와 환기 상태에 따라 향이 퍼지는 정도가 달라진다는 점도 함께 기억해 둔다.</p>
+<p class="tnote">쿠팡에서 보기: <a href="https://link.coupang.com/a/jTYslg0uGq">헤트라스 대용량 디퓨저 호텔우드 2개</a></p>
+
+<h2>한일 탄소열선 전기요: 가전디지털 14위·계절가전 3위</h2>
+<figure><img src="https://jenifersu00-maker.github.io/mm-note/20261230-coupang/electric-blanket.jpg" alt="HanilMedical 탄소열선 고급 전기요 북극곰 100×180cm" width="360" height="360" /><figcaption>HanilMedical 탄소열선 고급 전기요(HL-D205). 북극곰 패턴, 100×180cm. 계절가전 판매량 베스트 3위.</figcaption></figure>
+<p>두 번째는 HanilMedical 탄소열선 고급 전기요(HL-D205, 북극곰, 100×180cm)다. 27,900원, 평점 4.5, 리뷰 82,826개다. 가전디지털 14위와 계절가전 3위에 동시에 올라 있다. 탄소열선 방식에 100×180cm 크기라 침대는 물론 소파나 바닥에도 펴서 쓰기 좋다. 북극곰 패턴은 겨울 침구와 어울리는 무늬다.</p>
+<p>전기요는 보일러를 켜는 시간을 줄이려는 사람에게 맞는다. 소비전력과 온도 조절 단계, 세탁 가능 여부는 상품 상세에서 한 번 더 확인하길 권한다. 리뷰 8만 개가 넘는 상품이지만, 온열 방식에 대한 평가는 사람마다 다르므로 최근 리뷰의 별점 분포를 함께 보는 편이 좋다.</p>
+<p class="tnote">쿠팡에서 보기: <a href="https://link.coupang.com/a/jTYkwry8ei">한일 탄소열선 고급 전기요 북극곰 100×180cm</a></p>
+
+<h2>누아트 듀얼 마그네틱 손난로: 손난로 판매량 1~3위</h2>
+<figure><img src="https://jenifersu00-maker.github.io/mm-note/20261230-coupang/handwarmer.jpg" alt="누아트 충전식 양면발열 듀얼 마그네틱 양손 손난로 6000mAh" width="360" height="360" /><figcaption>누아트 충전식 양면발열 듀얼 마그네틱 C타입 양손 손난로 6000mAh. 손난로·발난로 판매량 베스트 1~3위.</figcaption></figure>
+<p>세 번째는 누아트 충전식 양면발열 듀얼 마그네틱 C타입 양손 손난로 6000mAh(블랙)다. 9,800원, 평점 4.5, 리뷰 728개다. 손난로·발난로 판매량 베스트 1~3위를 화이트·아이보리·블랙 모델이 나란히 차지했다. 가운데가 자석으로 붙어 있어 둘로 나뉘고, 한 손에 하나씩 쥐거나 하나는 주머니에, 하나는 가방에 넣을 수 있다. 6000mAh 배터리를 내장해 C타입 케이블로 충전한다.</p>
+<p>리뷰 수는 728개로 앞의 두 상품보다 적지만, 판매량 베스트 상위를 최근에 차지했다는 점이 지금의 판매 흐름을 보여 준다. 충전 시간과 발열 지속 시간, 실제 무게는 상품 상세에 적힌 값을 확인한다.</p>
+<p class="tnote">쿠팡에서 보기: <a href="https://link.coupang.com/a/jTYosinBIa">누아트 듀얼 마그네틱 양손 손난로 6000mAh</a></p>
+
+<h2>상황별 선택 기준: 디퓨저·전기요·손난로</h2>
+<table>
+<thead><tr><th>상황</th><th>먼저 볼 상품</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>집 냄새 관리, 손님 맞을 때</td><td>헤트라스 호텔우드 디퓨저</td><td>리뷰 10.5만, 2개 세트, 우디 향</td></tr>
+<tr><td>침실·거실 난방비 절약</td><td>한일 탄소열선 전기요</td><td>계절가전 3위, 100×180cm, 27,900원</td></tr>
+<tr><td>출퇴근·야외 활동</td><td>누아트 듀얼 마그네틱 손난로</td><td>손난로 1~3위, 6000mAh, 둘로 분리</td></tr>
+</tbody>
+</table>
+
+<h2>제외한 상품과 나머지 7종 링크</h2>
+<p>리뷰 수만 보면 더 앞서는 상품도 있었다. 탐사 포켓용 핫팩 90g 30개(9,190원, 리뷰 121,230개, 홈인테리어 2위), 파테크 헤어드라이어(23,900원, 리뷰 72,780개), 필립스 코털 제거기(15,920원, 리뷰 42,996개)다. 그러나 이 세 상품은 쿠팡 파트너스 링크 생성이 제한되어 있어 소개에서 뺐다. 링크 없이 이름만 올리는 대신, 링크를 만들 수 있는 상품만 골라 실었다.</p>
+<p>베스트 10종 가운데 나머지 7종은 홈플래닛 초음파 가습기 4L, 필립스 보풀제거기, 코멧 홈 차렵이불 세트, 닌자 핸드블렌더, 앱코 저소음 키보드, 로지텍 리프트 버티컬 마우스, 홈플래닛 PTC 타워 온풍기다. 열 개 상품의 링크는 인포크링크(<a href="https://link.inpock.co.kr/mmstudiolab">link.inpock.co.kr/mmstudiolab</a>)에 순위대로 모아 두었다.</p>
+
+<h2>구매 전 확인 사항 다섯 가지</h2>
+<ul>
+<li><strong>가격·평점·리뷰 수는 2026년 12월 30일 저녁 기준</strong>: 쿠팡 판매량 베스트 목록에 표시된 값이다. 가격은 수시로 변동하므로 결제 직전에 다시 확인한다.</li>
+<li><strong>로켓배송 여부</strong>: 세 상품 모두 로켓배송으로 표시돼 있었다. 배송 문구는 날짜와 지역에 따라 달라질 수 있다.</li>
+<li><strong>리뷰 수의 의미</strong>: 리뷰가 많다는 것은 많이 팔렸다는 뜻이지, 모든 사람에게 맞는다는 뜻은 아니다. 향과 난방 방식처럼 호불호가 나뉘는 항목은 상세 페이지와 최근 리뷰를 함께 본다.</li>
+<li><strong>파트너스 링크 확인</strong>: 아래 링크는 쿠팡 파트너스 추적 링크다. 상품 상세에서 가격과 옵션을 확인한 뒤 결제한다.</li>
+<li><strong>세 상품 쿠팡 링크</strong>: <a href="https://link.coupang.com/a/jTYslg0uGq">헤트라스 호텔우드 디퓨저</a> · <a href="https://link.coupang.com/a/jTYkwry8ei">한일 탄소열선 전기요</a> · <a href="https://link.coupang.com/a/jTYosinBIa">누아트 듀얼 마그네틱 손난로</a> · <a href="https://link.inpock.co.kr/mmstudiolab">베스트 10종 모음</a></li>
+</ul>
+
+<h2>정리</h2>
+<p>겨울 쿠팡 실시간 베스트에서 고른 세 상품은 리뷰 10.5만의 헤트라스 호텔우드 디퓨저, 계절가전 3위 한일 탄소열선 전기요, 손난로 판매량 1~3위 누아트 듀얼 마그네틱 손난로다. 셋 다 로켓배송에 평점 4.5로, 가격은 9,800원부터 27,900원 사이에 모여 있다. 집 안 냄새부터 침실 난방, 출퇴근길까지 겨울에 자주 손이 가는 자리부터 하나씩 바꿔 보기에 좋은 조합이다.</p>
+<p>가격과 리뷰 수는 2026년 12월 30일 저녁 기준 목록 표시값이며, 쿠팡 가격은 수시로 변동한다.</p>
+
+<div class="notice"><p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
