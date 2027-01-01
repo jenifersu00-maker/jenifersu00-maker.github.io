@@ -11,9 +11,9 @@ window.__RES=(async () => {
   const toks = cur.match(/\[##_Image\|[^\]]*?_##\]/g) || [];
   const want = {};
   for (const t of toks) {
-    if (/fig1_variance_v2/.test(t) || /originHeight[^0-9]{0,3}1120/.test(t)) want.fig1 = t;
-    else if (/fig2_flowchart/.test(t) || /originHeight[^0-9]{0,3}1622/.test(t)) want.fig2 = t;
-    else if (/cover_v2\.(jpg|jpeg|png)/i.test(t) || /originHeight[^0-9]{0,3}1302/.test(t)) want.cover = t;
+    if (/originHeight[^0-9]{0,3}1302/.test(t)) want.cover = t;
+    else if (/originHeight[^0-9]{0,3}1120/.test(t)) want.fig1 = t;
+    else if (/originHeight[^0-9]{0,3}1622/.test(t)) want.fig2 = t;
   }
   const keys = ['cover', 'fig1', 'fig2'];
   const found = keys.filter(k => want[k]);
