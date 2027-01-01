@@ -3,403 +3,560 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>입주청소·이사청소 실수 막는 7가지 체크리스트 | 견적 비교 가이드</title>
-<meta name="description" content="입주청소·이사청소 견적 전에 확인할 7가지 체크리스트, 평수별 참고 견적표, 추가요금 방지 팁, 상담 전 실제 확인 사항을 정리했습니다.">
-<meta name="theme-color" content="#0E2A47">
+<title>입주청소 추가요금, 계약 전 30초만 확인하세요 | 평수별 참고 금액</title>
+<meta name="description" content="현장에서 15만 원 더 내라는 말 듣기 전에 확인할 것. 추가요금 터지는 TOP 3 함정, 평수별 참고 금액, 계약 전 꼭 물을 7가지 체크리스트를 30초에 정리했습니다.">
+<meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://jenifersu00-maker.github.io/moduclean-guide/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="입주청소·이사청소 실수 막는 7가지 체크리스트">
-<meta property="og:description" content="견적 전에 확인할 7가지, 평수별 참고 견적표, 추가요금 방지 팁을 한 장에 정리했습니다.">
+<meta property="og:title" content="현장에서 15만 원 더 내셔야 해요 | 입주·이사 전 필독">
+<meta property="og:description" content="입주날 이 말 듣기 전, 30초만 확인하세요. 추가요금 TOP 3 함정, 평수별 참고 금액, 계약 전 체크리스트 7가지.">
 <meta property="og:url" content="https://jenifersu00-maker.github.io/moduclean-guide/">
 <meta property="og:locale" content="ko_KR">
 <style>
   :root{
-    --ink:#0E2A47;
-    --ink2:#14223A;
-    --gold:#B08A3E;
-    --gold-soft:#E9D089;
-    --paper:#F3EEE3;
-    --paper2:#FBF8F1;
-    --line:#E3D8BF;
-    --line2:#E6DCC6;
-    --text:#2B3646;
-    --muted:#5B6574;
+    --navy:#0B1220;
+    --navy2:#111C30;
+    --navy3:#18253D;
+    --line:#263651;
+    --yellow:#FFD400;
+    --yellow2:#FFBE00;
+    --red:#E11D48;
+    --white:#FFFFFF;
+    --body:#C9D3E4;
+    --muted:#93A2BC;
   }
   *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
   body{
     margin:0;
-    background:var(--paper);
-    color:var(--ink2);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Nanum Gothic",sans-serif;
-    font-size:16px;
-    line-height:1.65;
+    background:#05080F;
+    color:var(--white);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    font-size:17px;
+    line-height:1.55;
     word-break:keep-all;
     overflow-wrap:anywhere;
     -webkit-font-smoothing:antialiased;
+    padding-bottom:104px;
   }
   a{color:inherit;}
   .page{
     max-width:430px;
     margin:0 auto;
-    background:var(--paper2);
+    background:var(--navy);
     min-height:100vh;
-    box-shadow:0 0 0 1px rgba(14,42,71,.05);
-    padding-bottom:8px;
+    position:relative;
+    overflow:hidden;
   }
+  /* top disclosure */
   .disclosure-top{
-    background:#EDE6D6;
-    color:#665E4F;
-    font-size:11.5px;
-    line-height:1.5;
+    background:#04070D;
+    color:#AEBBD1;
+    font-size:10.5px;
+    line-height:1.4;
     text-align:center;
-    padding:9px 14px;
+    padding:7px 10px 6px;
     letter-spacing:-.01em;
+    border-bottom:1px solid #1A2539;
   }
   .topbar{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:13px 20px 0;
+    padding:9px 16px 0;
   }
   .brand{
-    font-weight:800;
-    font-size:12.5px;
-    letter-spacing:.09em;
-    color:var(--ink);
+    font-weight:900;
+    font-size:12px;
+    letter-spacing:.12em;
+    color:#E8EDF6;
   }
   .topbar .tag{
-    font-size:11.5px;
-    color:#8A7B5C;
-    border:1px solid #D8C9A6;
+    font-size:10.5px;
+    font-weight:800;
+    color:var(--yellow);
+    border:1px solid #4A4525;
     border-radius:99px;
-    padding:3px 9px;
-    line-height:1.4;
+    padding:2px 8px;
+    line-height:1.5;
     white-space:nowrap;
   }
+  /* HERO */
   .hero{
-    margin:14px 16px 0;
-    padding:26px 20px 20px;
-    border-radius:22px;
-    background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF5 100%);
-    border:1px solid var(--line);
-    box-shadow:0 10px 24px rgba(14,42,71,.06);
+    padding:12px 16px 0;
   }
-  .eyebrow{
-    display:inline-block;
-    font-size:12px;
-    font-weight:700;
-    color:#7E5F1C;
-    background:#FBF1D4;
-    border:1px solid #EBD58F;
-    border-radius:99px;
-    padding:4px 11px;
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--red);
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
     letter-spacing:.01em;
+    padding:5px 12px 5px 10px;
+    border-radius:99px;
+    line-height:1.35;
+    box-shadow:0 4px 14px rgba(225,29,72,.35);
+  }
+  .badge .dot{
+    display:inline-block;
+    width:7px;height:7px;border-radius:50%;
+    background:var(--yellow);
+    box-shadow:0 0 0 3px rgba(255,212,0,.28);
   }
   h1{
-    margin:14px 0 10px;
-    font-size:30px;
-    line-height:1.28;
-    letter-spacing:-.035em;
-    color:var(--ink);
+    margin:11px 0 6px;
+    font-size:35px;
+    line-height:1.17;
+    letter-spacing:-.045em;
+    color:#fff;
     font-weight:900;
   }
-  h1 .accent{
-    background:linear-gradient(transparent 64%, #FFE07A 64%);
-    padding:0 2px;
+  h1 .hl{
+    color:var(--yellow);
+    font-size:39px;
+    letter-spacing:-.04em;
   }
-  .lead{
-    font-size:15.5px;
-    color:#3E4858;
-    margin:0 0 18px;
+  .hook-sub{
+    margin:0 0 13px;
+    font-size:16px;
+    line-height:1.4;
+    color:#DDE5F1;
+    font-weight:700;
+    letter-spacing:-.02em;
   }
+  .hook-sub .y{
+    color:var(--yellow);
+    font-weight:900;
+    border-bottom:3px solid var(--yellow);
+    padding-bottom:1px;
+  }
+  /* contrast box */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:0 0 13px;
+  }
+  .split .cell{
+    border-radius:14px;
+    padding:10px 10px 11px;
+    min-height:86px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .split .bad{
+    background:#2A0D16;
+    border:1.5px solid var(--red);
+  }
+  .split .good{
+    background:#262100;
+    border:1.5px solid var(--yellow);
+  }
+  .split .k{
+    font-size:12px;
+    font-weight:800;
+    line-height:1.3;
+    margin-bottom:3px;
+    letter-spacing:-.01em;
+  }
+  .split .bad .k{color:#FF8DA1;}
+  .split .good .k{color:var(--yellow);}
+  .split .v{
+    font-size:17px;
+    font-weight:900;
+    line-height:1.25;
+    color:#fff;
+    letter-spacing:-.03em;
+  }
+  .split .bad .v span{color:#FF5D7C;}
+  .split .good .v span{color:var(--yellow);}
+  .split .arrow{
+    font-size:20px;
+    vertical-align:-1px;
+    margin-left:1px;
+  }
+  /* CTA */
   .cta{
     display:block;
     width:100%;
     text-align:center;
     text-decoration:none;
-    padding:17px 12px;
+    padding:16px 10px;
     border-radius:14px;
-    font-size:18px;
-    font-weight:800;
-    letter-spacing:-.02em;
-    line-height:1.3;
-    color:#1B1608;
-    background:linear-gradient(180deg,#FFDD55 0%,#F2BE24 100%);
-    border:1px solid #D5A015;
-    box-shadow:0 8px 18px rgba(210,155,25,.26);
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:-.03em;
+    line-height:1.25;
+    color:#0B1220;
+    background:linear-gradient(180deg,#FFDE33 0%,#FFC800 100%);
+    border:2px solid #FFE566;
+    box-shadow:0 10px 22px rgba(255,200,0,.28);
   }
   .cta:active{transform:translateY(1px);}
-  .cta .arrow{display:inline-block;margin-left:4px;font-weight:800;}
+  .cta .arrow{display:inline-block;margin-left:3px;font-weight:900;}
   .cta-note{
+    font-size:10.5px;
+    color:#8B99B2;
+    margin:7px 2px 0;
+    line-height:1.5;
+    letter-spacing:-.01em;
+  }
+  .cta-note b{color:#B9C5D9;font-weight:700;}
+  /* sections */
+  .sec{margin:34px 16px 0;}
+  .kicker{
+    display:flex;
+    align-items:center;
+    gap:7px;
     font-size:11.5px;
-    color:#79715F;
-    margin:9px 2px 0;
-    line-height:1.55;
-  }
-  .quick{
-    margin:16px 0 0;
-    padding:13px 14px;
-    background:#F5F0E2;
-    border:1px solid #E7DCC1;
-    border-radius:14px;
-  }
-  .quick-t{
-    font-size:12px;
-    font-weight:800;
-    color:var(--gold);
-    letter-spacing:.06em;
-    margin:0 0 6px;
-  }
-  .quick ul{margin:0;padding:0;list-style:none;}
-  .quick li{
-    position:relative;
-    padding:3px 0 3px 18px;
-    font-size:13.5px;
-    color:#33404F;
-    line-height:1.55;
-  }
-  .quick li:before{
-    content:"";
-    position:absolute;
-    left:2px; top:11px;
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--gold);
-  }
-  section{margin:34px 16px 0;}
-  .sec-no{
-    font-size:11.5px;
-    font-weight:800;
-    color:var(--gold);
-    letter-spacing:.16em;
+    font-weight:900;
+    letter-spacing:.13em;
+    color:var(--yellow);
     margin:0;
   }
-  h2{
-    font-size:22px;
+  .kicker .no{
+    background:var(--yellow);
+    color:var(--navy);
+    border-radius:5px;
+    padding:2px 6px;
+    letter-spacing:.03em;
+    font-size:11.5px;
     line-height:1.35;
-    letter-spacing:-.03em;
-    color:var(--ink);
-    margin:3px 0 7px;
+  }
+  h2{
+    font-size:27px;
+    line-height:1.22;
+    letter-spacing:-.04em;
+    color:#fff;
+    margin:9px 0 6px;
     font-weight:900;
   }
-  .sec-lead{
-    font-size:14.5px;
-    color:var(--muted);
+  h2 .r{color:#FF4D72;}
+  h2 .y{color:var(--yellow);}
+  .lead{
+    font-size:15px;
+    color:var(--body);
     margin:0 0 14px;
+    line-height:1.55;
+    letter-spacing:-.01em;
   }
-  .check-item{
+  /* trap cards */
+  .trap{
+    display:flex;
+    gap:13px;
+    background:var(--navy2);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:15px 14px;
+    margin-bottom:10px;
+    position:relative;
+  }
+  .trap .tno{
+    flex:0 0 auto;
+    font-size:42px;
+    line-height:.95;
+    font-weight:900;
+    color:var(--yellow);
+    letter-spacing:-.05em;
+    font-variant-numeric:tabular-nums;
+    min-width:54px;
+  }
+  .trap.alert{border-color:#7A1830;background:linear-gradient(135deg,#22101A 0%,#111C30 70%);}
+  .trap.alert .tno{color:#FF5D7C;}
+  .trap h3{
+    margin:0 0 4px;
+    font-size:18px;
+    line-height:1.3;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:-.03em;
+  }
+  .trap p{
+    margin:0;
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--body);
+    letter-spacing:-.01em;
+  }
+  .trap p b{color:#fff;font-weight:800;}
+  .trap .warn{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:900;
+    color:#fff;
+    background:var(--red);
+    border-radius:4px;
+    padding:1px 5px;
+    margin-left:5px;
+    vertical-align:2px;
+    letter-spacing:0;
+  }
+  .alert-band{
+    margin-top:12px;
+    background:#2A0D16;
+    border:1.5px solid var(--red);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:14.5px;
+    line-height:1.5;
+    color:#FFE3E9;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .alert-band b{color:var(--yellow);font-weight:900;}
+  /* mid CTA */
+  .mid-cta{
+    margin:16px 0 0;
+    background:linear-gradient(180deg,#FFD400 0%,#FFBE00 100%);
+    border-radius:18px;
+    padding:16px 14px 12px;
+    text-align:center;
+  }
+  .mid-cta .mt{
+    margin:0 0 11px;
+    font-size:17px;
+    line-height:1.35;
+    font-weight:900;
+    color:var(--navy);
+    letter-spacing:-.03em;
+  }
+  .mid-cta .mt b{background:var(--navy);color:var(--yellow);padding:1px 6px;border-radius:5px;}
+  .cta.dark{
+    background:var(--navy);
+    border:2px solid #000;
+    color:var(--yellow);
+    box-shadow:0 8px 16px rgba(0,0,0,.25);
+  }
+  .mid-cta .cta-note{color:#443700;}
+  .mid-cta .cta-note b{color:#2A2200;}
+  /* price cards */
+  .price-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .price-card{
+    background:var(--navy2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:13px 12px 11px;
+  }
+  .price-card.hot{
+    border:1.5px solid var(--yellow);
+    background:linear-gradient(180deg,#242000 0%,#111C30 100%);
+  }
+  .pc-px{
+    font-size:14px;
+    font-weight:800;
+    color:var(--yellow);
+    letter-spacing:-.01em;
+    line-height:1.3;
+  }
+  .pc-num{
+    font-size:33px;
+    font-weight:900;
+    color:#fff;
+    line-height:1.05;
+    margin:3px 0 3px;
+    letter-spacing:-.05em;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .pc-num small{font-size:17px;font-weight:900;margin-left:1px;letter-spacing:-.02em;}
+  .pc-range{font-size:12.5px;color:#A9B7CE;line-height:1.4;letter-spacing:-.01em;}
+  .price-card.wide{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .price-card.wide .pc-num{font-size:30px;margin:0;}
+  .price-card.wide .right{text-align:right;}
+  .tbl-note{
+    font-size:12px;
+    color:#8B99B2;
+    margin:10px 2px 0;
+    line-height:1.55;
+  }
+  .rate-band{
+    margin-top:11px;
+    background:var(--navy2);
+    border:1px solid var(--line);
+    border-left:5px solid var(--yellow);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--body);
+    letter-spacing:-.01em;
+  }
+  .rate-band b{display:block;color:var(--yellow);font-size:13px;font-weight:900;margin-bottom:2px;letter-spacing:.02em;}
+  .rate-band em{font-style:normal;color:#fff;font-weight:800;}
+  /* checklist */
+  .check{
     display:flex;
     gap:12px;
     background:#fff;
-    border:1px solid var(--line2);
-    border-radius:16px;
-    padding:14px;
-    margin-bottom:10px;
+    color:var(--navy);
+    border-radius:14px;
+    padding:12px 13px;
+    margin-bottom:9px;
   }
-  .num{
-    flex:0 0 30px;
-    height:30px;
-    width:30px;
-    border-radius:50%;
-    background:var(--ink);
-    color:#F3D48A;
-    font-weight:800;
-    font-size:14px;
+  .check .box{
+    flex:0 0 32px;
+    height:32px;
+    width:32px;
+    border-radius:8px;
+    background:var(--yellow);
+    color:var(--navy);
+    font-weight:900;
+    font-size:20px;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-variant-numeric:tabular-nums;
+    line-height:1;
+    margin-top:1px;
   }
-  .ci-t{
-    font-weight:800;
-    font-size:16px;
-    letter-spacing:-.02em;
-    margin:1px 0 3px;
-    color:var(--ink2);
-    line-height:1.4;
+  .check h3{
+    margin:0 0 2px;
+    font-size:16.5px;
+    line-height:1.32;
+    font-weight:900;
+    letter-spacing:-.03em;
+    color:var(--navy);
   }
-  .ci-d{
-    font-size:14px;
-    color:#4A5464;
-    margin:0;
-    line-height:1.62;
-  }
-  .mid-cta{
-    margin:16px 0 0;
-    padding:16px 14px 14px;
-    background:#FFF9E8;
-    border:1px solid #E8D28B;
-    border-radius:18px;
-  }
-  .mid-cta p{
-    margin:0 0 10px;
-    font-size:13.5px;
-    color:#4A3F21;
-    text-align:center;
-  }
-  .tbl-wrap{
-    border:1px solid #D9CFB9;
-    border-radius:14px;
-    overflow:hidden;
-    background:#fff;
-  }
-  table{
-    width:100%;
-    border-collapse:collapse;
-    font-size:12.5px;
-    line-height:1.45;
-  }
-  th{
-    background:var(--ink);
-    color:#fff;
-    font-weight:700;
-    padding:10px 5px;
-    border:1px solid #1F3B5C;
-    font-size:12px;
-    letter-spacing:-.02em;
-  }
-  td{
-    border:1px solid #DDD3BE;
-    padding:10px 5px;
-    text-align:center;
-    color:#28323F;
-    vertical-align:middle;
-    letter-spacing:-.02em;
-  }
-  td.px{
-    font-weight:800;
-    color:var(--ink);
-    background:#FAF5E8;
-    white-space:nowrap;
-  }
-  td.range{font-variant-numeric:tabular-nums;}
-  td.deal{font-variant-numeric:tabular-nums;}
-  td.deal b{color:#8A5A0B;}
-  .tbl-note{
-    font-size:12px;
-    color:#7B7466;
-    margin:9px 2px 0;
-    line-height:1.6;
-  }
-  .band{
-    margin-top:12px;
-    padding:12px 14px;
-    background:#F5F0E2;
-    border:1px solid #E7DCC1;
-    border-radius:12px;
-    font-size:12.5px;
-    color:#4E4636;
-    line-height:1.6;
-  }
-  .band b{color:var(--ink);}
-  .tip{
-    background:#fff;
-    border:1px solid var(--line2);
-    border-left:4px solid #C89B3C;
-    border-radius:12px;
-    padding:12px 14px;
-    margin-bottom:9px;
-  }
-  .tip b{
-    display:block;
-    font-size:15px;
-    letter-spacing:-.02em;
-    color:var(--ink2);
-    margin-bottom:2px;
-  }
-  .tip p{
+  .check h3 .q{color:var(--red);font-weight:900;}
+  .check p{
     margin:0;
     font-size:13.5px;
-    color:#4A5464;
-    line-height:1.6;
+    line-height:1.5;
+    color:#44526B;
+    font-weight:600;
+    letter-spacing:-.01em;
   }
-  .ask-list{
-    background:#fff;
-    border:1px solid var(--line2);
-    border-radius:16px;
-    margin:0;
-    padding:4px 14px;
-    list-style:none;
-  }
-  .ask-list li{
-    position:relative;
-    padding:11px 0 11px 30px;
-    border-bottom:1px dashed #E4DAC4;
-    font-size:13.5px;
-    color:#2E3948;
-    line-height:1.55;
-  }
-  .ask-list li:last-child{border-bottom:0;}
-  .ask-list li:before{
-    content:"✓";
-    position:absolute;
-    left:0; top:10px;
-    width:20px; height:20px;
-    border-radius:50%;
-    background:#E7F2E8;
-    color:#2D7A46;
-    font-size:12px;
-    font-weight:800;
-    line-height:20px;
-    text-align:center;
-  }
+  /* moduoclean */
   .modoo{
-    background:linear-gradient(180deg,#0E2A47 0%,#143A63 100%);
+    background:var(--navy2);
+    border:1.5px solid var(--yellow);
     border-radius:20px;
-    padding:22px 18px 18px;
-    color:#EAF0F8;
+    padding:20px 16px 16px;
   }
-  .modoo .sec-no{color:#E9C874;}
-  .modoo h2{color:#fff;margin-top:3px;}
-  .modoo p{font-size:14px;color:#C9D6E8;margin:0 0 10px;line-height:1.65;}
-  .modoo ul{margin:0 0 10px;padding:0;list-style:none;}
-  .modoo li{
-    position:relative;
-    padding:5px 0 5px 16px;
-    font-size:13.5px;
-    color:#E7EEF8;
-    line-height:1.55;
+  .modoo h2{margin-top:8px;}
+  .modoo .intro{font-size:15px;color:var(--body);margin:0 0 12px;line-height:1.55;}
+  .feat-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:0 0 12px;
   }
-  .modoo li:before{
-    content:"";
-    position:absolute;
-    left:1px; top:13px;
-    width:6px; height:6px;
-    border-radius:50%;
-    background:#E9C874;
+  .feat{
+    background:#0B1220;
+    border:1px solid #33455F;
+    border-radius:12px;
+    padding:11px 10px;
+    font-size:14px;
+    font-weight:800;
+    color:#fff;
+    line-height:1.35;
+    letter-spacing:-.02em;
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
   }
-  .modoo .modoo-note{
-    font-size:11.5px;
-    color:#9FB4CE;
-    margin:8px 0 0;
+  .feat .ck{color:var(--yellow);font-weight:900;font-size:15px;line-height:1.3;}
+  .modoo-note{
+    margin:0;
+    font-size:12px;
+    line-height:1.6;
+    color:#9AA9C1;
+    border-top:1px dashed #33455F;
+    padding-top:10px;
   }
+  .modoo-note b{color:#D7DFEC;font-weight:800;}
+  /* final CTA block */
   .final{
     margin:34px 16px 0;
-    padding:24px 18px 20px;
-    background:linear-gradient(180deg,#FFF9E8 0%,#FDF3D2 100%);
-    border:1px solid #E8D28B;
+    background:linear-gradient(180deg,#FFD400 0%,#FFBE00 100%);
     border-radius:22px;
+    padding:22px 16px 16px;
+    text-align:center;
   }
-  .final h2{margin-bottom:8px;}
-  .final p{font-size:14px;color:#4A3F21;margin:0 0 16px;}
-  .final .cta-note{color:#6E6250;}
+  .final .fin-k{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:900;
+    letter-spacing:.13em;
+    color:#fff;
+    background:var(--red);
+    border-radius:5px;
+    padding:3px 8px;
+  }
+  .final h2{
+    color:var(--navy);
+    margin:10px 0 6px;
+    font-size:28px;
+  }
+  .final p{
+    font-size:14.5px;
+    color:#3A2F00;
+    margin:0 0 14px;
+    line-height:1.5;
+    font-weight:700;
+  }
+  .final .cta-note{color:#443700;text-align:left;margin-top:9px;}
+  .final .cta-note b{color:#2A2200;}
+  /* footer */
   footer{
     margin:26px 16px 0;
     padding:18px 0 26px;
-    border-top:1px solid #DED4BC;
+    border-top:1px solid #22304A;
     font-size:11.5px;
-    color:#7B7466;
-    line-height:1.75;
+    color:#8593AC;
+    line-height:1.7;
   }
   footer .f-brand{
-    font-weight:800;
+    font-weight:900;
     font-size:12px;
-    color:var(--ink);
-    letter-spacing:.04em;
+    color:#E8EDF6;
+    letter-spacing:.1em;
     margin-bottom:4px;
   }
   footer p{margin:0 0 4px;}
+  /* sticky CTA */
+  .sticky{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:0;
+    width:100%;
+    max-width:430px;
+    z-index:50;
+    background:rgba(5,8,15,.96);
+    border-top:2px solid var(--yellow);
+    padding:8px 12px calc(7px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -10px 26px rgba(0,0,0,.55);
+  }
+  .sticky .cta{
+    padding:13px 10px;
+    font-size:18px;
+    border-radius:12px;
+  }
+  .sticky-note{
+    margin:5px 2px 0;
+    text-align:center;
+    font-size:9.5px;
+    line-height:1.35;
+    color:#8391AA;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .sticky-note b{color:#AEBBD1;font-weight:700;}
 </style>
 </head>
 <body>
@@ -409,206 +566,192 @@
 
   <div class="topbar">
     <div class="brand">MM 스튜디오 랩</div>
-    <div class="tag">생활 정보 가이드</div>
+    <div class="tag">입주청소 · 이사청소</div>
   </div>
 
   <header class="hero">
-    <div class="eyebrow">입주청소 · 이사청소 가이드</div>
-    <h1>입주청소 실수 막는<br><span class="accent">7가지 체크리스트</span></h1>
-    <p class="lead">견적서 한 장을 받기 전에 확인할 항목을 정리했습니다. 평수별 참고 금액과 추가요금을 줄이는 방법도 함께 담았습니다.</p>
+    <div class="badge"><span class="dot"></span>입주·이사 전 필독</div>
+    <h1>현장에서 <span class="hl">15만 원</span><br>더 내셔야 해요</h1>
+    <p class="hook-sub">입주날 이 말 듣기 전, <span class="y">30초</span>만 확인하세요</p>
 
-    <a class="cta" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">모두클린 무료 견적 비교하기<span class="arrow">→</span></a>
-    <p class="cta-note">제휴 마케팅 안내: 이 페이지를 거쳐 상담을 신청하시면 운영자가 수수료를 받을 수 있습니다.</p>
-
-    <div class="quick">
-      <p class="quick-t">먼저 볼 3가지</p>
-      <ul>
-        <li>견적은 ‘포함’과 ‘별도’ 항목을 글로 받기</li>
-        <li>평수보다 면적 기준과 작업 범위를 먼저 맞추기</li>
-        <li>추가요금 항목과 상한 금액을 계약 전에 정하기</li>
-      </ul>
+    <div class="split">
+      <div class="cell bad">
+        <div class="k">말로만 계약</div>
+        <div class="v">추가요금 폭탄<span class="arrow"> ↑</span></div>
+      </div>
+      <div class="cell good">
+        <div class="k">체크 후 계약</div>
+        <div class="v">예산 그대로<span class="arrow"> ↓</span></div>
+      </div>
     </div>
+
+    <a class="cta" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">내 평수 견적 지금 확인하기<span class="arrow">→</span></a>
+    <p class="cta-note"><b>제휴 마케팅 안내</b>: 이 페이지를 거쳐 상담을 신청하시면 운영자가 수수료를 받을 수 있습니다.</p>
   </header>
 
-  <section id="checklist">
-    <p class="sec-no">01 CHECKLIST</p>
-    <h2>입주청소·이사청소 실수 막는 7가지 체크리스트</h2>
-    <p class="sec-lead">계약 전에 아래 7가지만 확인해도 추가요금과 재작업을 크게 줄일 수 있습니다.</p>
+  <section class="sec" id="traps">
+    <p class="kicker"><span class="no">01</span>추가요금 함정</p>
+    <h2>추가요금 터지는<br><span class="y">TOP 3 함정</span></h2>
+    <p class="lead">현장에서 금액이 올라가는 이유는 딱 세 가지입니다. 계약 전에 이 셋만 막아도 예산이 그대로 유지됩니다.</p>
 
-    <div class="check-item">
-      <div class="num">1</div>
+    <div class="trap alert">
+      <div class="tno">01</div>
       <div>
-        <p class="ci-t">작업 범위를 글로 받기</p>
-        <p class="ci-d">창틀, 베란다, 수납장 내부, 욕실, 주방까지 어디가 포함인지 견적서에 적혀 있는지 확인합니다.</p>
+        <h3>“다 포함” 말만 믿었을 때<span class="warn">경고</span></h3>
+        <p>견적서에 <b>포함·별도</b> 구분이 없으면 창틀, 베란다, 수납장 내부, 냉장고·오븐·식기세척기 내부가 현장에서 별도로 붙습니다.</p>
       </div>
     </div>
-    <div class="check-item">
-      <div class="num">2</div>
+    <div class="trap">
+      <div class="tno">02</div>
       <div>
-        <p class="ci-t">면적 기준 맞추기</p>
-        <p class="ci-d">업체가 공급면적과 전용면적 중 어느 쪽으로 계산했는지 확인합니다. 같은 집도 기준에 따라 평수가 달라집니다.</p>
+        <h3>면적 기준을 안 맞췄을 때</h3>
+        <p>공급면적과 전용면적 중 어느 쪽으로 계산했는지 확인하지 않으면 같은 집도 <b>평수가 달라져</b> 금액이 바뀝니다.</p>
       </div>
     </div>
-    <div class="check-item">
-      <div class="num">3</div>
+    <div class="trap">
+      <div class="tno">03</div>
       <div>
-        <p class="ci-t">추가요금 항목 확인</p>
-        <p class="ci-d">냉장고·오븐·식기세척기 내부, 스티커 제거, 곰팡이, 분진, 외창 등 별도 요금이 붙는 항목과 금액을 미리 받습니다.</p>
+        <h3>현장 사진을 안 보냈을 때</h3>
+        <p>확장 여부, 베란다 상태, 오염 정도를 미리 안 보내면 현장에서 <b>분진·곰팡이·스티커 제거</b> 비용이 추가됩니다.</p>
       </div>
     </div>
-    <div class="check-item">
-      <div class="num">4</div>
-      <div>
-        <p class="ci-t">작업 인원과 시간 확인</p>
-        <p class="ci-d">투입 인원과 예상 소요 시간을 확인하면 같은 금액이라도 작업량을 비교할 수 있습니다.</p>
+
+    <div class="alert-band">계약 전에 <b>추가요금 항목과 상한 금액</b>을 꼭 정해 두세요. 말로 한 약속은 현장에서 바뀝니다.</div>
+
+    <div class="mid-cta">
+      <p class="mt">내 집 평수 금액, <b>30초</b>면 확인됩니다</p>
+      <a class="cta dark" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">내 평수 견적 지금 확인하기<span class="arrow">→</span></a>
+      <p class="cta-note"><b>제휴 마케팅 안내</b>: 이 페이지를 거쳐 상담을 신청하시면 운영자가 수수료를 받을 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="price">
+    <p class="kicker"><span class="no">02</span>평수별 참고 금액</p>
+    <h2>내 평수는 <span class="y">얼마</span>일까?</h2>
+    <p class="lead">2026년 공개 자료(공급면적 기준)를 정리한 참고 금액입니다. 숫자만 봐도 감이 오도록 한 장에 담았습니다.</p>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="pc-px">15·18평</div>
+        <div class="pc-num">21<small>만 원</small></div>
+        <div class="pc-range">참고 범위 18만~24만 원</div>
+      </div>
+      <div class="price-card hot">
+        <div class="pc-px">24평</div>
+        <div class="pc-num">26<small>만 원</small></div>
+        <div class="pc-range">참고 범위 23만~29만 원</div>
+      </div>
+      <div class="price-card hot">
+        <div class="pc-px">32평</div>
+        <div class="pc-num">32<small>만 원</small></div>
+        <div class="pc-range">참고 범위 30만~34만 원</div>
+      </div>
+      <div class="price-card hot">
+        <div class="pc-px">34평</div>
+        <div class="pc-num">35<small>만 원</small></div>
+        <div class="pc-range">참고 범위 32만~38만 원</div>
+      </div>
+      <div class="price-card wide">
+        <div>
+          <div class="pc-px">40평</div>
+          <div class="pc-range">공개 자료 평균</div>
+        </div>
+        <div class="right">
+          <div class="pc-num">50<small>만 원 안팎</small></div>
+        </div>
       </div>
     </div>
-    <div class="check-item">
-      <div class="num">5</div>
-      <div>
-        <p class="ci-t">장비·약품·서비스 범위 확인</p>
-        <p class="ci-d">친환경 세제, 구역별 걸레 분리, 스팀 소독, 피톤치드 같은 서비스가 기본 포함인지 확인합니다.</p>
-      </div>
-    </div>
-    <div class="check-item">
-      <div class="num">6</div>
-      <div>
-        <p class="ci-t">일정 변경·취소 규정 확인</p>
-        <p class="ci-d">계약금과 위약금, 일정 변경 가능 시점, 당일 취소 기준을 계약 전에 확인합니다.</p>
-      </div>
-    </div>
-    <div class="check-item">
-      <div class="num">7</div>
-      <div>
-        <p class="ci-t">사업자 정보와 실제 후기 확인</p>
-        <p class="ci-d">사업자등록 정보와 배상책임보험 가입 여부, 최근 실제 작업 사진과 후기를 확인합니다.</p>
-      </div>
+    <p class="tbl-note">실제 견적은 지역·현장 상태·작업 범위에 따라 달라집니다. 소형 주택은 최소요금이 따로 적용될 수 있습니다. 위 금액은 업체가 제시하는 확정가가 아닌 참고값입니다.</p>
+
+    <div class="rate-band">
+      <b>평당 단가 참고</b>
+      신축 공실 <em>1만~1만 5천 원</em> · 구축 <em>1만 4천~1만 8천 원</em> · 리모델링 후 <em>1만 5천~2만 원</em>까지 공개된 사례가 있습니다. 오염이 심하면 이보다 높아질 수 있습니다.
     </div>
 
     <div class="mid-cta">
-      <p>같은 평수라도 업체와 조건에 따라 금액이 달라집니다.</p>
-      <a class="cta" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">모두클린 무료 견적 비교하기<span class="arrow">→</span></a>
-      <p class="cta-note">제휴 마케팅 안내: 이 페이지를 거쳐 상담을 신청하시면 운영자가 수수료를 받을 수 있습니다.</p>
+      <p class="mt">같은 평수라도 <b>업체</b>마다 금액이 다릅니다</p>
+      <a class="cta dark" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">내 평수 견적 지금 확인하기<span class="arrow">→</span></a>
+      <p class="cta-note"><b>제휴 마케팅 안내</b>: 이 페이지를 거쳐 상담을 신청하시면 운영자가 수수료를 받을 수 있습니다.</p>
     </div>
   </section>
 
-  <section id="price">
-    <p class="sec-no">02 PRICE GUIDE</p>
-    <h2>평수별 평균 견적 기준표</h2>
-    <p class="sec-lead">2026년 공개된 시세 자료를 바탕으로 정리한 참고 표입니다. 실제 견적은 지역·현장 상태·작업 범위에 따라 달라집니다.</p>
+  <section class="sec" id="checklist">
+    <p class="kicker"><span class="no">03</span>계약 전 체크리스트</p>
+    <h2>계약 전 꼭 물을<br><span class="y">7가지</span></h2>
+    <p class="lead">상담 전화를 걸기 전에 아래 질문을 그대로 물어보세요. 같은 조건에서 비교할 수 있습니다.</p>
 
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>평수<br>(공급면적)</th>
-            <th>평당 단가<br>계산 범위</th>
-            <th>최근 거래<br>참고값</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="px">15·18평</td>
-            <td class="range">17만~27만 원</td>
-            <td class="deal"><b>21만 원</b><br>18만~24만 원</td>
-          </tr>
-          <tr>
-            <td class="px">24평</td>
-            <td class="range">26만~36만 원</td>
-            <td class="deal"><b>26만 원</b><br>23만~29만 원</td>
-          </tr>
-          <tr>
-            <td class="px">32평</td>
-            <td class="range">35만~48만 원</td>
-            <td class="deal"><b>32만 원</b><br>30만~34만 원</td>
-          </tr>
-          <tr>
-            <td class="px">34평</td>
-            <td class="range">37만~51만 원</td>
-            <td class="deal"><b>35만 원</b><br>32만~38만 원</td>
-          </tr>
-          <tr>
-            <td class="px">40평</td>
-            <td class="range">44만~60만 원</td>
-            <td class="deal"><b>50만 원 안팎</b><br>공개 자료 평균</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>견적서에 ‘포함·별도’가 다 적혀 있나요?</h3>
+        <p>창틀, 베란다, 수납장 내부, 욕실, 주방까지 어디가 포함인지 확인하세요.</p>
+      </div>
     </div>
-    <p class="tbl-note">평당 단가 계산 범위는 2026년 공개 자료의 평당 11,000~15,000원을 평수에 곱한 값입니다. 최근 거래 참고값은 2026년 공개된 거래 자료(공급면적 기준)를 정리한 것입니다. 소형 주택은 최소요금이 따로 적용될 수 있습니다.</p>
-
-    <div class="band">
-      <b>평당 단가 참고</b><br>
-      신축 공실 1만~1만5천 원 · 구축 1만4천~1만8천 원 · 리모델링 후 1만5천~2만 원까지 공개된 사례가 있습니다. 오염이 심하거나 분진 제거가 까다로우면 이보다 높아질 수 있습니다.
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>공급면적과 전용면적 중 어느 기준인가요?</h3>
+        <p>같은 집도 기준에 따라 평수가 달라져 금액이 달라집니다.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>냉장고·오븐·식기세척기 내부는 포함인가요?</h3>
+        <p>별도라면 금액을 먼저 받아 두세요. 현장에서 가장 자주 붙는 항목입니다.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>스티커·곰팡이·분진·외창 제거는 얼마인가요?</h3>
+        <p>추가요금 항목과 최대 금액을 계약서에 적어 두세요.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>작업 인원과 예상 소요 시간은 몇 시간인가요?</h3>
+        <p>같은 금액이라도 인원과 시간을 확인하면 작업량을 비교할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>친환경 세제·걸레 분리·스팀·피톤치드가 포함인가요?</h3>
+        <p>장비·약품·서비스 범위가 기본 포함인지 확인하세요.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="box">✓</div>
+      <div>
+        <h3>취소·변경 규정과 부가세 포함 여부는요?</h3>
+        <p>계약금·위약금·당일 취소 기준과 부가세 별도 여부까지 확인하세요.</p>
+      </div>
     </div>
   </section>
 
-  <section id="tips">
-    <p class="sec-no">03 MONEY TIPS</p>
-    <h2>추가요금 방지 팁</h2>
-    <p class="sec-lead">현장에서 금액이 달라지는 것을 막으려면 계약 전에 기준을 맞춰 두는 것이 가장 좋습니다.</p>
-
-    <div class="tip">
-      <b>1. 견적은 ‘포함’과 ‘별도’를 나눠서 받기</b>
-      <p>전화로 들은 금액만 믿지 말고, 문자나 견적서로 항목별 금액을 받아 두세요.</p>
+  <section class="sec" id="modooclean">
+    <div class="modoo">
+      <p class="kicker"><span class="no">04</span>모두클린</p>
+      <h2>모두클린은<br>이렇게 다릅니다</h2>
+      <p class="intro">입주청소, 이사청소, 인테리어청소, 사업장청소, 전문시공, 코팅시공을 한 곳에서 찾아볼 수 있습니다.</p>
+      <div class="feat-grid">
+        <div class="feat"><span class="ck">✓</span>친환경 세제 사용</div>
+        <div class="feat"><span class="ck">✓</span>구역별 걸레 분리</div>
+        <div class="feat"><span class="ck">✓</span>살균 소독 스팀 서비스</div>
+        <div class="feat"><span class="ck">✓</span>피톤치드 서비스</div>
+      </div>
+      <p class="modoo-note"><b>꼭 확인하세요.</b> 전국 서비스이며 제주를 포함한 섬 지역은 상담이 제한될 수 있습니다. 희망일이 신청일로부터 <b>60일을 넘으면</b> 접수가 어려울 수 있습니다. 서비스 범위와 요금은 모두클린 상담에서 확인하시기 바랍니다.</p>
     </div>
-    <div class="tip">
-      <b>2. 집 사진을 미리 보내기</b>
-      <p>평수, 베란다·확장 여부, 오염 상태 사진을 미리 보내면 현장에서 금액이 바뀌는 일을 줄일 수 있습니다.</p>
-    </div>
-    <div class="tip">
-      <b>3. 추가 작업 상한 금액 정하기</b>
-      <p>분진·곰팡이·스티커 제거처럼 현장에서 붙기 쉬운 항목은 최대 금액을 계약서에 적어 두세요.</p>
-    </div>
-    <div class="tip">
-      <b>4. 부가세 포함 여부 확인</b>
-      <p>같은 금액이라도 부가세 포함과 별도에 따라 실제 지출이 달라집니다.</p>
-    </div>
-    <div class="tip">
-      <b>5. 현장 추가 작업은 진행 전 확인</b>
-      <p>작업 중 추가 요청이 생기면 반드시 진행하기 전에 금액을 확인하세요.</p>
-    </div>
-    <div class="tip">
-      <b>6. 취소·변경 규정 확인</b>
-      <p>3일 전·1일 전·당일 취소 기준이 업체마다 다를 수 있으니 계약 전에 확인하세요.</p>
-    </div>
-  </section>
-
-  <section id="ask">
-    <p class="sec-no">04 CHECK BEFORE CALL</p>
-    <h2>실제 확인 사항</h2>
-    <p class="sec-lead">상담 전화를 걸기 전에 아래 질문을 그대로 물어보면 같은 조건에서 비교할 수 있습니다.</p>
-    <ul class="ask-list">
-      <li>견적에 창틀·베란다·수납장 내부·욕실·주방이 포함되나요?</li>
-      <li>냉장고·오븐·식기세척기 내부 청소는 포함인가요, 별도인가요?</li>
-      <li>스티커·곰팡이·분진 제거 등 추가요금 항목과 금액은 얼마인가요?</li>
-      <li>작업 인원과 예상 소요 시간은 얼마나 되나요?</li>
-      <li>친환경 세제, 구역별 걸레 분리, 스팀 소독, 피톤치드 서비스가 포함되나요?</li>
-      <li>사업자 정보와 배상책임보험 가입 여부를 확인할 수 있나요?</li>
-      <li>일정 변경·취소 규정과 계약금·잔금 지급 시점은 어떻게 되나요?</li>
-      <li>부가세가 포함된 금액인가요?</li>
-    </ul>
-  </section>
-
-  <section id="modooclean" class="modoo">
-    <p class="sec-no">05 MODUOCLEAN</p>
-    <h2>모두클린 안내</h2>
-    <p>모두클린은 입주청소, 이사청소, 인테리어청소, 사업장청소, 전문시공, 코팅시공을 한 곳에서 찾아볼 수 있는 청소 서비스입니다.</p>
-    <ul>
-      <li>친환경 세제 사용</li>
-      <li>구역별 걸레 분리 사용</li>
-      <li>살균 소독 스팀 서비스</li>
-      <li>피톤치드 서비스</li>
-    </ul>
-    <p class="modoo-note">전국 서비스이며, 제주를 포함한 섬 지역은 상담이 제한될 수 있습니다. 희망일이 신청일로부터 60일을 넘으면 접수가 어려울 수 있습니다. 서비스 범위와 요금은 모두클린 상담에서 확인하시기 바랍니다.</p>
   </section>
 
   <section class="final" id="apply">
-    <p class="sec-no">06 FREE QUOTE</p>
-    <h2>무료 견적 비교하기</h2>
-    <p>견적은 한 곳만 받지 말고 두 곳 이상 비교해 보세요. 아래 버튼을 누르면 모두클린 무료 견적 신청 페이지로 이동합니다.</p>
-    <a class="cta" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">모두클린 무료 견적 비교하기<span class="arrow">→</span></a>
-    <p class="cta-note">제휴 마케팅 안내: 이 페이지는 MM 스튜디오 랩이 운영하는 제휴 마케팅 페이지이며, 모두클린의 공식 홈페이지가 아닙니다. 버튼을 통해 상담을 신청하시면 운영자가 일정 수수료를 받을 수 있습니다.</p>
+    <span class="fin-k">FREE QUOTE</span>
+    <h2>내 평수 견적,<br>지금 확인하세요</h2>
+    <p>한 곳만 받지 말고 두 곳 이상 비교해 보세요. 아래 버튼을 누르면 모두클린 무료 견적 신청 페이지로 이동합니다.</p>
+    <a class="cta dark" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">내 평수 견적 지금 확인하기<span class="arrow">→</span></a>
+    <p class="cta-note"><b>제휴 마케팅 안내</b>: 이 페이지는 MM 스튜디오 랩이 운영하는 제휴 마케팅 페이지이며, 모두클린의 공식 홈페이지가 아닙니다. 버튼을 통해 상담을 신청하시면 운영자가 일정 수수료를 받을 수 있습니다.</p>
   </section>
 
   <footer>
@@ -618,6 +761,11 @@
     <p>최종 정리: 2027년 1월 1일</p>
   </footer>
 
+</div>
+
+<div class="sticky">
+  <a class="cta" href="https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06190141Q" target="_blank" rel="noopener noreferrer">내 평수 견적 확인하기<span class="arrow">→</span></a>
+  <p class="sticky-note"><b>제휴 마케팅 안내</b>: 신청 시 운영자가 수수료를 받을 수 있습니다.</p>
 </div>
 </body>
 </html>
