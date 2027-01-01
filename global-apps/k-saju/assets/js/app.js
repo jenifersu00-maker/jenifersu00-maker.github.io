@@ -339,7 +339,7 @@
 
     var html =
       '<div class="res-head">' +
-      '<div><p class="res-kicker">YOUR K-SAJA READING</p><h2 class="res-title">Born <span>' + dateLong + '</span></h2></div>' +
+      '<div><p class="res-kicker">YOUR K-SAJU READING</p><h2 class="res-title">Born <span>' + dateLong + '</span></h2></div>' +
       '<p class="res-meta">' + timeTxt + ' · ' + tzTxt + '<br>Day Master <b>' + stem.h + ' ' + stem.py + ' · ' + stem.pol + ' ' + stem.el + '</b></p>' +
       '</div>' +
 
