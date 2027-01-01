@@ -558,7 +558,7 @@
     }
 
     var body =
-      '<p class="task">Trace the blue letters. Then write your own on the blank lines.</p>' +
+      '<p class="task">' + (d === 'easy' ? 'Trace the blue letters. Then write your own on the blank lines.' : 'Trace each blue letter with a pencil. Take your time.') + '</p>' +
       '<div class="tr-list">' + rows + '</div>';
 
     var answer =
@@ -728,7 +728,7 @@
     var size = d === 'easy' ? 48 : (d === 'medium' ? 44 : 42);
 
     var body =
-      '<p class="task">Look at each pattern. Draw the shape that comes next in the box.</p>' +
+      '<p class="task">Look at each pattern. Draw the shape that comes next in each empty box.</p>' +
       '<div class="pat-list">' +
         rows.map(function (row, idx) {
           return '<div class="pat-row"><span class="cnt-no">' + (idx + 1) + '</span><div class="pat-items">' +
