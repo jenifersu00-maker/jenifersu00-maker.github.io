@@ -7,7 +7,7 @@
 .law27 strong{font-weight:800;color:#0F1B36}
 .law27 figure{margin:26px 0 30px;text-align:center}
 .law27 img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;border:1px solid #E4DCC9}
-.law27 figcaption{font-size:14px;line-height:1.65;color:#5B6070;text-align:left;margin-top:10px}
+.law27 figcaption{font-size:14px;line-height:1.65;color:#5B6070;text-align:left !important;margin-top:10px}
 .law27 table{width:100%;border-collapse:collapse;table-layout:fixed;margin:20px 0 24px;font-size:16px;line-height:1.6;background:#FFFFFF}
 .law27 th,.law27 td{border:1px solid #BFB6A2;padding:10px 10px;text-align:left;vertical-align:middle;word-break:keep-all;overflow-wrap:break-word}
 .law27 th{background:#F3ECDC;font-weight:800;color:#101A33}
