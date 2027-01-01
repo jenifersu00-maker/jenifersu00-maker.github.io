@@ -1,0 +1,30 @@
+<p><span style="font-size:22px;font-weight:800;color:#0F172A">실제 할인율이 4.58%인 이유</span></p>
+<p>법에서 정한 연 할인율은 5%다.</p>
+<p>다만 1년 치 세금 전체에 5%를 곱하지는 않는다.</p>
+<p>납부기한 다음 날부터 12월 31일까지 남은 날만 따진다.</p>
+<p>1월은 이미 지나갔기 때문이다.</p>
+<p>2월 1일부터 12월 31일까지 남은 날은 334일이다.</p>
+<p><b style="color:#0F172A">공제율 = 334일 ÷ 365일 × 5% = 4.575%</b></p>
+<p><span style="font-size:24px;font-weight:800;color:#06B6D4">약 4.58%</span></p>
+<p>그래서 실제로 줄어드는 비율은 약 4.58%가 된다.</p>
+<p>지자체 안내도 공주시는 4.58%, 영동군은 4.57%로 적는다.</p>
+<p>계산 방식은 같다. 실제 금액은 신청 화면의 공제세액이 기준이다.</p>
+<p>자동차세에는 지방교육세 30%가 함께 붙는다.</p>
+<p>본세가 줄면 지방교육세도 같이 줄어 고지서 금액도 내려간다.</p>
+<table style="border-collapse:collapse;width:100%"><tbody><tr><td style="background:#0F172A;color:#ffffff;font-size:13px;font-weight:700;padding:8px 4px;text-align:center;border:1px solid #0F172A">시기</td><td style="background:#0F172A;color:#ffffff;font-size:13px;font-weight:700;padding:8px 4px;text-align:center;border:1px solid #0F172A">납부기간</td><td style="background:#0F172A;color:#ffffff;font-size:13px;font-weight:700;padding:8px 4px;text-align:center;border:1px solid #0F172A">실제 공제율</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">1월</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">1.16~2.1</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 4.58%</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">3월</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">3.16~3.31</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 3.77%</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">6월</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">6.16~6.30</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 2.5%</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">9월</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">9.16~9.30</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 1.25%</td></tr></tbody></table>
+<p>1월이 가장 유리하다.</p>
+<p>3월은 275일분이라 3.77%, 9월은 92일분이라 1.25%다.</p>
+<p>6월은 제2기분(7~12월분)에만 적용돼 연세액 대비 2.5%에 그친다.</p>
+<p><span style="font-size:22px;font-weight:800;color:#0F172A">내 차는 얼마 아끼나</span></p>
+<p>연세액 20만·40만·60만 원을 기준으로 계산하면 아래와 같다.</p>
+<table style="border-collapse:collapse;width:100%"><tbody><tr><td style="background:#0F172A;color:#ffffff;font-size:13px;font-weight:700;padding:8px 4px;text-align:center;border:1px solid #0F172A">연간 자동차세</td><td style="background:#0F172A;color:#ffffff;font-size:13px;font-weight:700;padding:8px 4px;text-align:center;border:1px solid #0F172A">1월 연납 할인액</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">20만 원</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 9,150원</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">40만 원</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 18,300원</td></tr><tr><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E3A8A;font-weight:700;background:#EFF6FF">60만 원</td><td style="border:1px solid #CBD5E1;padding:7px 4px;text-align:center;font-size:13px;color:#1E293B">약 27,450원</td></tr></tbody></table>
+<p><span style="color:#64748B">연세액은 지방교육세를 포함한 값이고, 4.575%를 적용해 반올림했다. 실제 금액은 차량 연식·지역에 따라 달라질 수 있다.</span></p>
+<p>자동차세는 배기량에 cc당 세액을 곱해 정한다.</p>
+<p>1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원이다.</p>
+<p>차령이 3년 이상이면 1년마다 5%씩 깎인다. 12년이 넘으면 최대 50%까지 줄어든다.</p>
+<p>지자체 조례에 따라 세율이 더 높을 수 있다.</p>
+<p>실제 세액은 관할 지자체 안내를 봐야 한다.</p>
+<p>예를 들어 3년 미만 2,000cc 승용차의 본세는 40만 원이다.</p>
+<p>지방교육세 12만 원을 더하면 연세액은 52만 원이다.</p>
+<p>1월 연납으로 약 2만 3,800원이 줄어 실납부액은 49만 6,000원 안팎이 된다.</p>
+<p>6월과 12월에 나눠 내면 이 할인은 받지 못한다.</p>
