@@ -17,6 +17,7 @@
 .law27 .srcbox p{margin:0 0 8px;font-size:15.5px;line-height:1.7;text-align:left;word-break:break-all}
 .law27 .srcbox p:last-child{margin:0}
 .law27 .credit{margin-top:28px;padding-top:16px;border-top:1px solid #DCD2BC;font-size:15px;color:#5B6070;text-align:left}
+.post-title,.post-title a{word-break:keep-all;overflow-wrap:break-word}
 .law27 a{color:#1D3E72;text-decoration:underline}
 @media (max-width:480px){
 .law27{font-size:17.5px}
