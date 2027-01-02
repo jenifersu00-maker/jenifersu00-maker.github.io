@@ -6,7 +6,7 @@
 
   var ELEMENT = {
     Wood: {
-      color: '#4FAE7C', glow: 'rgba(79,174,124,.45)', hanja: '木', verb: 'Growth',
+      color: '#4FAE7C', glow: 'rgba(79,174,124,.45)', verb: 'Growth',
       colorName: 'Deep Emerald', colorHex: '#0F5132', swatch: '#1E7A4D',
       direction: 'East', dirDeg: 90,
       hours: '7:00–9:00 AM', hourBranch: 'Mao (Rabbit) hour',
@@ -15,7 +15,7 @@
       careers: 'Teaching, writing, wellness, publishing, sustainability, design, law.'
     },
     Fire: {
-      color: '#E0564C', glow: 'rgba(224,86,76,.45)', hanja: '火', verb: 'Visibility',
+      color: '#E0564C', glow: 'rgba(224,86,76,.45)', verb: 'Visibility',
       colorName: 'Crimson', colorHex: '#9E1B2B', swatch: '#B3172B',
       direction: 'South', dirDeg: 180,
       hours: '11:00 AM–1:00 PM', hourBranch: 'Wu (Horse) hour',
@@ -24,7 +24,7 @@
       careers: 'Media, marketing, performance, startups, communications, coaching, energy.'
     },
     Earth: {
-      color: '#C9924E', glow: 'rgba(201,146,78,.45)', hanja: '土', verb: 'Stability',
+      color: '#C9924E', glow: 'rgba(201,146,78,.45)', verb: 'Stability',
       colorName: 'Burnished Bronze', colorHex: '#8A5A2B', swatch: '#A8692F',
       direction: 'Southwest', dirDeg: 225,
       hours: '1:00–3:00 PM', hourBranch: 'Wei (Goat) hour',
@@ -33,7 +33,7 @@
       careers: 'Real estate, hospitality, operations, HR, agriculture, construction, insurance.'
     },
     Metal: {
-      color: '#D8CDBB', glow: 'rgba(216,205,187,.4)', hanja: '金', verb: 'Precision',
+      color: '#D8CDBB', glow: 'rgba(216,205,187,.4)', verb: 'Precision',
       colorName: 'Champagne Gold', colorHex: '#C9A96A', swatch: '#D4B87E',
       direction: 'West', dirDeg: 270,
       hours: '5:00–7:00 PM', hourBranch: 'You (Rooster) hour',
@@ -42,7 +42,7 @@
       careers: 'Finance, engineering, law, consulting, aviation, manufacturing, luxury goods.'
     },
     Water: {
-      color: '#5E8FE8', glow: 'rgba(94,143,232,.45)', hanja: '水', verb: 'Depth',
+      color: '#5E8FE8', glow: 'rgba(94,143,232,.45)', verb: 'Depth',
       colorName: 'Midnight Navy', colorHex: '#1B2A4A', swatch: '#22366B',
       direction: 'North', dirDeg: 0,
       hours: '9:00–11:00 PM', hourBranch: 'Hai (Pig) hour',
@@ -52,7 +52,7 @@
     }
   };
 
-  // Day Master profiles, indexed by stem (0 甲 … 9 癸)
+  // Day Master profiles, indexed by stem (0 Jia … 9 Gui)
   var DAY_MASTER = [
     { title: 'The Cedar', essence: 'You grow upward, straight and visible — the pillar other people lean on.',
       gift: 'You lead by principle, plant long-term projects, and keep promises long after enthusiasm fades. People follow your direction because it is steady.',
@@ -98,9 +98,8 @@
 
   var YEAR2027 = {
     name: 'Year of the Fire Goat',
-    hanja: '丁未',
-    pinyin: 'Ding Wei',
-    intro: '2027 is 丁未, the Year of the Fire Goat — the third and gentlest Fire year in a row. After the blaze of 2026, the Fire settles into 丁: not a bonfire, but a lantern. It is a year for finishing what was started, refining the craft, and moving with patience. The Goat\u2019s Earth rewards care, taste and loyalty — and quietly punishes haste.',
+    roman: 'Ding Wei',
+    intro: '2027 is Ding Wei, the Year of the Fire Goat — the third and gentlest Fire year in a row. After the blaze of 2026, the Fire settles into Ding: not a bonfire, but a lantern. It is a year for finishing what was started, refining the craft, and moving with patience. The Goat\u2019s Earth rewards care, taste and loyalty — and quietly punishes haste.',
     categories: {
       Wealth: {
         title: 'The Harvest Year',
@@ -180,7 +179,7 @@
     Peer: 'Ally and compete — identity, peers, and the courage to back yourself.'
   };
 
-  // Day-branch (spouse palace) readings, indexed by branch 0 子 … 11 亥
+  // Day-branch (spouse palace) readings, indexed by branch 0 Zi … 11 Hai
   var LOVE_BY_BRANCH = [
     'A restless, clever heart at home — you need a partner who keeps up mentally and gives you room to roam.',
     'Loyal and steady in love; slow to open, but devoted once you do. Patience is your love language.',
@@ -212,7 +211,7 @@
     { q: 'Do I need my exact birth time?', a: 'No. Without a birth time you still get the three pillars (Year, Month, Day), your Day Master, the five-element balance, the 2027 summary and today\u2019s lucky keys. Add your birth time to complete the Hour pillar — it refines the element balance and adds your Ten-God map.' },
     { q: 'Which time zone should I pick?', a: 'Choose the time zone where you were born, not where you live now. Use the standard offset that applied on your birth date (if daylight saving was in force, pick the offset that was actually in effect).' },
     { q: 'Is this fortune-telling?', a: 'It is a cultural, reflective practice — we present it the way you might read a personality typology or a good horoscope: as a lens for thinking about your year, not a prediction of fixed events. StarPath K-Saju is for entertainment and self-reflection. Financial, medical and legal decisions should never rest on it.' },
-    { q: 'How do I get the Full 2027 Blueprint?', a: 'The free reading gives you your chart, Day Master, element balance, 2027 summary and today\u2019s lucky keys. The Full 2027 Blueprint opens seven chapters — including the month-by-month timeline and the decade roadmap — for a one-time payment of $9.99, with no subscription.' }
+    { q: 'How do I get the Full 2027 Blueprint?', a: 'The free reading gives you your chart, Day Master, element balance, 2027 summary and today\u2019s lucky keys. The Full 2027 Blueprint opens seven chapters — including the month-by-month timeline and the decade roadmap — for a one-time payment of $4.99, with no subscription.' }
   ];
 
   root.SPContent = {

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StarPath K-Saju — Free Four Pillars Reading &amp; 2027 Destiny Blueprint</title>
-<meta name="description" content="Enter your birth date and read your K-Saju Four Pillars in seconds: your Day Master, Five Elements balance, 2027 Year of the Fire Goat forecast, and today's lucky colour, direction and hour. Free preview, full 2027 Blueprint for $9.99.">
+<meta name="description" content="Enter your birth date and read your K-Saju Four Pillars in seconds: your Day Master, Five Elements balance, 2027 Year of the Fire Goat forecast, and today's lucky colour, direction and hour. Free preview, full 2027 Blueprint for $4.99.">
 <meta name="theme-color" content="#070506">
 <link rel="canonical" href="https://jenifersu00-maker.github.io/global-apps/k-saju/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StarPath K-Saju">
 <meta property="og:title" content="StarPath K-Saju — Your Four Pillars &amp; the 2027 Fire Goat Year">
-<meta property="og:description" content="Free K-Saju preview: Day Master, Five Elements chart, 2027 energy forecast and today's lucky keys. Unlock the full 2027 Destiny Blueprint for $9.99.">
+<meta property="og:description" content="Free K-Saju preview: Day Master, Five Elements chart, 2027 energy forecast and today's lucky keys. Unlock the full 2027 Destiny Blueprint for $4.99.">
 <meta property="og:url" content="https://jenifersu00-maker.github.io/global-apps/k-saju/">
 <meta property="og:image" content="https://jenifersu00-maker.github.io/global-apps/k-saju/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
 <a class="skip-link" href="#reading">Skip to the free reading</a>
@@ -50,10 +51,12 @@
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-bg" aria-hidden="true"></div>
+    <canvas class="hero-dust" id="stardust" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>K-SAJU · FOUR PILLARS OF DESTINY</p>
         <h1 id="heroTitle">Born under a sky<br><em>that still speaks.</em></h1>
+        <p class="hero-hook">Your Four Pillars and your 2027, read in ten seconds &mdash; free, no sign-up.</p>
         <p class="lead">Enter your birth date and StarPath reads the moment you arrived — your <strong>Day Master</strong>, your <strong>Five Elements</strong>, and what <strong>2027, the Year of the Fire Goat</strong>, is asking of you.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#reading">Reveal My Chart <span aria-hidden="true">→</span></a>
@@ -67,11 +70,12 @@
       </div>
       <div class="hero-wheel" aria-hidden="true">
         <div class="wheel-aura"></div>
+        <div class="wheel-rings"><i></i><i></i></div>
         <svg id="celestialWheel" viewBox="0 0 560 560" focusable="false"></svg>
         <div class="wheel-center">
           <span class="wc-year">2027</span>
-          <span class="wc-hanja">丁未</span>
-          <span class="wc-label">FIRE GOAT</span>
+          <span class="wc-title">Fire Goat</span>
+          <span class="wc-label">DING WEI</span>
         </div>
       </div>
     </div>
@@ -117,18 +121,46 @@
     </div>
   </section>
 
-  <!-- ============ THE BLUEPRINT ============ -->
+  <!-- ============ 02 · GUIDE ============ -->
+  <section class="section section-guide" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap guide-grid">
+      <figure class="guide-photo">
+        <img src="assets/img/advisor-portrait.jpg" width="864" height="1152" alt="A calm, fictional editorial portrait of a StarPath four-pillars guide in a dark linen jacket against a burgundy background" loading="lazy">
+        <figcaption>An illustrative guide character &mdash; not a real practitioner, and not a photograph of a customer.</figcaption>
+      </figure>
+      <div class="guide-copy">
+        <p class="sec-no">02 — YOUR DIGITAL GUIDE</p>
+        <h2 id="guideTitle">Traditional Korean Saju,<br>translated for modern readers.</h2>
+        <p class="sec-sub">StarPath reads your Four Pillars the way a good advisor would: plainly, without fear, and with the year ahead in view. No ritual, no fate you cannot argue with &mdash; a structured reading of your chart, and a plan for 2027.</p>
+        <ul class="guide-points">
+          <li><b>Calculated, not guessed.</b> Solar terms and the 60-day cycle are computed in your browser from your birth moment.</li>
+          <li><b>Written for a Western year.</b> The 2027 timeline is dated, rated and explained &mdash; no vagueness you have to decode.</li>
+          <li><b>Private by design.</b> Your birth details never leave the tab. No account, no email, no tracking.</li>
+        </ul>
+        <a class="btn btn-gold" href="#reading">Read my chart free <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · THE BLUEPRINT ============ -->
   <section class="section section-blueprint" id="blueprint" aria-labelledby="bpTitle">
     <div class="wrap">
       <header class="sec-head sec-head-center">
-        <p class="sec-no">02 — THE FULL 2027 BLUEPRINT</p>
+        <p class="sec-no">03 — THE FULL 2027 BLUEPRINT</p>
         <h2 id="bpTitle">Seven chapters. One year,<br>mapped in full.</h2>
         <p class="sec-sub">The free reading shows you the chart. The Blueprint turns it into a plan — dated, specific, and yours alone.</p>
       </header>
       <ol class="chapter-grid" id="chapterGrid"><!-- injected --></ol>
       <div class="blueprint-cta">
-        <p class="bp-price-line"><span class="bp-price">$9.99</span> one-time · no subscription · instant access</p>
-        <a class="btn btn-gold" href="#reading">Start with the free reading <span aria-hidden="true">→</span></a>
+        <div class="bp-cta-copy">
+          <p class="bp-price-line"><span class="bp-price">$4.99</span> one-time · no subscription · instant access</p>
+          <p class="bp-cta-sub">Seven chapters, written from your own chart &mdash; the plan for the year, not a horoscope.</p>
+          <a class="btn btn-gold" href="#reading">Start with the free reading <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="bp-book">
+          <img src="assets/img/blueprint-book.jpg" width="800" height="1067" alt="The Full 2027 Blueprint — a deep burgundy hardcover with gold foil celestial artwork" loading="lazy">
+          <figcaption>The Full 2027 Blueprint · 7 chapters</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -137,7 +169,7 @@
   <section class="section" id="how" aria-labelledby="howTitle">
     <div class="wrap">
       <header class="sec-head">
-        <p class="sec-no">03 — HOW IT WORKS</p>
+        <p class="sec-no">04 — HOW IT WORKS</p>
         <h2 id="howTitle">From a birth date to a year.</h2>
       </header>
       <ol class="steps">
@@ -164,7 +196,7 @@
   <section class="section" id="faq" aria-labelledby="faqTitle">
     <div class="wrap wrap-narrow">
       <header class="sec-head">
-        <p class="sec-no">04 — FAQ</p>
+        <p class="sec-no">05 — FAQ</p>
         <h2 id="faqTitle">Questions, answered.</h2>
       </header>
       <div class="faq-list" id="faqList"><!-- injected --></div>
@@ -205,5 +237,6 @@
 <script src="assets/js/saju.js"></script>
 <script src="assets/js/content.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

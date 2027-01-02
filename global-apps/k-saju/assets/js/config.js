@@ -17,6 +17,6 @@
    ============================================================ */
 window.STARPATH_CONFIG = {
   CHECKOUT_URL: '',
-  PRICE: '$9.99',
+  PRICE: '$4.99',
   ACCESS_CODE_HASHES: []
 };

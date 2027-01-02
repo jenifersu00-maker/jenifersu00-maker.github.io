@@ -6,7 +6,7 @@
 
   var E = window.SajuEngine;
   var C = window.SPContent;
-  var CFG = window.STARPATH_CONFIG || { CHECKOUT_URL: '', PRICE: '$9.99', ACCESS_CODE_HASHES: [] };
+  var CFG = window.STARPATH_CONFIG || { CHECKOUT_URL: '', PRICE: '$4.99', ACCESS_CODE_HASHES: [] };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -138,10 +138,10 @@
       var a = (idx * 36 - 90) * Math.PI / 180;
       var x = cx + rS * Math.cos(a), y = cy + rS * Math.sin(a);
       var t = svgEl('text', {
-        x: x.toFixed(1), y: (y + 5).toFixed(1), 'class': 'animal-num',
-        style: 'font-family: Cormorant Garamond, Georgia, serif; font-size: 17px; fill: #D6B36A;'
+        x: x.toFixed(1), y: (y + 4).toFixed(1), 'class': 'animal-num',
+        style: 'font-family: Cormorant Garamond, Georgia, serif; font-size: 12px; letter-spacing: .04em; fill: #D6B36A;'
       });
-      t.textContent = s.h;
+      t.textContent = s.py.toUpperCase();
       svg.appendChild(t);
     });
 
@@ -182,7 +182,7 @@
     return '<div class="pillar' + (isDM ? ' is-dm' : '') + '" style="--el:' + col + '">' +
       (isDM ? '<span class="pillar-badge">DAY MASTER</span>' : '') +
       '<div class="pillar-top"><i>' + label + '</i></div>' +
-      '<div class="pillar-glyphs"><span class="pillar-stem">' + p.stemH + '</span><span class="pillar-branch">' + p.branchH + '</span></div>' +
+      '<div class="pillar-glyphs"><span class="pillar-stem">' + p.stemPy + '</span><span class="pillar-branch">' + p.branchAnimal + '</span></div>' +
       '<div class="pillar-names"><b>' + p.stemPy + ' · ' + p.stemEl + '</b><span>' + p.branchPy + ' · ' + p.branchAnimal + ' · ' + p.branchEl + '</span></div>' +
       '<span class="pillar-el">' + p.stemEl + '</span>' +
       '<div class="pillar-tg">' + tg + '</div>' +
@@ -340,18 +340,18 @@
     var html =
       '<div class="res-head">' +
       '<div><p class="res-kicker">YOUR K-SAJU READING</p><h2 class="res-title">Born <span>' + dateLong + '</span></h2></div>' +
-      '<p class="res-meta">' + timeTxt + ' · ' + tzTxt + '<br>Day Master <b>' + stem.h + ' ' + stem.py + ' · ' + stem.pol + ' ' + stem.el + '</b></p>' +
+      '<p class="res-meta">' + timeTxt + ' · ' + tzTxt + '<br>Day Master <b>' + stem.py + ' · ' + stem.pol + ' ' + stem.el + '</b></p>' +
       '</div>' +
 
       '<section class="panel pillars-panel">' +
       '<p class="panel-tag">THE FOUR PILLARS · ' + chart.sajuYear + ' ' + chart.pillars.year.stemPy + ' ' + chart.pillars.year.branchAnimal + '</p>' +
       '<div class="pillars">' + pillarsHTML + '</div>' +
-      '<p class="pillars-note">The highlighted Day Pillar holds your Day Master — the stem that represents you. Year and Month follow the exact solar terms (the year turns at the Start of Spring, 立春); a day is counted from 23:00, the late Rat hour.</p>' +
+      '<p class="pillars-note">The highlighted Day Pillar holds your Day Master — the stem that represents you. Year and Month follow the exact solar terms (the year turns at the Start of Spring); a day is counted from 23:00, the late Rat hour.</p>' +
       '</section>' +
 
       '<section class="panel dm-panel">' +
       '<div><p class="panel-tag">DAY MASTER · YOUR CORE ELEMENT</p>' +
-      '<div class="dm-head"><span class="dm-glyph" aria-hidden="true">' + stem.h + '</span>' +
+      '<div class="dm-head"><span class="dm-glyph" aria-hidden="true"><span class="dg-word">' + stem.py + '</span><span class="dg-el">' + stem.pol + ' ' + stem.el + '</span></span>' +
       '<div><h3 class="dm-name">' + stem.py + ' ' + stem.el + '<em>' + profile.title + '</em></h3>' +
       '<p class="dm-essence">' + profile.essence + '</p>' +
       '<ul class="dm-traits">' + profile.traits.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div></div>' +
@@ -370,7 +370,7 @@
       '</section>' +
 
       '<section class="panel y2027-panel">' +
-      '<p class="panel-tag">2027 · YEAR OF THE FIRE GOAT · 丁未 (DING WEI)</p>' +
+      '<p class="panel-tag">2027 · YEAR OF THE FIRE GOAT · DING WEI</p>' +
       '<h3>' + ycat.title + ' — 2027 lands in your ' + ycat.sector + '.</h3>' +
       '<p class="y-lead">' + ycat.lead + '</p>' +
       '<p class="y-intro">' + y27.intro + '</p>' +
@@ -522,12 +522,12 @@
     var tgRows = rows.map(function (r) {
       var p = r[1];
       var meaning = TEN_GOD_MEANING[p.tenGod.name] || '';
-      return '<tr><td><b>' + r[0] + '</b></td><td><span class="tg-glyph">' + p.stemH + '</span> <span style="font-size:12px;color:var(--muted-2)">' + p.stemPy + ' · ' + p.stemEl + '</span></td>' +
+      return '<tr><td><b>' + r[0] + '</b></td><td><span class="tg-glyph">' + p.stemPy + '</span> <span style="font-size:12px;color:var(--muted-2)">' + p.stemEl + ' · ' + p.stemPol + '</span></td>' +
         '<td class="tg-name">' + p.tenGod.name + '</td><td>' + meaning + '</td></tr>';
     }).join('');
     var ch1 =
       '<div class="fr-block"><div class="fr-block-head"><span class="fr-no">I</span><h4>' + stem.py + ' ' + stem.el + ' — ' + profile.title + '</h4></div>' +
-      '<p>Your Day Master is <strong>' + stem.py + ' (' + stem.h + '), ' + stem.pol + ' ' + stem.el + '</strong>. ' + profile.gift + ' ' + profile.essence + '</p>' +
+      '<p>Your Day Master is <strong>' + stem.py + ', ' + stem.pol + ' ' + stem.el + '</strong>. ' + profile.gift + ' ' + profile.essence + '</p>' +
       '<p>The stems around you describe the roles your year, month and hour play in your life:</p>' +
       '<table class="tengod-table"><thead><tr><th>Pillar</th><th>Stem</th><th>Ten God</th><th>What it gives you</th></tr></thead><tbody>' + tgRows + '</tbody></table>' +
       (chart.pillars.hour ? '' : '<p style="margin-top:14px">Add your birth time to reveal the Hour pillar and its Ten God.</p>') +
@@ -545,7 +545,7 @@
         ((m.end.getUTCFullYear() !== m.start.getUTCFullYear() || m.start.getUTCFullYear() !== 2027) ? ', ' + m.end.getUTCFullYear() : '');
       mItems += '<li class="month-item" style="--el:' + profEl[el].color + '">' +
         '<span class="m-date">' + rangeTxt + '</span>' +
-        '<span class="m-pillar"><i>' + m.pillar.stemH + m.pillar.branchH + '</i><span>' + m.pillar.stemPy + ' ' + m.pillar.branchAnimal + ' · ' + rel.name + '</span>' +
+        '<span class="m-pillar"><i>' + m.pillar.stemPy + ' ' + m.pillar.branchAnimal + '</i><span>' + rel.name + ' · ' + m.pillar.branchEl + '</span>' +
         '<span class="m-advice" style="display:block;margin-top:3px">' + C.MONTH_ADVICE[rel.cat] + '</span></span>' +
         '<span class="m-stars" aria-label="' + st + ' out of 5">' + starsHTML(st) + '</span></li>';
     });
@@ -572,7 +572,7 @@
     var brRel = E.branchRelationToDM(dmEl, dayBr.el);
     var ch4 =
       '<div class="fr-block"><div class="fr-block-head"><span class="fr-no">IV</span><h4>Love &amp; Bonds</h4></div>' +
-      '<p>Your Day Branch — the spouse palace — is <strong>' + dayBr.h + ' ' + dayBr.py + ' (' + dayBr.animal + ', ' + dayBr.el + ')</strong>. ' + C.LOVE_BY_BRANCH[chart.pillars.day.branch] + '</p>' +
+      '<p>Your Day Branch — the spouse palace — is <strong>' + dayBr.py + ' (' + dayBr.animal + ', ' + dayBr.el + ')</strong>. ' + C.LOVE_BY_BRANCH[chart.pillars.day.branch] + '</p>' +
       '<p>' + BRANCH_REL_LOVE[brRel] + '</p>' +
       '<p><strong>In 2027:</strong> ' + (chart.y2027.relation.cat === 'Peer'
         ? 'With the year in your own element, your relationships become a mirror — choose the people who sharpen you, and let the ones who only echo you go.'
@@ -597,7 +597,7 @@
     var decItems = yrs.map(function (y) {
       var rel = E.relation(dm, y.stem);
       return '<li class="decade-item' + (y.year === 2027 ? ' is-current' : '') + '"><span class="decade-year">' + y.year + '</span>' +
-        '<span class="decade-body"><b>' + y.pillar.stemH + y.pillar.branchH + ' · ' + y.pillar.stemPy + ' ' + y.pillar.branchAnimal + ' — ' + rel.name + '</b>' +
+        '<span class="decade-body"><b>' + y.pillar.stemPy + ' ' + y.pillar.branchAnimal + ' — ' + rel.name + '</b>' +
         '<span>' + C.DECADE_THEME[rel.cat] + '</span></span></li>';
     }).join('');
     var ch6 =

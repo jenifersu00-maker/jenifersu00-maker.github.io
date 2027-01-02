@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ShiftReset — 5-Minute Burnout &amp; Sleep Reset for Shift Workers</title>
-<meta name="description" content="An audio-free 5-minute reset for nurses, doctors, warehouse crews, drivers and call-center teams. Pick your state, follow the breathing orb through three grounding phases, and get your caffeine cutoff and light window calculated for the sleep that counts.">
+<title>ShiftReset — Still Wired After a 12-Hour Shift? 5-Minute Silent Reset</title>
+<meta name="description" content="Wired at 7 AM after a 12-hour shift? Reset your nervous system in 5 silent minutes: guided breathing, three grounding phases, and a caffeine and light plan built around the sleep you actually get. Free, audio-free, no account.">
 <meta name="theme-color" content="#0B1220">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://jenifersu00-maker.github.io/global-apps/shift-reset/">
@@ -22,8 +22,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310B981'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Ccircle cx='32' cy='32' r='17' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%230B1220'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="preload" href="hero-reset.jpg" as="image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"ShiftReset","url":"https://jenifersu00-maker.github.io/global-apps/shift-reset/","applicationCategory":"HealthApplication","operatingSystem":"Any","description":"Audio-free 5-minute burnout and sleep reset for shift workers, with a caffeine cutoff and circadian light window calculator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MM Studio Lab"}}
 </script>
@@ -59,44 +61,141 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero">
+    <canvas class="aurora" id="aurora" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse-dot"></span>FOR NIGHT SHIFTS · ROTATIONS · LONG DAYS</p>
-        <h1>Five minutes between the shift and the <span class="grad">rest of your life.</span></h1>
-        <p class="sub">ShiftReset is an audio-free 5-minute reset for nurses, doctors, warehouse crews, drivers and call-center teams. Pick the state you are in — it paces your breath, walks you through three grounding phases, then times your caffeine and light so the sleep you get actually counts.</p>
+        <h1>Still wired at <span class="grad">7 AM</span><br>after a 12-hour shift?</h1>
+        <p class="subhook">Reset your nervous system in <b>5 silent minutes</b> — before the day sleep you need slips away.</p>
+        <p class="sub">Pick the state you are in. ShiftReset paces your breath, walks you through three grounding phases, then times your caffeine and light so the sleep you get actually counts. Audio-free, so it works beside a sleeping partner or in a shared bunk room.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#reset">Find my reset
+          <a class="btn btn-primary btn-shimmer" href="#reset">Start my 5-minute reset
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#calculator">Caffeine &amp; light calculator</a>
+          <a class="btn btn-ghost" href="#calm">See what calms you fast</a>
         </div>
-        <ul class="hero-meta" aria-label="Highlights">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Audio-free — works beside a sleeping partner</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No account · nothing leaves your browser</li>
+        <ul class="badge-row" aria-label="Why it works">
+          <li><span class="bd-ic">✚</span>Built on 5 published studies</li>
+          <li><span class="bd-ic">◌</span>Audio-free</li>
+          <li><span class="bd-ic">⌁</span>No account · nothing uploaded</li>
+          <li><span class="bd-ic">◔</span>5:00 exactly</li>
         </ul>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hv-ring r1"></div>
-        <div class="hv-ring r2"></div>
-        <div class="hv-ring r3"></div>
-        <div class="hv-orb">
-          <div class="hv-face"><span class="hv-k">05:00</span><span class="hv-t">RESET</span></div>
-        </div>
+      <div class="hero-visual">
+        <figure class="hero-photo">
+          <img src="hero-reset.jpg" width="1344" height="756" alt="A night-shift nurse in teal scrubs standing in a quiet corridor at dawn, eyes closed, one hand on her chest, emerald light around her" fetchpriority="high">
+          <div class="photo-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figcaption class="photo-tag"><b>05:00</b> silent reset · no audio</figcaption>
+        </figure>
         <span class="hv-chip c1"><b>4-7-8</b> wind-down</span>
         <span class="hv-chip c2"><b>Cyclic sigh</b> stress spike</span>
         <span class="hv-chip c3"><b>Box</b> steady energy</span>
-        <span class="hv-chip c4">0 audio</span>
       </div>
     </div>
 
     <div class="wrap">
       <div class="stats" role="list" aria-label="ShiftReset at a glance">
-        <div class="stat" role="listitem"><span class="stat-n">05:00</span><span class="stat-l">One complete reset</span></div>
-        <div class="stat" role="listitem"><span class="stat-n">04</span><span class="stat-l">Shift states covered</span></div>
-        <div class="stat" role="listitem"><span class="stat-n">03</span><span class="stat-l">Guided phases per session</span></div>
+        <div class="stat" role="listitem"><span class="stat-n" data-count="300" data-format="clock">05:00</span><span class="stat-l">One complete reset</span></div>
+        <div class="stat" role="listitem"><span class="stat-n" data-count="4">04</span><span class="stat-l">Shift states covered</span></div>
+        <div class="stat" role="listitem"><span class="stat-n" data-count="3">03</span><span class="stat-l">Guided phases per session</span></div>
         <div class="stat" role="listitem"><span class="stat-n">00</span><span class="stat-l">Audio required</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= BEFORE / AFTER ================= -->
+  <section class="section ba-sec" id="difference">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Before &rsaquo; after</p>
+        <h2>Same night. Same you. Five minutes apart.</h2>
+        <p class="lead">This is the whole promise: not a new personality, just a nervous system that comes back down to baseline before you try to sleep.</p>
+      </div>
+      <div class="ba-grid">
+        <article class="ba-card ba-before rv">
+          <p class="ba-tag"><span class="ba-dot"></span>07:10 · before a reset</p>
+          <ul class="ba-list">
+            <li>Jaw tight, shoulders up around your ears</li>
+            <li>Heart still going like the shift is not over</li>
+            <li>The whole night replaying in your head</li>
+            <li>Lying down at 9 AM, staring at the ceiling</li>
+          </ul>
+          <p class="ba-foot">This is not weakness. It is an aroused nervous system with nowhere to put the night.</p>
+        </article>
+        <div class="ba-arrow" aria-hidden="true">
+          <span class="ba-line"></span><span class="ba-arrowhead">→</span><span class="ba-min">5:00</span>
+        </div>
+        <article class="ba-card ba-after rv">
+          <p class="ba-tag"><span class="ba-dot"></span>07:15 · after one reset</p>
+          <ul class="ba-list">
+            <li>Breath slowed, exhale longer than the inhale</li>
+            <li>Shoulders down, jaw loose, hands unclenched</li>
+            <li>One line written for tomorrow &mdash; then closed</li>
+            <li>Lights down early, sleep window protected</li>
+          </ul>
+          <p class="ba-foot">Same shift, same morning. You just gave your body a clear landing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARD NEWS · WHAT CALMS YOU FAST ================= -->
+  <section class="section calm-sec" id="calm">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Card news · 5 slides</p>
+        <h2>What actually calms your body and mind in five minutes.</h2>
+        <p class="lead">No candles, no 40-minute meditation. Five things that work on the nervous system in the window you actually have &mdash; swipe through on your phone.</p>
+      </div>
+      <ol class="calm-track" id="calmTrack">
+        <li class="calm-card rv" style="--cc:#10B981">
+          <figure class="cc-media"><img src="card-sigh.jpg" width="760" height="428" alt="Profile of a calm person with two short inhales entering the chest and one long glowing exhale leaving the mouth" loading="lazy"></figure>
+          <div class="cc-body">
+            <span class="cc-num">01</span>
+            <h3>Double inhale, long sigh</h3>
+            <p>Two short breaths in through the nose, then one long, slow exhale through the mouth. The second inhale opens collapsed air sacs; the long exhale is the brake on your heart rate.</p>
+            <p class="cc-why"><b>Why:</b> a five-minute cyclic-sighing practice lowered resting respiratory rate and improved mood in a randomized trial.</p>
+          </div>
+        </li>
+        <li class="calm-card rv" style="--cc:#22D3EE">
+          <figure class="cc-media"><img src="card-jaw.jpg" width="760" height="1013" alt="Line drawing of a relaxed face and shoulders with the jaw loose and hands unclenched, soft cyan glow around the neck" loading="lazy"></figure>
+          <div class="cc-body">
+            <span class="cc-num">02</span>
+            <h3>Drop the jaw, unclench your hands</h3>
+            <p>Let your tongue fall away from the roof of your mouth, unlock your jaw, and open your fingers. Twenty seconds of that, then roll your shoulders once.</p>
+            <p class="cc-why"><b>Why:</b> a clenched jaw and gripped hands feed arousal back to the brain. Release them and you stop sending the alarm.</p>
+          </div>
+        </li>
+        <li class="calm-card rv" style="--cc:#67E8F9">
+          <figure class="cc-media"><img src="card-light.jpg" width="760" height="1013" alt="A dim bedroom with a warm lamp almost off and cool water splashing on a face in profile" loading="lazy"></figure>
+          <div class="cc-body">
+            <span class="cc-num">03</span>
+            <h3>Dim the light, cool your face</h3>
+            <p>Turn the overheads off, close the curtains, and run cool water over your face and wrists for twenty seconds. Then keep the room dark.</p>
+            <p class="cc-why"><b>Why:</b> bright light tells your clock it is daytime, and cooling the face slows a racing sympathetic system.</p>
+          </div>
+        </li>
+        <li class="calm-card rv" style="--cc:#FB7185">
+          <figure class="cc-media"><img src="card-coffee.jpg" width="760" height="1013" alt="A single coffee cup with steam rising into a crescent moon and a clock arc above it" loading="lazy"></figure>
+          <div class="cc-body">
+            <span class="cc-num">04</span>
+            <h3>Cut the caffeine early</h3>
+            <p>Work back from bedtime, not from how tired you feel. Our calculator gives you the last-cup time, the hard stop, and the half-life mark.</p>
+            <p class="cc-why"><b>Why:</b> even six hours before bed, a 400 mg dose cut sleep time by more than an hour in a controlled study.</p>
+          </div>
+        </li>
+        <li class="calm-card rv" style="--cc:#A78BFA">
+          <figure class="cc-media"><img src="card-note.jpg" width="760" height="570" alt="An open notebook on a desk under a warm lamp with a single line being written" loading="lazy"></figure>
+          <div class="cc-body">
+            <span class="cc-num">05</span>
+            <h3>Write one line for tomorrow</h3>
+            <p>One sentence about the first thing tomorrow needs. Then close the notebook. No list, no sorting, no solving the whole week at 7 AM.</p>
+            <p class="cc-why"><b>Why:</b> an unfinished task keeps the mind circling. Naming one next step gives it somewhere to land.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="calm-foot">Swipe through on mobile &middot; every card takes five minutes or less &middot; no equipment, no subscription</p>
     </div>
   </section>
 
@@ -153,6 +252,9 @@
           <h3>Light — set the clock, time the coffee.</h3>
           <p>Bright light in the first hour after waking anchors your body clock; blocking it before day sleep protects melatonin. And caffeine? Even six hours before bed, a 400 mg dose cut sleep time in a controlled home study — so the calculator works back from your bedtime.</p>
         </article>
+      </div>
+      <div class="method-visual">
+        <img src="method-visual.jpg" width="1344" height="756" alt="Three glowing breathing rings around a calm silhouette beside a 24-hour timeline with a caffeine cutoff marker" loading="lazy">
       </div>
       <div class="refs">
         <details>
@@ -269,9 +371,9 @@
           </div>
           <div class="price-box">
             <p class="price-eyebrow">ONE-TIME · NO SUBSCRIPTION</p>
-            <div class="price"><span class="price-cur">$</span>12</div>
-            <p class="price-sub">Less than two coffees. Yours forever, in every rotation.</p>
-            <button class="btn btn-primary btn-lg btn-block" id="buy-pro" type="button">Get ShiftReset Pro — $12</button>
+            <div class="price"><span class="price-cur">$</span>4.99</div>
+            <p class="price-sub">Less than one coffee. Yours forever, in every rotation.</p>
+            <button class="btn btn-primary btn-lg btn-block" id="buy-pro" type="button">Get ShiftReset Pro — $4.99</button>
             <p class="price-fine" id="buy-fine">One-time payment. Secure checkout opens in a new tab — no subscription, no recurring charge.</p>
             <p class="price-note" id="buy-note" hidden></p>
             <p class="price-free"><b>Free forever:</b> all four 5-minute resets and the Caffeine &amp; Light Calculator above.</p>
@@ -410,7 +512,7 @@
       <button class="btn btn-ghost" id="done-again" type="button">Run it again</button>
       <button class="btn btn-ghost" id="done-calc" type="button">Plan caffeine &amp; light →</button>
     </div>
-    <p class="done-pro">Want the full 30-day protocol? <a href="#pro" id="done-pro-link">See ShiftReset Pro — $12 →</a></p>
+    <p class="done-pro">Want the full 30-day protocol? <a href="#pro" id="done-pro-link">See ShiftReset Pro — $4.99 →</a></p>
   </div>
 </div>
 
@@ -421,5 +523,6 @@
 </noscript>
 
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

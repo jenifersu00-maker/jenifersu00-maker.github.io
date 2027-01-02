@@ -8,32 +8,34 @@
 (function (root) {
   'use strict';
 
+  // Ten Heavenly Stems — Romanized only (this app is English-only).
   var STEMS = [
-    { h: '甲', py: 'Jia',  el: 'Wood',  pol: 'Yang' },
-    { h: '乙', py: 'Yi',   el: 'Wood',  pol: 'Yin'  },
-    { h: '丙', py: 'Bing', el: 'Fire',  pol: 'Yang' },
-    { h: '丁', py: 'Ding', el: 'Fire',  pol: 'Yin'  },
-    { h: '戊', py: 'Wu',   el: 'Earth', pol: 'Yang' },
-    { h: '己', py: 'Ji',   el: 'Earth', pol: 'Yin'  },
-    { h: '庚', py: 'Geng', el: 'Metal', pol: 'Yang' },
-    { h: '辛', py: 'Xin',  el: 'Metal', pol: 'Yin'  },
-    { h: '壬', py: 'Ren',  el: 'Water', pol: 'Yang' },
-    { h: '癸', py: 'Gui',  el: 'Water', pol: 'Yin'  }
+    { py: 'Jia',  el: 'Wood',  pol: 'Yang' },
+    { py: 'Yi',   el: 'Wood',  pol: 'Yin'  },
+    { py: 'Bing', el: 'Fire',  pol: 'Yang' },
+    { py: 'Ding', el: 'Fire',  pol: 'Yin'  },
+    { py: 'Wu',   el: 'Earth', pol: 'Yang' },
+    { py: 'Ji',   el: 'Earth', pol: 'Yin'  },
+    { py: 'Geng', el: 'Metal', pol: 'Yang' },
+    { py: 'Xin',  el: 'Metal', pol: 'Yin'  },
+    { py: 'Ren',  el: 'Water', pol: 'Yang' },
+    { py: 'Gui',  el: 'Water', pol: 'Yin'  }
   ];
 
+  // Twelve Earthly Branches — Romanized name plus its animal.
   var BRANCHES = [
-    { h: '子', py: 'Zi',  animal: 'Rat',     el: 'Water' },
-    { h: '丑', py: 'Chou', animal: 'Ox',      el: 'Earth' },
-    { h: '寅', py: 'Yin', animal: 'Tiger',   el: 'Wood'  },
-    { h: '卯', py: 'Mao', animal: 'Rabbit',  el: 'Wood'  },
-    { h: '辰', py: 'Chen', animal: 'Dragon',  el: 'Earth' },
-    { h: '巳', py: 'Si',  animal: 'Snake',   el: 'Fire'  },
-    { h: '午', py: 'Wu',  animal: 'Horse',   el: 'Fire'  },
-    { h: '未', py: 'Wei', animal: 'Goat',    el: 'Earth' },
-    { h: '申', py: 'Shen', animal: 'Monkey',  el: 'Metal' },
-    { h: '酉', py: 'You', animal: 'Rooster', el: 'Metal' },
-    { h: '戌', py: 'Xu',  animal: 'Dog',     el: 'Earth' },
-    { h: '亥', py: 'Hai', animal: 'Pig',     el: 'Water' }
+    { py: 'Zi',   animal: 'Rat',     el: 'Water' },
+    { py: 'Chou', animal: 'Ox',      el: 'Earth' },
+    { py: 'Yin',  animal: 'Tiger',   el: 'Wood'  },
+    { py: 'Mao',  animal: 'Rabbit',  el: 'Wood'  },
+    { py: 'Chen', animal: 'Dragon',  el: 'Earth' },
+    { py: 'Si',   animal: 'Snake',   el: 'Fire'  },
+    { py: 'Wu',   animal: 'Horse',   el: 'Fire'  },
+    { py: 'Wei',  animal: 'Goat',    el: 'Earth' },
+    { py: 'Shen', animal: 'Monkey',  el: 'Metal' },
+    { py: 'You',  animal: 'Rooster', el: 'Metal' },
+    { py: 'Xu',   animal: 'Dog',     el: 'Earth' },
+    { py: 'Hai',  animal: 'Pig',     el: 'Water' }
   ];
 
   // Hidden stems (ji-jang-gan) by branch: [main, middle, residual]
@@ -111,9 +113,9 @@
   function pillarObj(stemIdx, branchIdx) {
     return {
       stem: stemIdx, branch: branchIdx,
-      stemH: STEMS[stemIdx].h, stemPy: STEMS[stemIdx].py,
+      stemPy: STEMS[stemIdx].py,
       stemEl: STEMS[stemIdx].el, stemPol: STEMS[stemIdx].pol,
-      branchH: BRANCHES[branchIdx].h, branchPy: BRANCHES[branchIdx].py,
+      branchPy: BRANCHES[branchIdx].py,
       branchAnimal: BRANCHES[branchIdx].animal, branchEl: BRANCHES[branchIdx].el,
       hidden: HIDDEN[branchIdx].map(function (i) { return STEMS[i].py; }),
       hiddenIdx: HIDDEN[branchIdx]
@@ -294,8 +296,8 @@
 
   function buildTodayReason(chart, t, rel, luckyEl) {
     var td = BRANCHES[t.branch].animal, te = STEMS[t.stem].el;
-    return "Today is a " + td + " day (" + STEMS[t.stem].py + " " + STEMS[t.stem].h +
-      ", " + te + "), which meets your " + chart.dmEl + " Day Master as " + rel.name +
+    return "Today is a " + td + " day (" + STEMS[t.stem].py + " " + STEMS[t.stem].pol +
+      " " + te + "), which meets your " + chart.dmEl + " Day Master as " + rel.name +
       ". Your chart leans on " + luckyEl + " to find its balance today.";
   }
 

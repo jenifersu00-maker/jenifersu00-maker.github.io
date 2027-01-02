@@ -3,40 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MindLeaf Studio — Printable Activity Sheet Generator for Memory Care &amp; Early Learning</title>
-<meta name="description" content="Generate and print high-contrast activity sheets in seconds: word match, calendar orientation, number patterns, alphabet tracing, counting and mazes. Free, no sign-up, US Letter &amp; A4, answer key included.">
-<meta name="theme-color" content="#0F172A">
+<title>MindLeaf Memory Care — Printable Cognitive Activity Sheets for Senior Living</title>
+<meta name="description" content="Generate and print high-contrast cognitive activity sheets for memory care in seconds: word match, calendar orientation, number patterns and daily reflection. Large print, all capitals, answer key included, US Letter &amp; A4. Free, no sign-up.">
+<meta name="theme-color" content="#0F3D33">
 <link rel="canonical" href="https://jenifersu00-maker.github.io/global-apps/activity-studio/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MindLeaf Studio">
-<meta property="og:title" content="MindLeaf Studio — Printable Activity Sheet Generator">
-<meta property="og:description" content="Pick an activity, choose a difficulty, print a crisp high-contrast sheet. Free in your browser — answer key included.">
+<meta property="og:site_name" content="MindLeaf Memory Care">
+<meta property="og:title" content="MindLeaf Memory Care — Printable Cognitive Activity Sheets">
+<meta property="og:description" content="Large-print activity sheets for memory care communities, day programs and caregivers. Pick an activity, print a crisp sheet, answer key included.">
 <meta property="og:url" content="https://jenifersu00-maker.github.io/global-apps/activity-studio/">
 <meta property="og:image" content="https://jenifersu00-maker.github.io/global-apps/activity-studio/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MindLeaf Studio — Printable Activity Sheet Generator">
-<meta name="twitter:description" content="Free printable activity sheets for senior memory care and kids early learning. Generate, print, done.">
+<meta name="twitter:title" content="MindLeaf Memory Care — Printable Cognitive Activity Sheets">
+<meta name="twitter:description" content="Free printable activity sheets for senior memory care. Large print, one clear task per page, answer key included.">
 <meta name="twitter:image" content="https://jenifersu00-maker.github.io/global-apps/activity-studio/assets/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23047857'/%3E%3Cpath d='M50 13c-18 0-32 8-32 24 0 6 2 10 4 13 5-11 12-18 23-23-9 6-16 13-20 25 15 1 27-9 27-26 0-5-1-9-2-13z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F3D33'/%3E%3Cpath d='M50 13c-18 0-32 8-32 24 0 6 2 10 4 13 5-11 12-18 23-23-9 6-16 13-20 25 15 1 27-9 27-26 0-5-1-9-2-13z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/inter-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/andika-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
 <style id="pageSizeStyle"></style>
 </head>
 <body>
 
 <a class="skip" href="#builder">Skip to the generator</a>
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="MindLeaf Studio home">
+    <a class="brand" href="#top" aria-label="MindLeaf Memory Care home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="20" height="20"><path d="M26 5c-10 0-18 5-18 14 0 3.5 1.2 6 2.4 7.6C13 20.4 17 15.6 23.6 12 18.8 16 15 20.6 12.6 27 21 28 29 21.5 29 12c0-2.8-.6-5.2-3-7z" fill="#fff"/></svg>
       </span>
       <span class="brand-text">
-        <span class="brand-name">MindLeaf Studio</span>
-        <span class="brand-by">by MM Studio Lab</span>
+        <span class="brand-name">MindLeaf <em>Memory Care</em></span>
+        <span class="brand-by">Memory care activity studio</span>
       </span>
     </a>
     <nav class="head-nav" aria-label="Main">
@@ -45,50 +46,97 @@
       <a href="#pro">Pro Pack</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="head-cta" href="#pro">Get Pro — $9.99</a>
+    <a class="head-cta" href="#pro">Get Pro — $4.99</a>
   </div>
 </header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="tk"><i></i>Word Match</span>
+    <span class="tk"><i></i>Calendar Orientation</span>
+    <span class="tk"><i></i>Number &amp; Pattern Sequence</span>
+    <span class="tk"><i></i>Daily Reflection</span>
+    <span class="tk"><i></i>Large print · all capitals</span>
+    <span class="tk"><i></i>One clear task per page</span>
+    <span class="tk"><i></i>Answer key for staff</span>
+    <span class="tk"><i></i>US Letter &amp; A4</span>
+  </div>
+</div>
 
 <main id="top">
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <span class="art-shape sh1"></span>
+      <span class="art-shape sh2"></span>
+      <span class="art-shape sh3"></span>
+      <span class="art-dot d1"></span>
+      <span class="art-dot d2"></span>
+      <span class="art-dot d3"></span>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker"><span class="k-sq k-navy"></span><span class="k-sq k-royal"></span><span class="k-sq k-emerald"></span><span class="k-sq k-coral"></span>Printable activity sheet generator</p>
-        <h1>A print-ready activity sheet in <span class="hl">ten seconds.</span></h1>
-        <p class="lede">For memory-care activity directors, teachers and parents. Pick an activity, choose a level, and print a crisp, high-contrast worksheet with a matching answer key. No sign-up. No apps. Nothing leaves your browser.</p>
+        <p class="kicker"><span class="k-sq k-pine"></span><span class="k-sq k-teal"></span><span class="k-sq k-copper"></span>Printable cognitive activity sheets</p>
+        <h1>A good hour together,<br>printed in <span class="hl">ten seconds.</span></h1>
+        <p class="subhook">Large-print activity sheets that start a real conversation &mdash; not a test, not a worksheet full of small print.</p>
+        <p class="lede">Built for memory care communities, day programs, activity directors and family caregivers. Choose one of four activities, set the level, and print a large-print sheet with a matching answer key. No sign-up, no apps, nothing leaves your browser.</p>
         <div class="hero-stats" role="list">
-          <div role="listitem"><b>8</b><span>activity types</span></div>
+          <div role="listitem"><b>4</b><span>activity types</span></div>
           <div role="listitem"><b>3</b><span>levels each</span></div>
           <div role="listitem"><b>2</b><span>paper sizes</span></div>
           <div role="listitem"><b>$0</b><span>to try</span></div>
         </div>
+        <ul class="badge-row" aria-label="Why it works">
+          <li><span class="bd-ic">✓</span>Large print · all capitals</li>
+          <li><span class="bd-ic">✓</span>Not a cognitive test</li>
+          <li><span class="bd-ic">✓</span>Answer key for staff</li>
+          <li><span class="bd-ic">✓</span>Nothing uploaded</li>
+        </ul>
       </div>
-      <aside class="aud-list" aria-label="Who it is for">
-        <div class="aud aud-senior">
-          <p class="aud-kicker">For activity directors &amp; caregivers</p>
-          <h2>Senior Memory Care</h2>
-          <p class="aud-copy">Large print, all capitals, one clear task per page. Built for orientation and gentle recall.</p>
-          <ul>
-            <li>Word Match</li>
-            <li>Calendar Orientation</li>
-            <li>Number &amp; Pattern Sequence</li>
-            <li>Daily Reflection</li>
-          </ul>
+      <aside class="hero-stack" aria-label="What the sheets look like">
+        <figure class="hero-photo">
+          <img src="assets/img/hero-care.jpg" width="1344" height="756" alt="A smiling senior woman and her caregiver looking at a large-print activity sheet together at a sunlit table" fetchpriority="high">
+          <figcaption>One page, one clear task, and a conversation to go with it.</figcaption>
+        </figure>
+        <div class="float-card fc-1">
+          <p class="fc-tag">Word Match · Easy</p>
+          <p class="fc-line"><b>1</b> RAIN <span class="fc-box"></span></p>
+          <p class="fc-line"><b>2</b> BREAD <span class="fc-box"></span></p>
+          <p class="fc-line"><b>3</b> CUP <span class="fc-box"></span></p>
         </div>
-        <div class="aud aud-kids">
-          <p class="aud-kicker">For teachers, parents &amp; tutors</p>
-          <h2>Kids Early Learning</h2>
-          <p class="aud-copy">Big shapes, wide spacing and letters made for little hands. Ages 3 to 7.</p>
-          <ul>
-            <li>Counting Match</li>
-            <li>Alphabet Tracing</li>
-            <li>Simple Maze</li>
-            <li>Shape Patterns</li>
-          </ul>
+        <div class="stack-note">
+          <span class="sn-k">Designed for</span>
+          <span class="sn-v">Activity directors &amp; caregivers</span>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- WHAT IT LOOKS LIKE -->
+  <section class="shots">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Real sheets, real sessions</p>
+          <h2 class="sec-title">Print. Sit down. Talk.</h2>
+        </div>
+        <p class="sec-note">Every sheet prints in black on white</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot rv">
+          <img src="assets/img/care-match.jpg" width="1200" height="675" alt="A senior woman smiling at a large-print word matching sheet with pictures of apples and flowers, her caregiver beside her" loading="lazy">
+          <figcaption>Word Match <span>familiar pairs</span></figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="assets/img/care-table.jpg" width="1152" height="864" alt="An older father and his daughter sharing a large printed calendar page and memory cards at a kitchen table" loading="lazy">
+          <figcaption>Calendar &amp; memory <span>today, together</span></figcaption>
+        </figure>
+        <figure class="shot rv">
+          <img src="assets/img/care-bundle.jpg" width="1152" height="864" alt="A stack of printed large-print activity worksheets on a wooden table with a pencil and reading glasses" loading="lazy">
+          <figcaption>A week of sessions <span>print a batch</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -107,26 +155,12 @@
         <!-- CONTROLS -->
         <div class="controls" aria-label="Worksheet settings">
           <div class="fieldset">
-            <p class="fs-label"><span class="fs-num">1</span>Who is it for?</p>
-            <div class="mode-grid" id="modeGroup" role="group" aria-label="Audience">
-              <button type="button" class="mode-card is-active" data-mode="senior" aria-pressed="true">
-                <span class="mode-name">Senior Memory Care</span>
-                <span class="mode-sub">Orientation, recall &amp; calm reflection</span>
-              </button>
-              <button type="button" class="mode-card" data-mode="kids" aria-pressed="false">
-                <span class="mode-name">Kids Early Learning</span>
-                <span class="mode-sub">Counting, letters, mazes &amp; patterns</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="fieldset">
-            <p class="fs-label"><span class="fs-num">2</span>Pick an activity</p>
+            <p class="fs-label"><span class="fs-num">1</span>Pick an activity</p>
             <div class="act-grid" id="actGroup" role="group" aria-label="Activity type"></div>
           </div>
 
           <div class="fieldset">
-            <p class="fs-label"><span class="fs-num">3</span>Difficulty</p>
+            <p class="fs-label"><span class="fs-num">2</span>Difficulty</p>
             <div class="seg" id="diffGroup" role="group" aria-label="Difficulty">
               <button type="button" class="seg-btn is-active" data-diff="easy" aria-pressed="true">Easy</button>
               <button type="button" class="seg-btn" data-diff="medium" aria-pressed="false">Medium</button>
@@ -136,7 +170,7 @@
           </div>
 
           <div class="fieldset">
-            <p class="fs-label"><span class="fs-num">4</span>Paper size</p>
+            <p class="fs-label"><span class="fs-num">3</span>Paper size</p>
             <div class="seg" id="paperGroup" role="group" aria-label="Paper size">
               <button type="button" class="seg-btn is-active" data-paper="letter" aria-pressed="true">US Letter</button>
               <button type="button" class="seg-btn" data-paper="a4" aria-pressed="false">A4</button>
@@ -144,14 +178,14 @@
           </div>
 
           <div class="fieldset fieldset-last">
-            <p class="fs-label"><span class="fs-num">5</span>Header details <span class="fs-opt">optional</span></p>
+            <p class="fs-label"><span class="fs-num">4</span>Header details <span class="fs-opt">optional</span></p>
             <div class="inp-grid">
               <div class="inp-full">
                 <label class="inp-label" for="inTitle">Sheet title</label>
                 <input class="inp" id="inTitle" type="text" maxlength="48" autocomplete="off" placeholder="Default title">
               </div>
               <div>
-                <label class="inp-label" for="inName">Name</label>
+                <label class="inp-label" for="inName">Resident name</label>
                 <input class="inp" id="inName" type="text" maxlength="34" autocomplete="off" placeholder="Optional">
               </div>
               <div>
@@ -162,8 +196,8 @@
             <p class="fs-hint" id="dateHint">The calendar sheet uses this date. Blank uses today.</p>
           </div>
 
-          <button type="button" class="btn btn-royal btn-block btn-generate" id="generateBtn">
-            Generate worksheet <span aria-hidden="true">→</span>
+          <button type="button" class="btn btn-teal btn-block btn-generate" id="generateBtn">
+            <span class="bg-label">Generate worksheet</span> <span aria-hidden="true">→</span>
           </button>
           <p class="gen-note">Every click builds a fresh, randomized sheet. Print as many as you like.</p>
         </div>
@@ -173,7 +207,7 @@
           <div class="preview-bar">
             <div class="pv-status">
               <span class="live" aria-hidden="true"></span>Live preview
-              <span class="pv-chip" id="pvChip">SENIOR · WORD MATCH · EASY · US LETTER</span>
+              <span class="pv-chip" id="pvChip">WORD MATCH · EASY · US LETTER</span>
             </div>
             <div class="pv-actions">
               <label class="ak-toggle" for="akToggle">
@@ -181,7 +215,7 @@
                 <span class="ak-switch" aria-hidden="true"></span>
                 <span>Answer key</span>
               </label>
-              <button type="button" class="btn btn-emerald btn-print" id="printBtn">
+              <button type="button" class="btn btn-pine btn-print" id="printBtn">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12v4H6zM4 7h16a2 2 0 0 1 2 2v6h-5v5H7v-5H2V9a2 2 0 0 1 2-2zm5 8v4h6v-4z" fill="currentColor"/></svg>
                 Print / Save as PDF
               </button>
@@ -215,20 +249,20 @@
         </div>
       </div>
       <ol class="how-grid">
-        <li class="how-step how-royal">
+        <li class="how-step how-teal">
           <span class="how-num">01</span>
-          <h3>Pick a mode &amp; activity</h3>
-          <p>Choose Senior Memory Care or Kids Early Learning, then the activity that fits the moment.</p>
+          <h3>Pick the activity</h3>
+          <p>Word Match, Calendar Orientation, Number &amp; Pattern Sequence or Daily Reflection — one clear task per page.</p>
         </li>
-        <li class="how-step how-emerald">
+        <li class="how-step how-copper">
           <span class="how-num">02</span>
           <h3>Set level, paper &amp; details</h3>
-          <p>Easy, Medium or Hard. US Letter or A4. Add a name, a date or a custom title if you want one.</p>
+          <p>Easy, Medium or Hard. US Letter or A4. Add a resident name, a date or a group title for the session.</p>
         </li>
-        <li class="how-step how-coral">
+        <li class="how-step how-sage">
           <span class="how-num">03</span>
           <h3>Generate, check &amp; print</h3>
-          <p>Flip on the answer key for staff or caregivers, then print or save a PDF. Each click makes a new sheet.</p>
+          <p>Flip on the answer key for staff or family, then print or save a PDF. Each click makes a new sheet.</p>
         </li>
       </ol>
     </div>
@@ -238,28 +272,28 @@
   <section class="pro-sec" id="pro">
     <div class="wrap pro-grid">
       <div class="pro-copy">
-        <p class="pro-kicker">Pro Activity Pack</p>
-        <h2 class="pro-title">30+ seasonal packs.<br>One payment. <span>$9.99.</span></h2>
-        <p class="pro-lede">The free generator gives you fresh single sheets every day. The Pro Pack adds the full seasonal library and unlocks commercial use for your community, clinic or classroom.</p>
+        <p class="pro-kicker">Memory Care Pro Pack</p>
+        <h2 class="pro-title">30+ seasonal packs.<br>One payment. <span>$4.99.</span></h2>
+        <p class="pro-lede">The free generator gives you fresh single sheets every day. The Pro Pack adds the full seasonal and reminiscence library for your community, program or household — plus permission for professional use.</p>
         <ul class="pro-list">
-          <li>30+ seasonal packs — New Year, Valentine's, Spring, Summer, Fall, Holidays and more</li>
-          <li>Every activity in all three difficulty levels</li>
-          <li>Print-ready US Letter and A4 files</li>
-          <li>Unlimited commercial use in senior living, day programs, therapy and classrooms</li>
+          <li>30+ packs — New Year, Spring, Summer, Fall, Winter Holidays, Music &amp; Memory, Garden, Kitchen and more</li>
+          <li>Every activity in all three levels, print-ready for US Letter and A4</li>
+          <li>Reminiscence and conversation cards for one-to-one sessions</li>
+          <li>Unlimited use inside your community, day program, clinic or home</li>
           <li>Free updates as new packs are added — no subscription</li>
         </ul>
         <div class="pro-cta-row">
-          <a class="btn btn-coral btn-pro" id="proBtn" href="#pro" role="button">Get the Pro Pack — $9.99</a>
+          <a class="btn btn-copper btn-pro" id="proBtn" href="#pro" role="button">Get the Pro Pack — $4.99</a>
           <span class="pro-cta-note" id="proNote">One-time payment · Instant access · No subscription</span>
         </div>
       </div>
       <div class="pro-packs" aria-label="Seasonal packs included">
         <p class="packs-title">Inside the pack library</p>
         <ul class="pack-grid">
-          <li>New Year</li><li>Winter Warm-Up</li><li>Valentine's Day</li><li>Spring Garden</li>
-          <li>St. Patrick's Day</li><li>Easter</li><li>Mother's Day</li><li>Father's Day</li>
-          <li>Summer Sun</li><li>Back to School</li><li>Fall Harvest</li><li>Halloween</li>
-          <li>Thanksgiving</li><li>Winter Holidays</li><li>Family &amp; Home</li><li>Everyday Classics</li>
+          <li>New Year</li><li>Winter Warm-Up</li><li>Spring Garden</li><li>Summer Porch</li>
+          <li>Fall Harvest</li><li>Winter Holidays</li><li>Music &amp; Memory</li><li>Kitchen Table</li>
+          <li>Familiar Faces</li><li>Travel &amp; Home</li><li>Garden &amp; Birds</li><li>Everyday Classics</li>
+          <li>Sunday Dinner</li><li>Radio Days</li><li>Family &amp; Home</li><li>Quiet Mornings</li>
         </ul>
         <p class="packs-more">…and 14+ more packs inside.</p>
       </div>
@@ -278,7 +312,11 @@
       <div class="faq-list">
         <details open>
           <summary>Is the generator really free?</summary>
-          <p>Yes. Every activity on this page can be generated and printed without an account or a payment. The Pro Activity Pack is a separate one-time upgrade for seasonal packs and commercial use.</p>
+          <p>Yes. All four activities on this page can be generated and printed without an account or a payment. The Pro Pack is a separate one-time upgrade for the seasonal and reminiscence library.</p>
+        </details>
+        <details>
+          <summary>Is this a cognitive assessment or a screening test?</summary>
+          <p>No. These are enrichment and conversation activities, not a test, a diagnosis or a substitute for clinical assessment. Nothing on the page scores, grades or evaluates a person. Use them the way you would use a puzzle page — for company, orientation and a good hour.</p>
         </details>
         <details>
           <summary>Do I need an account or an email address?</summary>
@@ -293,8 +331,8 @@
           <p>Press <b>Print / Save as PDF</b>, then pick <b>Save as PDF</b> as the destination in the print dialog. Keep margins at None or Default and turn off headers and footers for a clean page.</p>
         </details>
         <details>
-          <summary>Can I use the sheets in my care community or classroom?</summary>
-          <p>Free sheets are made for personal, family, classroom and program use — print as many copies as you need for the people you care for. The Pro Pack adds unlimited commercial use, such as resale-ready activity kits and paid workshops.</p>
+          <summary>Can I print for my community or day program?</summary>
+          <p>Free sheets are made for personal, family and program use — print as many copies as you need for the people you care for. The Pro Pack adds unlimited professional use and the full seasonal library.</p>
         </details>
         <details>
           <summary>Which paper size should I choose?</summary>
@@ -308,8 +346,8 @@
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
-      <p class="foot-brand">MindLeaf Studio <span>by MM Studio Lab</span></p>
-      <p class="foot-copy">Printable activity sheets for memory care and early learning. Built to print clean on any home or office printer.</p>
+      <p class="foot-brand">MindLeaf Memory Care <span>by MM Studio Lab</span></p>
+      <p class="foot-copy">Printable cognitive activity sheets for memory care, day programs and caregivers. Built to print clean on any home or office printer.</p>
     </div>
     <div class="foot-links">
       <a href="#builder">Generator</a>
@@ -319,11 +357,12 @@
     </div>
   </div>
   <div class="wrap foot-base">
-    <p>© 2027 MindLeaf Studio. All rights reserved.</p>
-    <p>Worksheets are for general enrichment and are not medical advice or a diagnostic tool.</p>
+    <p>© 2027 MindLeaf Memory Care. All rights reserved.</p>
+    <p>Sheets are for general enrichment and are not medical advice, a diagnosis or a cognitive screening tool.</p>
   </div>
 </footer>
 
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/app.js"></script>
