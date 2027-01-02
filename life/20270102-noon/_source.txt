@@ -1,0 +1,237 @@
+<style>.post-body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:#1e293b}
+.post-body p.pa{font-size:16.5px;line-height:1.92;color:#1e293b;margin:0 0 18px;text-align:justify;text-wrap:pretty}
+.post-body p.big{font-size:18px;line-height:1.82;font-weight:800;color:#0F172A;margin:0 0 24px;text-align:justify;text-wrap:pretty}
+.post-body h2.hk{color:#0F172A;font-size:21px;font-weight:800;letter-spacing:-0.5px;line-height:1.5;margin:44px 0 16px;padding:0 0 10px;border-bottom:3px solid #0891B2;text-wrap:pretty}
+.post-body h2.hk .hn{display:inline-block;background:#0891B2;color:#ffffff;font-size:12.5px;font-weight:800;line-height:1.3;padding:3px 8px;border-radius:6px;margin-right:8px;letter-spacing:0;vertical-align:2px}
+.post-body .k3{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 26px}
+.post-body .k3 .kc{flex:1 1 100%;min-width:0;box-sizing:border-box;border:2px solid #0891B2;border-radius:14px;padding:12px 14px;background:#ECFEFF}
+.post-body .k3 .kc .ks{font-size:12.5px;font-weight:800;color:#0E7490;letter-spacing:0.2px;margin:0 0 3px;line-height:1.4}
+.post-body .k3 .kc .kv{font-size:19px;font-weight:900;color:#0F172A;letter-spacing:-0.4px;margin:0 0 3px;line-height:1.4}
+.post-body .k3 .kc .kd{font-size:13.5px;font-weight:600;color:#334155;line-height:1.6;margin:0}
+.post-body .k3 .kc.k2{border-color:#059669;background:#ECFDF5}
+.post-body .k3 .kc.k2 .ks{color:#047857}
+.post-body .k3 .kc.k3c{border-color:#E11D48;background:#FFF1F2}
+.post-body .k3 .kc.k3c .ks{color:#BE123C}</style>
+<style>.post-body table.tb{border-collapse:collapse;border:1px solid #93C5FD;border-spacing:0;font-size:13.5px;margin:20px 0 26px;width:100%;background:#ffffff;padding:0 !important}
+.post-body table.tb th{background:#0F172A;color:#ffffff;font-size:13px;font-weight:800;padding:11px 6px;text-align:center;border:1px solid #1E3A8A;line-height:1.45}
+.post-body table.tb td{border:1px solid #BFDBFE;padding:11px 7px;text-align:center;color:#1e293b;font-size:13px;line-height:1.6;overflow-wrap:break-word}
+.post-body table.tb td.k{font-weight:700;background:#EFF6FF;color:#0F172A}
+.post-body table.tb td.l{text-align:left}
+.post-body table.tb td.em{font-weight:800;color:#047857}
+.post-body table.tb td.hl{font-weight:800;color:#1D4ED8}
+.post-body table.tb td.cr{font-weight:800;color:#BE123C}
+.post-body table.tb.sm{font-size:12.5px}
+.post-body table.tb.sm th{font-size:12px;padding:9px 3px}
+.post-body table.tb.sm td{font-size:12px;padding:9px 3px}
+.post-body ul.ck{list-style:none;margin:16px 0 24px;padding:14px 16px;background:#ECFDF5;border:1px solid #6EE7B7;border-radius:12px}
+.post-body ul.ck li{position:relative;font-size:15.5px;line-height:1.82;margin:0 0 8px;padding:0 0 0 1.35em;text-indent:-1.25em;color:#064E3B;text-wrap:pretty}
+.post-body ul.ck li::before{content:"\2713";font-weight:800;color:#059669;margin-right:0.35em}
+.post-body ul.ck li:last-child{margin-bottom:0}
+.post-body .warn{margin:20px 0 26px;padding:14px 16px;background:#FFF1F2;border:1px solid #FDA4AF;border-radius:12px;font-size:14.5px;line-height:1.85;color:#881337}
+.post-body .warn .wt{font-size:13.5px;font-weight:800;color:#BE123C;margin:0 0 6px}
+.post-body .warn p{margin:0 0 8px;font-size:14.5px;line-height:1.82}
+.post-body .ntb{margin:20px 0 26px;padding:14px 16px;background:#ECFEFF;border:1px dashed #67E8F9;border-radius:12px;font-size:14.5px;line-height:1.85;color:#155E75}
+.post-body .ntb .ntt{font-size:13.5px;font-weight:800;color:#0E7490;margin:0 0 6px}
+.post-body .ntb p{margin:0 0 8px;font-size:14.5px;line-height:1.82}
+.post-body .qa{margin:0 0 12px;padding:12px 14px;border-left:4px solid #0891B2;background:#F0FDFF;border-radius:0 10px 10px 0}
+.post-body .qa .qt{font-size:16px;font-weight:800;color:#0F172A;margin:0 0 5px;line-height:1.62;text-wrap:pretty}
+.post-body .qa .qt::before{content:"Q.";color:#0E7490;margin-right:5px;font-weight:800}
+.post-body .qa .at{font-size:15.5px;line-height:1.86;margin:0;color:#1e293b;text-wrap:pretty}
+.post-body .qa .at::before{content:"A.";color:#1D4ED8;margin-right:5px;font-weight:800}
+.post-body .sum{margin:24px 0 26px;padding:17px 18px;background:#0F172A;border-radius:14px;font-size:16px;line-height:1.85;color:#ffffff;font-weight:600;text-wrap:pretty}
+.post-body .sum .st{display:block;font-size:13px;font-weight:800;color:#67E8F9;margin:0 0 7px;letter-spacing:0.5px}
+.post-body figure.fg{margin:0 0 30px}
+.post-body figure.fg img{width:100%;height:auto;border-radius:2px}
+.post-body figure.fg figcaption{margin-top:18px;font-size:13px;color:#64748b;white-space:pre-line;text-wrap:pretty}
+.post-body .src{font-size:13.5px;line-height:1.8;color:#475569;margin:0 0 14px}
+.post-body .bt{font-size:16.5px;font-weight:800;color:#0F172A;margin:34px 0 10px;line-height:1.6}
+.post-body .coup{margin:0 0 20px;padding:14px 16px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;font-size:15.5px;line-height:1.8;text-wrap:pretty}
+.post-body .disc{font-size:12.5px;color:#64748b;line-height:1.7;margin:0 0 18px}
+.post-body strong{font-weight:700;color:#0F172A}
+.post-body a{color:#1D4ED8;text-decoration:underline}
+@media (max-width:340px){.post-body table.tb{font-size:12px}.post-body table.tb th{font-size:11.5px;padding:8px 3px}.post-body table.tb td{font-size:11.5px;padding:8px 3px}}</style>
+<style>body.item-view .post-body p.pa.pa.pa:not(.src):not(.big):not(.bt):not(.disc),body.item-view .post-body p.big.big.big.big.big,body.item-view .post-body ul.ck li,.item-view .post-body .warn,.item-view .post-body .ntb,.item-view .post-body .qa .qt.qt.qt.qt.qt,.item-view .post-body .qa .at.at.at.at.at,.item-view .post-body .sum,.item-view .post-body .k3 .kc .ks.ks.ks.ks.ks,.item-view .post-body .k3 .kc .kv.kv.kv.kv.kv,.item-view .post-body .k3 .kc .kd.kd.kd.kd.kd,.item-view .post-body table.tb td,.item-view .post-body table.tb th,.item-view .post-body h2.hk,.item-view .post-body .coup{word-break:keep-all !important}
+body.item-view .post-body .warn.warn.warn.warn.warn p:not(.wt),body.item-view .post-body .ntb.ntb.ntb.ntb.ntb p:not(.ntt){word-break:keep-all !important}
+body.item-view .post-body .k3 .kc.kc.kc.kc.kc{border:2px solid #0891B2 !important;box-sizing:border-box !important}
+body.item-view .post-body .k3 .kc.k2.k2.k2.k2{border-color:#059669 !important;background:#ECFDF5 !important}
+body.item-view .post-body .k3 .kc.k3c.k3c.k3c.k3c{border-color:#E11D48 !important;background:#FFF1F2 !important}
+.item-view .post-body table.tb{border:1px solid #93C5FD !important}
+.item-view .post-body table.tb th{border:1px solid #1E3A8A !important;background:#0F172A !important;color:#ffffff !important}
+.item-view .post-body table.tb td{border:1px solid #BFDBFE !important}
+.item-view .post-body table.tb td.k{background:#EFF6FF !important;color:#0F172A !important}
+.item-view .post-body h2.hk{color:#0F172A !important;background:transparent !important;border:0 !important;border-bottom:3px solid #0891B2 !important;border-radius:0 !important}
+.item-view .post-body .qa{background:#F0FDFF !important;border-left:4px solid #0891B2 !important}
+.item-view .post-body .warn{background:#FFF1F2 !important;border:1px solid #FDA4AF !important}
+.item-view .post-body .ntb{background:#ECFEFF !important;border:1px dashed #67E8F9 !important}
+.item-view .post-body .sum{background:#0F172A !important;border:0 !important;color:#ffffff !important}
+.item-view .post-body .sum .st{color:#67E8F9 !important}
+.item-view .post-body ul.ck{background:#ECFDF5 !important;border:1px solid #6EE7B7 !important}
+.item-view .post-body .coup{background:#EFF6FF !important;border:1px solid #BFDBFE !important}
+.item-view .post-body .k3 .kc .ks{color:#0E7490 !important}
+.item-view .post-body .k3 .kc.k2 .ks{color:#047857 !important}
+.item-view .post-body .k3 .kc.k3c .ks{color:#BE123C !important}</style>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/cover.jpg" alt="청년일자리도약장려금 2년 최대 1,800만 원 비수도권 수도권 480만 원 카드뉴스 표지"><figcaption>
+
+자료: 고용노동부 카드뉴스(2026. 12. 15.), 재정경제부 「2027년부터 이렇게 달라집니다」 p.181을 바탕으로 생활실무노트 제작</figcaption></figure>
+<p class="pa">2027년 1월 1일부터 청년일자리도약장려금의 지원 대상과 금액이 크게 넓어진다.</p>
+<p class="pa">지방 중소·중견기업에 정규직으로 취업한 청년은 2년 동안 최대 1,800만 원을 받는다.</p>
+<p class="pa">2026년까지 비수도권 청년 몫이 2년 480만~720만 원이었으니 두 배 넘게 늘었다.</p>
+<p class="pa">청년 몫이 없던 수도권에도 2년 480만 원이 새로 생겼다.</p>
+<p class="pa">청년을 정규직으로 채용한 회사도 1년 동안 최대 720만 원을 받는다.</p>
+<p class="pa">건설·조선업에 취업하면 2년 600만 원이 더해진다.</p>
+<p class="pa">다만 신청은 청년이 아니라 회사가 먼저 시작한다.</p>
+<p class="pa">2027년 사업은 고용노동부 공고상 1월 25일부터 수행할 예정이고, 세부 기준을 담은 2027년 사업운영지침은 아직 공고 전이다.</p>
+<p class="pa">지금 확인되는 금액과 요건, 일정, 아직 정해지지 않은 부분을 나눠 정리한다.</p>
+<div class="k3"><div class="kc"><p class="ks">비수도권 청년 · 2년</p><p class="kv">1,440~1,800만 원</p><p class="kd">중소·중견기업 정규직 취업 · 대기업 제외</p></div><div class="kc k2"><p class="ks">수도권 청년 · 2년</p><p class="kv">480만 원</p><p class="kd">2027년 신설 · 요건을 채운 청년만</p></div><div class="kc k3c"><p class="ks">채용 기업 · 1년</p><p class="kv">720만 원</p><p class="kd">졸업자 채용 정부인증기업·중견기업은 +360만 원</p></div></div>
+<h2 class="hk"><span class="hn">01</span>청년일자리도약장려금 한눈에</h2>
+<p class="pa">청년일자리도약장려금은 청년을 정규직으로 채용한 기업과 그 청년을 함께 지원하는 사업이다.</p>
+<p class="pa">2022년에 시작했고, 2027년에는 지원 금액과 대상을 크게 넓혔다.</p>
+<p class="pa">고용노동부 카드뉴스와 재정경제부 책자, 공고에 적힌 내용은 아래와 같다.</p>
+<table class="tb"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td class="k">사업 이름</td><td class="l">청년일자리도약장려금</td></tr><tr><td class="k">청년 지원금</td><td class="l">비수도권 2년 1,440~1,800만 원 · 수도권 2년 480만 원</td></tr><tr><td class="k">기업 지원금</td><td class="l">1년간 최대 720만 원 (비수도권 대기업 360만 원)</td></tr><tr><td class="k">추가 지원</td><td class="l">건설·조선 청년 2년 600만 원 · 졸업자 채용 기업 1년 360만 원</td></tr><tr><td class="k">지원 규모</td><td class="l">2027년 16만 명</td></tr><tr><td class="k">시행일</td><td class="l">2027년 1월 1일 (사업 수행은 1월 25일 예정)</td></tr><tr><td class="k">신청처</td><td class="l">고용24 (회사가 참여 신청, 청년은 그다음)</td></tr><tr><td class="k">문의</td><td class="l">고용노동부 고객상담센터 1350</td></tr></tbody></table>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/moel-card.jpg" alt="고용노동부 카드뉴스 2027 국민예산 청년일자리도약장려금"><figcaption>
+
+화면: 고용노동부 카드뉴스 「[2027 국민예산] 청년일자리도약장려금」(2026. 12. 15.)</figcaption></figure>
+<p class="pa">카드뉴스는 회사에 취업한 청년이 2년간 최대 1,800만 원을, 나를 채용한 회사가 1년간 최대 720만 원을 받는다고 안내한다.</p>
+<p class="pa">1,800만 원은 비수도권 기준이고 수도권은 최대 480만 원이다.</p>
+<p class="pa">1,800만 원을 24개월로 나누면 한 달에 75만 원꼴이다.</p>
+<p class="pa">480만 원은 한 달에 20만 원꼴이다.</p>
+<h2 class="hk"><span class="hn">02</span>2026년과 달라지는 세 가지</h2>
+<p class="pa">가장 큰 변화는 비수도권 청년 몫이 두 배 넘게 늘어난 점이다.</p>
+<p class="pa">2026년에는 2년 동안 480만~720만 원이었는데 2027년에는 1,440만~1,800만 원이 된다.</p>
+<p class="pa">두 번째는 수도권 청년 몫이 새로 생긴 점이다.</p>
+<p class="pa">세 번째는 졸업자를 채용한 기업과 건설·조선업 취업 청년에 대한 추가 지원이다.</p>
+<table class="tb sm"><thead><tr><th>구분</th><th>2026년</th><th>2027년</th></tr></thead><tbody><tr><td class="k">비수도권 청년 (2년)</td><td>480~720만 원</td><td class="hl">1,440~1,800만 원</td></tr><tr><td class="k">수도권 청년 (2년)</td><td>없음</td><td class="em">480만 원</td></tr><tr><td class="k">채용 기업 (1년)</td><td>최대 720만 원</td><td class="hl">최대 720만 원<br>(대기업 360만 원)</td></tr><tr><td class="k">졸업자 채용 기업</td><td>없음</td><td class="em">정부인증기업·중견기업 등<br>1년 360만 원 추가</td></tr><tr><td class="k">건설·조선 취업 청년</td><td>없음</td><td class="em">2년 600만 원 추가</td></tr></tbody></table>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/korea-2.jpg" alt="2027년 달라지는 청년일자리도약장려금 핵심 3가지 카드뉴스"><figcaption>
+
+화면: 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.)</figcaption></figure>
+<p class="pa">고용노동부 카드뉴스는 핵심을 세 가지로 묶었다.</p>
+<p class="pa">청년 근속 지원 확대, 졸업자 채용 기업 추가 지원, 건설·조선업 청년 추가 지원이다.</p>
+<p class="pa">2027년 지원 규모는 16만 명이다.</p>
+<p class="pa">2026년 11월까지 11만 7,000명을 지원했으니 4만 명 넘게 늘어난다.</p>
+<h2 class="hk"><span class="hn">03</span>청년 지원금: 지역별 금액</h2>
+<p class="pa">청년이 직접 받는 돈은 회사가 있는 지역과 업종에 따라 달라진다.</p>
+<p class="pa">본인이 사는 곳이 아니라 회사 소재지를 기준으로 본다.</p>
+<p class="pa">비수도권은 2년 동안 1,440만~1,800만 원, 수도권은 2년 480만 원이다.</p>
+<p class="pa">고용노동부 카드뉴스는 1년 기준으로 비수도권 최대 900만 원, 수도권 최대 240만 원이라고 안내한다.</p>
+<table class="tb sm"><thead><tr><th>구분</th><th>비수도권</th><th>수도권</th></tr></thead><tbody><tr><td class="k">일반 청년 (2년)</td><td class="hl">1,440~1,800만 원</td><td class="em">480만 원</td></tr><tr><td class="k">1년 기준</td><td>최대 900만 원</td><td>최대 240만 원</td></tr><tr><td class="k">건설·조선 (2년)</td><td class="em">+600만 원</td><td class="em">+600만 원</td></tr><tr><td class="k">건설·조선 1년 기준</td><td>최대 1,200만 원</td><td>최대 540만 원</td></tr><tr><td class="k">대기업 취업 청년</td><td>제외</td><td>제외</td></tr></tbody></table>
+<p class="pa">건설·조선업에 취업하면 2년 600만 원이 더 붙는다.</p>
+<p class="pa">비수도권에서 건설·조선업에 취업하면 2년 동안 최대 2,400만 원이 된다.</p>
+<p class="pa">수도권에서 건설·조선업에 취업하면 최대 1,080만 원이다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/korea-3.jpg" alt="청년 근속 지원 비수도권 1년 최대 900만 원 수도권 1년 최대 240만 원 카드뉴스"><figcaption>
+
+화면: 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.)</figcaption></figure>
+<p class="pa">비수도권 금액이 1,440만 원과 1,800만 원으로 나뉘는 세부 기준은 아직 공개되지 않았다.</p>
+<p class="pa">2027년 사업운영지침이 나와야 확정된다.</p>
+<p class="pa">대기업에 취업한 청년은 청년 지원금에서 빠진다.</p>
+<p class="pa">비수도권 대기업에 직무역량 프로그램 수료 청년이 채용되면 회사 몫 360만 원만 지원된다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/workers.jpg" alt="서울 거리를 걷는 젊은 직장인 세 명"><figcaption>
+
+사진: Pexels (서울)</figcaption></figure>
+<h2 class="hk"><span class="hn">04</span>기업 지원금: 채용하면 1년 720만 원</h2>
+<p class="pa">청년을 정규직으로 채용하고 6개월 이상 고용을 유지한 회사에는 기업 지원금이 나온다.</p>
+<p class="pa">일반 기업은 1년 동안 최대 720만 원, 비수도권 대기업은 360만 원이다.</p>
+<p class="pa">졸업자를 채용한 정부인증기업이나 중견기업 등은 1년 동안 360만 원을 더 받는다.</p>
+<p class="pa">졸업자 채용 기업의 지원금을 합치면 1년 최대 1,080만 원이 된다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/korea-5.jpg" alt="졸업자 채용 기업 지원 1년 최대 1,080만 원 카드뉴스"><figcaption>
+
+화면: 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.)</figcaption></figure>
+<p class="pa">기업 지원금은 회사 통장으로 들어가고, 청년 지원금은 청년 본인 계좌로 들어간다.</p>
+<p class="pa">두 돈은 따로 신청하고 따로 받는다.</p>
+<p class="pa">2027년부터는 직무역량 프로그램을 수료한 청년을 채용한 수도권 중소·중견기업과 비수도권 대기업도 기업 지원금 대상이 된다.</p>
+<p class="pa">직무역량 프로그램은 K-뉴딜 아카데미, K-디지털 트레이닝, 일경험처럼 정부가 지원하는 훈련이다.</p>
+<p class="pa">이런 훈련을 찾는다면 <a href="https://foodywomen98.blogspot.com/2026/12/ai-2-500.html">국민내일배움카드 2027</a> 글에서 훈련과정과 지원 한도를 확인할 수 있다.</p>
+<h2 class="hk"><span class="hn">05</span>자격: 회사와 청년이 함께 채워야 한다</h2>
+<p class="pa">지원 대상은 청년을 정규직으로 채용한 회사와 그 청년이다.</p>
+<p class="pa">회사는 고용보험 피보험자 수 5인 이상인 우선지원대상기업 등이어야 한다.</p>
+<p class="pa">지식서비스·문화콘텐츠·신재생에너지 산업, 청년창업기업, 미래유망기업, 지역주력산업, 고용위기지역 소재 기업, 특별고용지원업종 기업은 1인 이상이어도 된다.</p>
+<p class="pa">지원 요건은 정규직 채용 후 6개월 이상 고용 유지, 주 28시간 이상 근로, 최저임금 이상 지급, 고용보험 가입, 월평균 급여 450만 원 이하 등이다.</p>
+<p class="pa">2027년 최저임금은 시간급 10,700원, 월 209시간 기준 2,236,300원이다.</p>
+<p class="pa">수도권과 비수도권은 청년을 보는 기준이 다르다.</p>
+<table class="tb sm"><thead><tr><th>구분</th><th>수도권</th><th>비수도권</th></tr></thead><tbody><tr><td class="k l">청년 요건</td><td>취업애로청년, 직무역량 프로그램 수료 청년 등</td><td>중소·중견기업에 취업한 모든 청년</td></tr><tr><td class="k l">회사 요건</td><td>우선지원대상기업·중견기업</td><td>우선지원대상기업·중견기업<br>(대기업은 직무역량 수료 청년 채용 시 360만 원)</td></tr></tbody></table>
+<p class="pa">취업애로청년은 만 15~34세로 4개월 이상 실업 상태이거나 고졸 이하인 청년 등이다.</p>
+<p class="pa">고용노동부는 12월 7일 설명자료에서 수도권 대상을 신규 졸업자, 4개월 이상 구직 청년, 직무역량 프로그램 수료 청년 등으로 안내했다.</p>
+<p class="pa">문서마다 표현이 조금씩 달라 2027년 사업운영지침에서 최종 확정된다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/moel-570.jpg" alt="고용노동부 공고 제2026-570호 2027년도 청년일자리도약장려금 사업 개요"><figcaption>
+
+화면: 고용노동부 공고 제2026-570호 「2027년도 청년일자리도약장려금 사업 민간위탁 운영기관 모집 공고」(2026. 12. 9.)</figcaption></figure>
+<p class="pa">공고는 이 사업 개요가 조정될 수 있고 정확한 내용은 고용24에 게시될 사업 운영 지침을 확인하라고 적었다.</p>
+<p class="pa">신청과 요건 확인은 고용24에서 하고, 문의는 고용노동부 고객상담센터 1350으로 하면 된다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/book-181.jpg" alt="재정경제부 2027년부터 이렇게 달라집니다 p.181 청년일자리도약장려금 지원대상 수준 확대"><figcaption>
+
+자료: 재정경제부 「2027년부터 이렇게 달라집니다」 p.181 (2026. 12. 31. 발간)</figcaption></figure>
+<p class="pa">책자에는 시행일을 2027년 1월 1일로 적었다.</p>
+<p class="pa">고용노동부 공고는 사업 수행을 1월 25일부터로 적었다.</p>
+<p class="pa">두 날짜가 다르게 보이는 이유는 제도 시행일과 사업 수행 개시일이 다르기 때문이다.</p>
+<h2 class="hk"><span class="hn">06</span>신청 절차: 회사가 먼저, 청년은 그다음</h2>
+<p class="pa">청년이 고용24에 들어가 먼저 신청하는 제도가 아니다.</p>
+<p class="pa">회사가 고용24에서 사업장 소재지를 맡은 운영기관을 골라 참여 신청을 하고 승인을 받아야 시작된다.</p>
+<p class="pa">그다음 청년을 정규직으로 채용하고 6개월 이상 고용을 유지한 뒤 지원금을 신청한다.</p>
+<p class="pa">운영기관이 1차 심사를 하고 고용센터가 최종 심사한 뒤 지급한다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/chart.jpg" alt="청년일자리도약장려금 확인 6단계 절차 도표"><figcaption>
+
+자료: 고용노동부 공고 제2026-570호(2026. 12. 9.), 재정경제부 「2027년부터 이렇게 달라집니다」 p.181, 고용노동부 카드뉴스(2026. 12. 15.)를 바탕으로 생활실무노트 제작</figcaption></figure>
+<p class="pa">① 회사가 고용24에서 관할 운영기관을 골라 참여 신청을 하고 승인을 받는다.</p>
+<p class="pa">② 청년을 정규직으로 채용한다.</p>
+<p class="pa">③ 6개월 이상 고용을 유지한다.</p>
+<p class="pa">④ 회사가 기업 지원금을 신청한다.</p>
+<p class="pa">⑤ 회사가 1회차 기업 지원금을 받은 다음 날부터 청년이 고용24에서 본인 몫을 신청한다.</p>
+<p class="pa">⑥ 2년 동안 근속하면서 회차별로 나눠 받는다.</p>
+<p class="pa">청년 몫은 2026년 지침 기준으로 6개월·12개월·18개월·24개월을 채울 때마다 나눠 받았고, 회차마다 신청 기한은 2개월이었다.</p>
+<p class="pa">기한을 넘기면 그 회차 몫은 사라졌다.</p>
+<p class="pa">2027년의 회차별 금액과 기한은 새 지침에서 정해진다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/subway.jpg" alt="서울 지하철 승강장을 걷는 사람들"><figcaption>
+
+사진: Pexels (서울)</figcaption></figure>
+<div class="ntb"><p class="ntt">문의처와 확인 경로</p><p>신청: 고용24(work24.go.kr)에서 청년일자리도약장려금 검색</p><p>문의: 고용노동부 고객상담센터 1350, 사업장 관할 고용센터 기업지원부서</p><p>광주·전남: 전남광주통합특별시가 따로 공고</p><p>정책 문의: 고용노동부 청년채용기반과 044-202-7466, 7441</p></div>
+<h2 class="hk"><span class="hn">07</span>일정: 1월 25일부터 사업 수행 예정</h2>
+<p class="pa">2027년 사업은 운영기관을 고르는 단계부터 움직였다.</p>
+<p class="pa">고용노동부는 2026년 12월 9일 공고 제2026-570호로 민간위탁 운영기관을 모집했다.</p>
+<p class="pa">접수는 12월 23일 오후 6시에 끝났고, 선정 결과는 2027년 1월 6일까지 통보할 예정이다.</p>
+<table class="tb"><thead><tr><th>시기</th><th>내용</th></tr></thead><tbody><tr><td class="k">2026. 12. 9.~12. 23.</td><td class="l">민간위탁 운영기관 모집 접수</td></tr><tr><td class="k">2027. 1. 6.까지</td><td class="l">운영기관 선정 결과 통보 예정</td></tr><tr><td class="k">2027. 1. 8.까지</td><td class="l">고용센터와 운영기관 위탁약정 체결</td></tr><tr><td class="k">2027. 1. 25.(월)</td><td class="l">2027년 사업 수행 예정</td></tr><tr><td class="k">공고 전</td><td class="l">2027년 사업운영지침, 기업 참여 신청 개시일</td></tr></tbody></table>
+<p class="pa">위탁 규모는 모두 15만 2,000명이다.</p>
+<p class="pa">수도권 7만 1,000명, 비수도권 8만 1,000명이고 전남·광주는 빠져 있다.</p>
+<p class="pa">전남·광주는 전남광주통합특별시가 따로 사업을 맡아 별도 공고를 낼 예정이다.</p>
+<div class="warn"><p class="wt">1월 2일 현재 아직 정해지지 않은 것</p><p>2027년 사업운영지침은 아직 고용24에 게시되지 않았다.</p><p>회차별 지급액과 지급 시점, 기업 참여 신청 개시일도 지침에서 정해진다.</p><p>비수도권에서 1,440만 원과 1,800만 원을 가르는 기준, 직무역량 프로그램의 인정 범위도 지침에서 확인해야 한다.</p><p>1,800만 원은 상한이므로 내가 받을 금액은 지침과 운영기관 안내로 확인한다.</p></div>
+<p class="pa">2027년 1월 1일부터 24일 사이에 채용된 청년을 어느 기준으로 볼지도 지침이 나와야 확정된다.</p>
+<p class="pa">2026년 지침은 채용일이 2026년 안인 청년을 2026년 사업 대상으로 정했다.</p>
+<h2 class="hk"><span class="hn">08</span>청년이 챙겨야 할 것</h2>
+<p class="pa">청년 몫을 받으려면 재직 상태와 급여 지급 사실을 계속 증명해야 한다.</p>
+<p class="pa">2026년 지침 기준으로 청년은 재직증명서, 최근 월급 입금내역과 급여명세서, 본인 명의 통장 사본을 냈다.</p>
+<p class="pa">회사는 급여대장과 입금내역, 회사 명의 통장 사본을 낸다.</p>
+<p class="pa">청년은 회사가 1회차 기업 지원금을 받았는지 회사 담당자에게 확인하는 것이 먼저다.</p>
+<table class="tb sm"><thead><tr><th>시점</th><th>청년이 할 일</th></tr></thead><tbody><tr><td class="k">입사 전</td><td class="l">회사가 고용24에서 참여 승인을 받았는지 확인</td></tr><tr><td class="k">입사 직후</td><td class="l">정규직 계약서, 주 28시간 이상 근무 확인</td></tr><tr><td class="k">6개월 근속</td><td class="l">회사가 1회차 기업 지원금을 신청했는지 확인</td></tr><tr><td class="k">1회차 지급 다음 날</td><td class="l">고용24에서 청년 몫 1회차 신청</td></tr><tr><td class="k">12·18·24개월</td><td class="l">각 회차 신청 기한 2개월 안에 신청</td></tr><tr><td class="k">2년 만기</td><td class="l">마지막 회차까지 재직 확인 후 수령</td></tr></tbody></table>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/write.jpg" alt="한국어 서류에 펜으로 적는 손"><figcaption>
+
+사진: Pexels (서울)</figcaption></figure>
+<p class="pa">신청 기한을 놓치면 그 회차 몫은 받을 수 없다.</p>
+<p class="pa">재직증명서는 해당 근속일자까지 유효한 것으로 준비한다.</p>
+<p class="pa">급여 입금내역은 입금처, 출금처, 금액, 이체일시가 보이게 발급한다.</p>
+<p class="pa">2027년 제출 서류와 양식은 새 지침과 운영기관 안내를 따른다.</p>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/korea-6.jpg" alt="건설·조선업에 취업하면 청년 지원금이 더 커집니다 카드뉴스"><figcaption>
+
+화면: 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.)</figcaption></figure>
+<h2 class="hk"><span class="hn">09</span>자주 묻는 질문 8가지</h2>
+<div class="qa"><p class="qt">청년이 직접 먼저 신청할 수 있나.</p><p class="at">아니다. 회사가 고용24에서 관할 운영기관에 참여 신청을 하고 승인을 받아야 시작된다. 청년은 회사가 1회차 기업 지원금을 받은 다음 날부터 신청한다.</p></div>
+<div class="qa"><p class="qt">청년은 얼마를 받나.</p><p class="at">비수도권은 2년 1,440만~1,800만 원, 수도권은 2년 480만 원이다. 건설·조선업에 취업하면 2년 600만 원이 더해진다.</p></div>
+<div class="qa"><p class="qt">회사는 얼마를 받나.</p><p class="at">1년 동안 최대 720만 원이다. 졸업자를 채용한 정부인증기업·중견기업 등은 360만 원을 더 받아 최대 1,080만 원이 된다.</p></div>
+<div class="qa"><p class="qt">대기업에 다니면 받을 수 없나.</p><p class="at">대기업에 취업한 청년은 청년 지원금에서 빠진다. 비수도권 대기업은 직무역량 프로그램 수료 청년을 채용하면 회사 몫 360만 원만 받는다.</p></div>
+<div class="qa"><p class="qt">수도권 청년은 누가 받나.</p><p class="at">취업애로청년이나 직무역량 프로그램 수료 청년 등 요건을 채운 청년이다. 고용노동부 설명자료는 신규 졸업자와 4개월 이상 구직 청년도 안내했다.</p></div>
+<div class="qa"><p class="qt">회사 규모 요건은 무엇인가.</p><p class="at">고용보험 피보험자 수 5인 이상인 우선지원대상기업 등이다. 지식서비스·문화콘텐츠·신재생에너지 산업, 청년창업기업, 미래유망기업 등은 1인 이상이어도 된다.</p></div>
+<div class="qa"><p class="qt">근무 조건은 어떻게 되나.</p><p class="at">정규직, 주 28시간 이상 근로, 최저임금 이상 지급, 월평균 급여 450만 원 이하, 고용보험 가입, 6개월 이상 고용 유지다.</p></div>
+<div class="qa"><p class="qt">2026년에 입사했으면 어느 기준을 받나.</p><p class="at">2026년 지침은 채용일이 2026년 안이면 2026년 사업으로 봤다. 2027년 1월 채용분은 2027년 사업운영지침에서 확인해야 한다.</p></div>
+<h2 class="hk"><span class="hn">10</span>한 줄 정리와 확인 목록</h2>
+<div class="sum"><span class="st">한 줄 정리</span>2027년 청년일자리도약장려금은 비수도권 중소·중견기업에 정규직으로 취업한 청년에게 2년 최대 1,800만 원, 수도권 청년에게 2년 480만 원을 주고, 청년을 채용한 회사에는 1년 최대 720만 원을 주는 제도다. 회사가 먼저 신청해야 시작된다.</div>
+<ul class="ck"><li>회사가 고용24에서 참여 신청과 승인을 받았는지 확인한다.</li><li>정규직, 주 28시간 이상, 월평균 급여 450만 원 이하 요건을 확인한다.</li><li>비수도권은 2년 1,440~1,800만 원, 수도권은 2년 480만 원이다.</li><li>건설·조선업은 2년 600만 원이 더 붙는다.</li><li>6개월 근속 뒤 회사가 기업 지원금을 신청한다.</li><li>그 다음 날부터 청년이 고용24에서 직접 신청한다.</li><li>회차마다 신청 기한 2개월을 놓치지 않는다.</li><li>2027년 사업운영지침과 참여 신청 개시일은 고용24 공지에서 확인한다.</li></ul>
+<figure class="fg"><img src="https://jenifersu00-maker.github.io/life/20270102-noon/street-phone.jpg" alt="서울 거리에서 스마트폰을 보는 시민"><figcaption>
+
+사진: Pexels (서울)</figcaption></figure>
+<p class="pa">취업과 함께 다른 지원금도 챙기면 좋다.</p>
+<p class="pa">지방 중소기업 취업 청년은 <a href="https://foodywomen98.blogspot.com/2026/12/90-10.html">중소기업 취업자 소득세 감면</a>으로 최대 10년 동안 소득세 90%를 줄일 수 있다.</p>
+<p class="pa"><a href="https://foodywomen98.blogspot.com/2026/12/blog-post_26.html">구직촉진수당 65만 원</a>과 <a href="https://foodywomen98.blogspot.com/2026/12/100-480.html">청년월세 특별지원</a>, <a href="https://foodywomen98.blogspot.com/2026/12/youth-first-pension-2027.html">청년 생애 첫 연금보험료</a>도 함께 확인하면 좋다.</p>
+<p class="pa">문화 활동비가 필요하면 <a href="https://foodywomen98.blogspot.com/2027/01/1934-1015.html">청년문화패스 19~34세 확대</a> 글도 참고한다.</p>
+<p class="pa">취업 준비와 함께 부수입을 만들고 싶다면 『피클로 수익화하는 실전 가이드』 개정 2판(68쪽, 9,500원)을 <a href="https://smartstore.naver.com/mimistudiolab/products/13891811928">MM 스튜디오 랩</a>에서 볼 수 있다.</p>
+<p class="pa">2027년 사업운영지침이 나오면 회차별 금액과 신청 기한을 다시 확인해야 한다.</p>
+<p class="bt">함께 준비하면 좋은 물품</p>
+<div class="coup">겨울철 지방 현장 근무나 출퇴근길에 쓰기 좋은 핫팩이다. <a href="https://toss.shopping/_m/fkbZgG39" rel="nofollow sponsored">불곰하사 핫핸드 핫팩 100g 30개</a>는 평점 4.7에 리뷰 1,756개가 달린 상품이다. 가격과 재고는 토스쇼핑 앱에서 확인한다.</div>
+<p class="disc">이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p class="src">자료 출처: 고용노동부 공고 제2026-570호 「2027년도 청년일자리도약장려금 사업 민간위탁 운영기관 모집 공고」(2026. 12. 9.) · 재정경제부 「2027년부터 이렇게 달라집니다」 p.181(2026. 12. 31. 발간) · 고용노동부 카드뉴스 「[2027 국민예산] 청년일자리도약장려금」(2026. 12. 15.) · 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.) · 고용노동부 보도설명자료(2026. 12. 7.) · 고용24 청년일자리도약장려금 안내(2027. 1. 2. 확인)</p>
