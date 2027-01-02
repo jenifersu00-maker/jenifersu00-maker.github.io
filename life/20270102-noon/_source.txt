@@ -80,7 +80,8 @@ body.item-view .post-body .k3 .kc.k3c.k3c.k3c.k3c{border-color:#E11D48 !importan
 <p class="pa">청년을 정규직으로 채용한 회사도 1년 동안 최대 720만 원을 받는다.</p>
 <p class="pa">건설·조선업에 취업하면 2년 600만 원이 더해진다.</p>
 <p class="pa">다만 신청은 청년이 아니라 회사가 먼저 시작한다.</p>
-<p class="pa">2027년 사업은 고용노동부 공고상 1월 25일부터 수행할 예정이고, 세부 기준을 담은 2027년 사업운영지침은 아직 공고 전이다.</p>
+<p class="pa">2027년 사업은 고용노동부 공고상 1월 25일부터 수행할 예정이다.</p>
+<p class="pa">세부 기준을 담은 2027년 사업운영지침은 아직 공고 전이다.</p>
 <p class="pa">지금 확인되는 금액과 요건, 일정, 아직 정해지지 않은 부분을 나눠 정리한다.</p>
 <div class="k3"><div class="kc"><p class="ks">비수도권 청년 · 2년</p><p class="kv">1,440~1,800만 원</p><p class="kd">중소·중견기업 정규직 취업 · 대기업 제외</p></div><div class="kc k2"><p class="ks">수도권 청년 · 2년</p><p class="kv">480만 원</p><p class="kd">2027년 신설 · 요건을 채운 청년만</p></div><div class="kc k3c"><p class="ks">채용 기업 · 1년</p><p class="kv">720만 원</p><p class="kd">졸업자 채용 정부인증기업·중견기업은 +360만 원</p></div></div>
 <h2 class="hk"><span class="hn">01</span>청년일자리도약장려금 한눈에</h2>
@@ -137,7 +138,8 @@ body.item-view .post-body .k3 .kc.k3c.k3c.k3c.k3c{border-color:#E11D48 !importan
 화면: 고용노동부 「기업과 청년 모두를 위한 도약! 청년일자리 도약장려금」(정책브리핑, 2026. 12. 14.)</figcaption></figure>
 <p class="pa">기업 지원금은 회사 통장으로 들어가고, 청년 지원금은 청년 본인 계좌로 들어간다.</p>
 <p class="pa">두 돈은 따로 신청하고 따로 받는다.</p>
-<p class="pa">2027년부터는 직무역량 프로그램을 수료한 청년을 채용한 수도권 중소·중견기업과 비수도권 대기업도 기업 지원금 대상이 된다.</p>
+<p class="pa">2027년부터는 직무역량 프로그램을 수료한 청년을 채용한 기업도 기업 지원금 대상이 된다.</p>
+<p class="pa">수도권 중소·중견기업과 비수도권 대기업이 새로 포함된다.</p>
 <p class="pa">직무역량 프로그램은 K-뉴딜 아카데미, K-디지털 트레이닝, 일경험처럼 정부가 지원하는 훈련이다.</p>
 <p class="pa">이런 훈련을 찾는다면 <a href="https://foodywomen98.blogspot.com/2026/12/ai-2-500.html">국민내일배움카드 2027</a> 글에서 훈련과정과 지원 한도를 확인할 수 있다.</p>
 <h2 class="hk"><span class="hn">05</span>자격: 회사와 청년이 함께 채워야 한다</h2>
