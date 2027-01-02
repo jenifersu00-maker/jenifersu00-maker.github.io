@@ -21,15 +21,17 @@
 .hero-fade { z-index: 2; }
 
 /* ---------- hero entrance ---------- */
-.hero-copy .eyebrow-line {
-  transform-origin: left center;
-  animation: ks-line-draw 1.1s .15s cubic-bezier(.22, .7, .2, 1) both;
+.hero .eyebrow {
+  animation: ks-hero-rise .9s .04s cubic-bezier(.2, .8, .2, 1) both;
 }
 .hero h1 { animation: ks-hero-rise 1.05s .1s cubic-bezier(.2, .8, .2, 1) both; }
-.hero .lead { animation: ks-hero-rise 1s .28s cubic-bezier(.2, .8, .2, 1) both; }
+.hero .hero-translate { animation: ks-hero-rise 1s .22s cubic-bezier(.2, .8, .2, 1) both; }
+.hero .lead { animation: ks-hero-rise 1s .3s cubic-bezier(.2, .8, .2, 1) both; }
 .hero-actions { animation: ks-hero-rise .95s .42s cubic-bezier(.2, .8, .2, 1) both; }
 .trust-row { animation: ks-hero-rise .95s .54s cubic-bezier(.2, .8, .2, 1) both; }
-.hero-wheel { animation: ks-wheel-in 1.4s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-wheel { animation: ks-wheel-in 1.4s .16s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-sample { animation: ks-card-in 1.15s .34s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-mini { animation: ks-card-in 1.05s .56s cubic-bezier(.2, .8, .2, 1) both; }
 
 @keyframes ks-line-draw {
   from { transform: scaleX(0); opacity: 0; }
@@ -43,9 +45,17 @@
   from { opacity: 0; transform: scale(.9) rotate(-5deg); }
   to { opacity: 1; transform: none; }
 }
+@keyframes ks-card-in {
+  from { opacity: 0; transform: translate3d(0, 34px, 0) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* live dot on the sample chart card */
+.hs-live { animation: ks-orb-pulse 2.4s ease-in-out infinite; }
 
 /* ---------- champagne text shimmer ---------- */
 .hero h1 em,
+.hero h1 .h1-top,
 .wc-title,
 .dm-glyph .dg-word,
 .wc-year {
@@ -60,7 +70,7 @@
 }
 
 /* ---------- celestial wheel: double counter-rotating rings + orbit orbs ---------- */
-.hero-wheel { will-change: transform; margin-right: 0; }
+.hero-wheel { will-change: transform; }
 .wheel-aura {
   animation: ks-aura-breathe 8.5s ease-in-out infinite;
 }
@@ -256,12 +266,16 @@
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-dust { display: none; }
-  .hero-copy .eyebrow-line,
+  .hero .eyebrow,
   .hero h1,
+  .hero .hero-translate,
   .hero .lead,
   .hero-actions,
   .trust-row,
   .hero-wheel,
+  .hero-sample,
+  .hero-mini,
+  .hs-live,
   .wheel-rings i,
   .wheel-rings i::after,
   .wheel-aura,
@@ -272,6 +286,7 @@
   .eb-fill::after {
     animation: none !important;
   }
+  .hero-sample, .hero-mini { opacity: 1 !important; transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .results.is-in .pillar,
   .results.is-in .panel,
@@ -291,7 +306,7 @@
    ============================================================ */
 body { font-weight: 500; letter-spacing: .015em; }
 h1, h2, h3, h4 { font-weight: 700; letter-spacing: .012em; }
-.hero h1 { font-weight: 700; letter-spacing: .002em; }
+.hero h1 { font-weight: 700; letter-spacing: .004em; }
 .sec-head h2, .bp-cta-copy h2 { font-weight: 700; letter-spacing: .012em; }
 .sec-no, .panel-tag, .res-kicker, .eyebrow, .field-label, .lucky-label,
 .foot-name, .brand-word, .fr-no, .ch-no, .m-stars {

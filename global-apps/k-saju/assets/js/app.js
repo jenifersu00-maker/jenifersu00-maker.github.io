@@ -672,6 +672,69 @@
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
+  /* ---------------- hero mini form + sample reading ---------------- */
+  function openSampleReading() {
+    var ch = E.compute({ y: 1990, m: 5, d: 14, hour: 8, minute: 30, tzMin: 540 });
+    var stem = E.STEMS[ch.dm];
+    var profile = C.DAY_MASTER[ch.dm];
+    var ycat = C.YEAR2027.categories[ch.y2027.relation.cat];
+    var elLine = E.ELEMENTS.map(function (e) {
+      return '<span style="color:' + C.ELEMENT[e].color + ';font-weight:700">' + e + ' ' + ch.counts[e] + '</span>';
+    }).join(' · ');
+    var pillarsHTML =
+      pillarCard('Year', ch.pillars.year, false) +
+      pillarCard('Month', ch.pillars.month, false) +
+      pillarCard('Day', ch.pillars.day, true) +
+      pillarCard('Hour', ch.pillars.hour, false);
+    openModal('SAMPLE READING · FREE PREVIEW', 'May 14, 1990 · 08:30 · Seoul',
+      '<p>A real sample reading, built by the same engine that will read your birthday — these are this person&rsquo;s <strong>Four Pillars</strong>:</p>' +
+      '<div class="pillars">' + pillarsHTML + '</div>' +
+      '<p style="margin-top:16px"><strong>Day Master — ' + stem.py + ', ' + stem.pol + ' ' + stem.el + ' (' + profile.title + ').</strong> ' + profile.essence + '</p>' +
+      '<p><strong>Five Elements:</strong> ' + elLine + ' — ' + (ch.missing.length ? ch.missing.join(', ') + ' is absent from the eight characters.' : 'all five elements are present.') + '</p>' +
+      '<p><strong>2027 · Year of the Fire Goat — ' + ycat.title + '.</strong> ' + ycat.summary + '</p>' +
+      '<p class="modal-note">Free preview: your Four Pillars, Day Master, Five Elements balance and today&rsquo;s lucky keys. The Full 2027 Blueprint (' + CFG.PRICE + ') adds seven chapters: Ten-God map, month-by-month 2027 timeline, wealth &amp; career, love, vitality, a ten-year roadmap and lucky keys.</p>' +
+      '<div class="modal-actions"><a class="btn btn-gold" href="#reading" data-close>Get My Free Saju Chart <span aria-hidden="true">→</span></a><button class="btn btn-ghost" type="button" data-close>Close</button></div>');
+  }
+
+  function initHero() {
+    var heroForm = $('#heroForm');
+    var heroDate = $('#heroDate');
+    var heroErr = $('#heroErr');
+    var nowH = new Date();
+    var maxH = nowH.getFullYear() + '-' + pad2(nowH.getMonth() + 1) + '-' + pad2(nowH.getDate());
+    if (heroDate) heroDate.setAttribute('max', maxH);
+
+    if (heroForm) {
+      heroForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (heroErr) heroErr.hidden = true;
+        var dv = heroDate ? heroDate.value : '';
+        var d = parseDateVal(dv);
+        if (!dv || !d) {
+          if (heroErr) { heroErr.textContent = 'Please enter your date of birth to see your free Saju chart.'; heroErr.hidden = false; }
+          if (heroDate) heroDate.focus();
+          return;
+        }
+        var now = new Date();
+        if (Date.UTC(d.y, d.m - 1, d.d) > Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) {
+          if (heroErr) { heroErr.textContent = 'That date is in the future — please check your birth date.'; heroErr.hidden = false; }
+          return;
+        }
+        if (d.y < 1900) {
+          if (heroErr) { heroErr.textContent = 'Please enter a birth year between 1900 and today.'; heroErr.hidden = false; }
+          return;
+        }
+        var mainDate = $('#birthDate');
+        if (mainDate) mainDate.value = dv;
+        if (heroErr) heroErr.hidden = true;
+        onFormSubmit({ preventDefault: function () {} });
+      });
+    }
+
+    var sampleBtn = $('#sampleBtn');
+    if (sampleBtn) sampleBtn.addEventListener('click', openSampleReading);
+  }
+
   /* ---------------- boot ---------------- */
   function init() {
     initTzSelect();
@@ -688,6 +751,7 @@
 
     var form = $('#chartForm');
     if (form) form.addEventListener('submit', onFormSubmit);
+    initHero();
 
     // modal close
     document.addEventListener('click', function (ev) {
