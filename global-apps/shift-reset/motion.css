@@ -141,9 +141,9 @@ h1, h2, h3, h4 { font-weight: 900; }
   100% { transform: scale(1.22); opacity: 0; }
 }
 .hero-visual .hv-chip { z-index: 4; }
-.hero-visual .hv-chip.c1 { top: -14px; left: -6px; }
-.hero-visual .hv-chip.c2 { top: 32%; right: -14px; }
-.hero-visual .hv-chip.c3 { bottom: -14px; right: 6%; }
+.hero-visual .hv-chip.c1 { top: -14px; left: -6px; right: auto; }
+.hero-visual .hv-chip.c2 { top: 32%; right: -14px; left: auto; }
+.hero-visual .hv-chip.c3 { bottom: -14px; right: 6%; left: auto; }
 
 /* ---------- count-up stats ---------- */
 .stat-n { font-variant-numeric: tabular-nums; }
@@ -343,4 +343,10 @@ h1, h2, h3, h4 { font-weight: 900; }
   .btn-shimmer::after, .ba-arrowhead, .done-ring, .done-ring::after { animation: none !important; }
   .rv { opacity: 1 !important; transform: none !important; }
   .calm-card:hover, .ba-card:hover, .badge-row li:hover { transform: none !important; }
+}
+
+@media (max-width: 620px) {
+  .hero { padding-bottom: 8px; }
+  .hero-visual .hv-chip { font-size: 10px; padding: 6px 10px; }
+  .hero-visual .hv-chip.c3 { bottom: -12px; right: 2%; }
 }
