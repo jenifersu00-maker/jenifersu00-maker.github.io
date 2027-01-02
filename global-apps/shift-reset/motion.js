@@ -60,8 +60,8 @@
         var cy = (b.y + Math.cos(t * b.sp * 1.4 + b.ph) * .06) * h;
         var rad = b.r * Math.max(w, h) * .55;
         var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
-        g.addColorStop(0, 'rgba(' + b.hue + ',0.20)');
-        g.addColorStop(.45, 'rgba(' + b.hue + ',0.07)');
+        g.addColorStop(0, 'rgba(' + b.hue + ',0.30)');
+        g.addColorStop(.45, 'rgba(' + b.hue + ',0.11)');
         g.addColorStop(1, 'rgba(' + b.hue + ',0)');
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -78,7 +78,7 @@
         if (d.y < -8) { d.y = h + 6; d.x = Math.random() * w; }
         if (d.x < -8) d.x = w + 6;
         if (d.x > w + 8) d.x = -6;
-        var a = .18 + .32 * Math.sin(t / 1400 + d.ph);
+        var a = .24 + .38 * Math.sin(t / 1200 + d.ph);
         ctx.beginPath();
         ctx.fillStyle = 'rgba(167, 243, 208, ' + Math.max(.04, a).toFixed(3) + ')';
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
